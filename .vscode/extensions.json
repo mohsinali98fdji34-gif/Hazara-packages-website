@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "bradlc.vscode-tailwindcss",
+    "dsznajder.es7-react-js-snippets",
+    "cesium.gltf-vscode",
+    "slevesque.shader",
+    "esbenp.prettier-vscode",
+    "lottiefiles.vscode-lottie",
+    "ecmel.vscode-html-css",
+    "wix.vscode-import-cost"
+  ]
+}
