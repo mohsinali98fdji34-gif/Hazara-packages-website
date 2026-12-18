@@ -21,14 +21,15 @@ const CATEGORY_VIDEOS = {
 };
 
 function CategoryBoxVideo({ src, poster, className, wrapperClass = "", startAt = 0 }) {
+  const containerRef = useRef(null);
   const ref = useRef(null);
   const [streamReady, setStreamReady] = useState(false);
 
-  // Show fast JPG poster immediately; stream heavy MP4s cleanly right after window.load
+  // Show fast JPG poster immediately; stream heavy MP4s cleanly after hero & category posters load
   useEffect(() => {
     let id;
     const arm = () => {
-      id = window.setTimeout(() => setStreamReady(true), 420);
+      id = window.setTimeout(() => setStreamReady(true), 850);
     };
     if (document.readyState === "complete") {
       arm();
@@ -41,15 +42,31 @@ function CategoryBoxVideo({ src, poster, className, wrapperClass = "", startAt =
     };
   }, []);
 
+  // Pause offscreen category videos to free mobile GPU during scrolling
   useEffect(() => {
     const vid = ref.current;
-    if (!vid || !streamReady) return;
+    const box = containerRef.current;
+    if (!vid || !box || !streamReady) return;
     vid.muted = true;
     vid.play().catch(() => {});
+
+    if (typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      },
+      { rootMargin: "120px 0px" }
+    );
+    io.observe(box);
+    return () => io.disconnect();
   }, [streamReady]);
 
   return (
-    <div className={`relative h-full w-full overflow-hidden ${wrapperClass}`}>
+    <div ref={containerRef} className={`relative h-full w-full overflow-hidden ${wrapperClass}`}>
       {!streamReady ? (
         <img
           src={poster}

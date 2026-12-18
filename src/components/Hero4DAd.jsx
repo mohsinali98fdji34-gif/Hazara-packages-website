@@ -161,7 +161,8 @@ export default function Hero4DAd({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute h-[140px] w-[140px] rounded-full border border-blue-400/50 bg-white/55 blur-md sm:h-[235px] sm:w-[235px]"
+            className="pointer-events-none absolute h-[140px] w-[140px] rounded-full border border-blue-400/45 sm:h-[235px] sm:w-[235px]"
+            style={{ background: "radial-gradient(circle, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.18) 65%, transparent 100%)" }}
           />
 
           {/* 4 Orbiting Floating Satellite Products Visible Simultaneously */}
@@ -171,7 +172,7 @@ export default function Hero4DAd({
             title={satellites[0].name}
             className="hp-ad-sat-a absolute -left-1 top-0 z-10 flex h-11 w-11 flex-col items-center justify-center rounded-2xl border border-blue-200 bg-gradient-to-b from-white to-[#e3efff] p-1 shadow-[0_6px_14px_rgba(7,34,105,0.22)] hover:scale-110 transition sm:left-3 sm:top-2 sm:z-30 sm:h-20 sm:w-20 sm:p-1.5"
           >
-            <ProductPackArt product={satellites[0]} className="h-8 w-8 sm:h-14 sm:w-14" />
+            <ProductPackArt product={satellites[0]} priority className="h-8 w-8 sm:h-14 sm:w-14" />
           </button>
 
           <button
@@ -180,7 +181,7 @@ export default function Hero4DAd({
             title={satellites[1].name}
             className="hp-ad-sat-b absolute -right-1 top-0 z-10 flex h-11 w-11 flex-col items-center justify-center rounded-2xl border border-amber-300/90 bg-gradient-to-b from-white to-[#e3efff] p-1 shadow-[0_6px_14px_rgba(7,34,105,0.22)] hover:scale-110 transition sm:right-4 sm:top-3 sm:z-30 sm:h-20 sm:w-20 sm:p-1.5"
           >
-            <ProductPackArt product={satellites[1]} className="h-8 w-8 sm:h-14 sm:w-14" />
+            <ProductPackArt product={satellites[1]} priority className="h-8 w-8 sm:h-14 sm:w-14" />
           </button>
 
           <button
@@ -189,7 +190,7 @@ export default function Hero4DAd({
             title={satellites[2].name}
             className="hp-ad-sat-b absolute bottom-5 -left-1 z-10 flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-200 bg-gradient-to-b from-white to-[#e3efff] p-1 shadow-[0_6px_14px_rgba(7,34,105,0.22)] hover:scale-110 transition sm:bottom-7 sm:left-4 sm:z-30 sm:h-18 sm:w-18"
           >
-            <ProductPackArt product={satellites[2]} className="h-8 w-8 sm:h-12 sm:w-12" />
+            <ProductPackArt product={satellites[2]} priority className="h-8 w-8 sm:h-12 sm:w-12" />
           </button>
 
           <button
@@ -198,7 +199,7 @@ export default function Hero4DAd({
             title={satellites[3].name}
             className="hp-ad-sat-a absolute bottom-5 -right-1 z-10 flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-300/90 bg-gradient-to-b from-white to-[#e3efff] p-1 shadow-[0_6px_14px_rgba(7,34,105,0.22)] hover:scale-110 transition sm:bottom-7 sm:right-4 sm:z-30 sm:h-18 sm:w-18"
           >
-            <ProductPackArt product={satellites[3]} className="h-8 w-8 sm:h-12 sm:w-12" />
+            <ProductPackArt product={satellites[3]} priority className="h-8 w-8 sm:h-12 sm:w-12" />
           </button>
 
           {/* Central Locked 4D Spotlight Card (Instant Swap — Zero GPU Layer Drop) */}
@@ -227,6 +228,7 @@ export default function Hero4DAd({
               >
                 <ProductPackArt
                   product={activeProduct}
+                  priority
                   className="h-[72px] w-[72px] transition-transform duration-300 hover:scale-105 drop-shadow-md sm:h-[136px] sm:w-[136px]"
                 />
               </button>
@@ -256,7 +258,7 @@ export default function Hero4DAd({
           </div>
 
           {/* Interactive Scene Dots at Bottom of Stage */}
-          <div className="absolute -bottom-0.5 z-30 flex items-center gap-1 rounded-full bg-[#072269]/80 px-2 py-1 backdrop-blur-xs">
+          <div className="absolute -bottom-0.5 z-30 flex items-center gap-1 rounded-full bg-[#072269]/90 px-2 py-1">
             {SPOTLIGHT_SCENES.map((sc, idx) => (
               <button
                 key={sc.productId}

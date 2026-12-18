@@ -59,7 +59,8 @@ const Header = memo(function Header({
           {/* Soft Ambient Royal-Blue & Champagne Halo Behind Logo */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -left-2 top-1/2 -translate-y-1/2 h-14 w-20 sm:h-16 sm:w-28 rounded-full bg-gradient-to-r from-blue-300/20 via-sky-200/15 to-transparent blur-md"
+            className="pointer-events-none absolute -left-2 top-1/2 -translate-y-1/2 h-14 w-20 sm:h-16 sm:w-28 rounded-full"
+            style={{ background: "radial-gradient(circle, rgba(147,197,253,0.22) 0%, rgba(186,230,253,0.12) 55%, transparent 100%)" }}
           />
 
           <div className="relative shrink-0">

@@ -1,5 +1,4 @@
 import React, { memo } from "react";
-import confetti from "canvas-confetti";
 import { ShoppingCart } from "lucide-react";
 import { getTierUnitPrice } from "../data/catalog";
 import { formatMoney } from "../i18n/translations";
@@ -16,18 +15,19 @@ const ProductGrid = memo(function ProductGrid({
 }) {
   const triggerCartAdd = (e, id) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    try {
-      confetti({
-        particleCount: 24,
-        spread: 52,
-        origin: {
-          x: (rect.left + rect.width / 2) / window.innerWidth,
-          y: (rect.top + rect.height / 2) / window.innerHeight,
-        },
-        colors: ["#f97316", "#facc15", "#2563eb", "#16a34a"],
-        disableForReducedMotion: true,
-      });
-    } catch {}
+    const ox = (rect.left + rect.width / 2) / window.innerWidth;
+    const oy = (rect.top + rect.height / 2) / window.innerHeight;
+    import("canvas-confetti")
+      .then(({ default: confetti }) => {
+        confetti({
+          particleCount: 24,
+          spread: 52,
+          origin: { x: ox, y: oy },
+          colors: ["#f97316", "#facc15", "#2563eb", "#16a34a"],
+          disableForReducedMotion: true,
+        });
+      })
+      .catch(() => {});
     onUpdateQty(id, 1);
   };
 

@@ -4,12 +4,12 @@ export default function Background4D({ reducedMotion = false }) {
   const videoRef = useRef(null);
   const [streamReady, setStreamReady] = useState(false);
 
-  // Start streaming 2.55MB background video right after initial UI & images finish loading
+  // Start streaming 2.55MB background video cleanly after hero images settle
   useEffect(() => {
     if (reducedMotion) return;
     let id;
     const arm = () => {
-      id = window.setTimeout(() => setStreamReady(true), 220);
+      id = window.setTimeout(() => setStreamReady(true), 650);
     };
     if (document.readyState === "complete") {
       arm();

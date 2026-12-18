@@ -16,7 +16,7 @@ import { CategoryIcon3D, HpLogoMark } from "./ArtworkIcons";
 
 const MEGA_PRODUCTS = [
   { id: "grocery", title: "Rice 25kg", price: "Rs. 2,450", img: "/assets/hd/prod-rice.jpg", ring: "border-blue-300" },
-  { id: "grocery", title: "Sugar 50kg", price: "Rs. 6,950", img: "/assets/hd/prod-sugar.png", ring: "border-cyan-300" },
+  { id: "grocery", title: "Sugar 50kg", price: "Rs. 6,950", img: "/assets/hd/prod-sugar.jpg", ring: "border-cyan-300" },
   { id: "grocery", title: "Flour 25kg", price: "Rs. 1,850", img: "/assets/hd/prod-flour.jpg", ring: "border-amber-300" },
   { id: "cleaning", title: "Cleaning 4x", price: "Rs. 1,350", img: "/assets/hd/cat-cleaning.jpg", ring: "border-emerald-300" },
   { id: "packaging", title: "5-Ply Cartons", price: "Rs. 2,850", img: "/assets/hd/cat-packaging.jpg", ring: "border-orange-300" },

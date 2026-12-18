@@ -85,7 +85,7 @@ const CATEGORY_HD_MAP = {
 
 const PRODUCT_HD_MAP = {
   "rice-25kg": "/assets/hd/prod-rice.jpg",
-  "sugar-50kg": "/assets/hd/prod-sugar.png",
+  "sugar-50kg": "/assets/hd/prod-sugar.jpg",
   "flour-25kg": "/assets/hd/prod-flour.jpg",
 };
 
@@ -104,7 +104,7 @@ export function CategoryIcon3D({ id, className = "w-24 h-20", cover = false }) {
   );
 }
 
-export function ProductPackArt({ product, className = "w-28 h-28" }) {
+export function ProductPackArt({ product, className = "w-28 h-28", priority = false }) {
   const src =
     product?.image ||
     PRODUCT_HD_MAP[product?.id] ||
@@ -115,7 +115,8 @@ export function ProductPackArt({ product, className = "w-28 h-28" }) {
     <img
       src={src}
       alt={product?.name || "Product packaging"}
-      loading={!product?.isSubCatalog ? "eager" : "lazy"}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "low"}
       decoding="async"
       className={`${className} object-contain select-none`}
     />

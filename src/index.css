@@ -375,7 +375,9 @@
 }
 
 .hp-product-card {
-  contain: layout style;
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 265px;
 }
 
 @media (prefers-reduced-motion: reduce) {
