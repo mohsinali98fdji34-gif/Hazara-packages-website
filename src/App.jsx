@@ -76,12 +76,12 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang, t.dir]);
 
-  // Silently preload Slide 2 Motion Ad cleanly right after initial paint
+  // Silently preload Slide 2 Motion Ad well after initial mobile paint settles
   useEffect(() => {
     if (reducedMotion || view !== "store") return;
     const timerId = window.setTimeout(() => {
       import("./components/CategoryMotionAd");
-    }, 300);
+    }, 1800);
     return () => window.clearTimeout(timerId);
   }, [reducedMotion, view]);
 
@@ -486,25 +486,29 @@ export default function App() {
           />
         )}
 
-        <AIAgentDrawer
-          open={aiOpen}
-          onClose={() => setAiOpen(false)}
-          currency={currency}
-          onUpdateQty={handleUpdateQty}
-          onOpen3D={(product) => {
-            setAiOpen(false);
-            setViewerProduct(product);
-          }}
-        />
+        {aiOpen && (
+          <AIAgentDrawer
+            open={aiOpen}
+            onClose={() => setAiOpen(false)}
+            currency={currency}
+            onUpdateQty={handleUpdateQty}
+            onOpen3D={(product) => {
+              setAiOpen(false);
+              setViewerProduct(product);
+            }}
+          />
+        )}
 
-        <CartDrawer
-          open={cartOpen}
-          onClose={() => setCartOpen(false)}
-          cart={cart}
-          currency={currency}
-          onUpdateQty={handleUpdateQty}
-          onClearCart={() => setCart({})}
-        />
+        {cartOpen && (
+          <CartDrawer
+            open={cartOpen}
+            onClose={() => setCartOpen(false)}
+            cart={cart}
+            currency={currency}
+            onUpdateQty={handleUpdateQty}
+            onClearCart={() => setCart({})}
+          />
+        )}
       </Suspense>
 
       {/* Smart Wholesale Quote / B2B Account Modal */}

@@ -16,6 +16,10 @@ export default defineConfig({
     target: "es2020",
     minify: "terser",
     cssMinify: "lightningcss",
+    modulePreload: {
+      resolveDependencies: (_filename, deps) =>
+        deps.filter((d) => !d.includes("three-vendor") && !d.includes("motion-vendor")),
+    },
     terserOptions: {
       compress: {
         drop_console: true,

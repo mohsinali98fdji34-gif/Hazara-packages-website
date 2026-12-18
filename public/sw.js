@@ -1,4 +1,4 @@
-const CACHE_NAME = "hazara-packages-v2";
+const CACHE_NAME = "hazara-packages-v3";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -20,21 +20,23 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for hashed Vite JS/CSS chunks and static product images for instant loads
+  // Never intercept byte-range or MP4 video streams (prevents 206 Cache.put failures & mobile stalls)
+  if (event.request.headers.get("range") || url.pathname.endsWith(".mp4")) return;
+
+  // Cache-first for immutable JS/CSS/JPG/PNG assets
   if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         const cached = await cache.match(event.request);
         if (cached) return cached;
         const fresh = await fetch(event.request);
-        if (fresh.ok) cache.put(event.request, fresh.clone());
+        if (fresh.status === 200) cache.put(event.request, fresh.clone());
         return fresh;
       })
     );
     return;
   }
 
-  // Network-first for HTML documents so updates always show immediately
   event.respondWith(
     fetch(event.request).catch(() => caches.match(event.request))
   );

@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef } from "react";
+import React, { memo, useEffect, useRef, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { CATEGORIES } from "../data/catalog";
 import { CategoryIcon3D } from "./ArtworkIcons";
@@ -22,36 +22,64 @@ const CATEGORY_VIDEOS = {
 
 function CategoryBoxVideo({ src, poster, className, wrapperClass = "", startAt = 0 }) {
   const ref = useRef(null);
+  const [streamReady, setStreamReady] = useState(false);
+
+  // Show fast JPG poster immediately; stream heavy MP4s cleanly right after window.load
+  useEffect(() => {
+    let id;
+    const arm = () => {
+      id = window.setTimeout(() => setStreamReady(true), 420);
+    };
+    if (document.readyState === "complete") {
+      arm();
+    } else {
+      window.addEventListener("load", arm, { once: true });
+    }
+    return () => {
+      window.removeEventListener("load", arm);
+      if (id) window.clearTimeout(id);
+    };
+  }, []);
 
   useEffect(() => {
     const vid = ref.current;
-    if (!vid) return;
+    if (!vid || !streamReady) return;
     vid.muted = true;
     vid.play().catch(() => {});
-  }, []);
+  }, [streamReady]);
 
   return (
     <div className={`relative h-full w-full overflow-hidden ${wrapperClass}`}>
-      <video
-        ref={ref}
-        src={src}
-        poster={poster}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        onLoadedMetadata={(e) => {
-          if (startAt > 0 && e.currentTarget.duration > startAt + 1) {
-            e.currentTarget.currentTime = startAt;
-          }
-        }}
-        onCanPlay={(e) => {
-          e.currentTarget.muted = true;
-          e.currentTarget.play().catch(() => {});
-        }}
-        className={className}
-      />
+      {!streamReady ? (
+        <img
+          src={poster}
+          alt=""
+          loading="eager"
+          decoding="async"
+          className="h-full w-full object-cover object-center select-none"
+        />
+      ) : (
+        <video
+          ref={ref}
+          src={src}
+          poster={poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onLoadedMetadata={(e) => {
+            if (startAt > 0 && e.currentTarget.duration > startAt + 1) {
+              e.currentTarget.currentTime = startAt;
+            }
+          }}
+          onCanPlay={(e) => {
+            e.currentTarget.muted = true;
+            e.currentTarget.play().catch(() => {});
+          }}
+          className={className}
+        />
+      )}
     </div>
   );
 }
