@@ -7,6 +7,12 @@
     color: #072469;
     overflow-x: clip;
   }
+
+  button,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 /* Liquid Royal Cobalt Blue & Crisp White 4D Wave Backdrop matching Hazara Packages Shop Signboard */
@@ -165,7 +171,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 240%;
+  width: 165%;
   aspect-ratio: 1;
   background: conic-gradient(
     #bfdbfe 0deg,
@@ -210,7 +216,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 240%;
+  width: 165%;
   aspect-ratio: 1;
   background: conic-gradient(
     #93c5fd 0deg,
@@ -304,6 +310,7 @@
 .hp-multi-border {
   position: relative;
   overflow: hidden;
+  contain: layout paint;
   border-radius: 1.15rem;
   padding: 1.5px;
   box-shadow:
@@ -317,7 +324,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 240%;
+  width: 165%;
   aspect-ratio: 1;
   background: conic-gradient(
     var(--c1, #38bdf8) 0deg,
@@ -378,6 +385,12 @@
   contain: layout style paint;
   content-visibility: auto;
   contain-intrinsic-size: auto 265px;
+}
+
+.hp-offscreen-paused *,
+.hp-offscreen-paused *::before,
+.hp-offscreen-paused *::after {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

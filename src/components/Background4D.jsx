@@ -4,21 +4,31 @@ export default function Background4D({ reducedMotion = false }) {
   const videoRef = useRef(null);
   const [streamReady, setStreamReady] = useState(false);
 
-  // Start streaming 2.55MB background video cleanly after hero images settle
+  // Start streaming 2.55MB background video during idle time well after hero/category images settle
   useEffect(() => {
     if (reducedMotion) return;
-    let id;
+    let timerId;
+    let idleId;
     const arm = () => {
-      id = window.setTimeout(() => setStreamReady(true), 650);
+      const trigger = () => setStreamReady(true);
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(trigger, { timeout: 1400 });
+      } else {
+        timerId = window.setTimeout(trigger, 900);
+      }
     };
     if (document.readyState === "complete") {
-      arm();
+      timerId = window.setTimeout(arm, 450);
     } else {
-      window.addEventListener("load", arm, { once: true });
+      window.addEventListener("load", () => {
+        timerId = window.setTimeout(arm, 450);
+      }, { once: true });
     }
     return () => {
-      window.removeEventListener("load", arm);
-      if (id) window.clearTimeout(id);
+      if (timerId) window.clearTimeout(timerId);
+      if (idleId && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
     };
   }, [reducedMotion]);
 
@@ -44,6 +54,7 @@ export default function Background4D({ reducedMotion = false }) {
   return (
     <div
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-gradient-to-b from-[#e8f1ff] via-[#d7e8ff] to-[#ebf3ff]"
+      style={{ contain: "strict", transform: "translateZ(0)" }}
       aria-hidden="true"
     >
       {streamReady && (

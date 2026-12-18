@@ -52,7 +52,7 @@ const ProductGrid = memo(function ProductGrid({
             return (
               <article
                 key={product.id}
-                className="hp-product-card group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white via-[#f8fbff] to-[#dceaff] border-[1.5px] border-blue-300/95 p-2.5 sm:p-3.5 flex flex-col items-center text-center shadow-[0_6px_18px_rgba(18,69,184,0.13)] hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:border-blue-500 transition-all duration-200"
+                className="hp-product-card group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white via-[#f8fbff] to-[#dceaff] border-[1.5px] border-blue-300/95 p-2.5 sm:p-3.5 flex flex-col items-center text-center shadow-[0_6px_18px_rgba(18,69,184,0.13)] hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:border-blue-500 transition-transform duration-200"
               >
                 <span
                   aria-hidden="true"

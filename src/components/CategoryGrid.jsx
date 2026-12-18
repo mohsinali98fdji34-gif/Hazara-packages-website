@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import React, { memo, useEffect, useRef, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { CATEGORIES } from "../data/catalog";
 import { CategoryIcon3D } from "./ArtworkIcons";
@@ -20,8 +20,27 @@ const CategoryGrid = memo(function CategoryGrid({
   onSelectCategory,
   onOpenBulkQuote,
 }) {
+  const sectionRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+
+  // Pause category border LED animations when scrolled out of view
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setPaused(!entry.isIntersecting),
+      { rootMargin: "120px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section id="categoriesSection" className="max-w-7xl mx-auto px-1.5 sm:px-5 pt-4 pb-2.5">
+    <section
+      ref={sectionRef}
+      id="categoriesSection"
+      className={`max-w-7xl mx-auto px-1.5 sm:px-5 pt-4 pb-2.5 ${paused ? "hp-offscreen-paused" : ""}`}
+    >
       {/* Clean 4x2 Category Boxes with Different Multi-Color Animated LED Border Lighting */}
       <div className="grid grid-cols-4 gap-1.5 sm:gap-5">
         {CATEGORIES.map((cat, idx) => {

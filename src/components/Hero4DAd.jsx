@@ -59,7 +59,7 @@ export default function Hero4DAd({
   t,
   currency,
   reducedMotion,
-  heroTilt,
+  heroTiltRef,
   onOpen3D,
   onAddQuick,
   onShopNow,
@@ -144,15 +144,8 @@ export default function Hero4DAd({
 
         {/* Right Side: Balanced Medium 4D Multi-Product Floating Stage */}
         <div
-          style={
-            heroTilt.rx !== 0 || heroTilt.ry !== 0
-              ? {
-                  transform: `perspective(950px) rotateX(${heroTilt.rx}deg) rotateY(${heroTilt.ry}deg)`,
-                  transition: "transform 200ms ease-out",
-                }
-              : undefined
-          }
-          className="col-span-6 relative flex h-[234px] items-center justify-center sm:h-[345px]"
+          ref={heroTiltRef}
+          className="col-span-6 relative flex h-[234px] items-center justify-center transition-transform duration-200 ease-out sm:h-[345px]"
         >
           {/* Rotating 4D Glowing Orbital Halo Rings */}
           <div

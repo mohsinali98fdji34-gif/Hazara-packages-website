@@ -5,17 +5,13 @@ import {
   ShoppingCart,
   User,
   Headphones,
-  CheckCircle2,
   ShieldCheck,
-  X,
-  Send,
   Bot,
-  Award,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
 
-import { TRANSLATIONS, CURRENCIES } from "./i18n/translations";
+import { TRANSLATIONS } from "./i18n/translations";
 import { CATEGORIES, PRODUCTS } from "./data/catalog";
 import Header from "./components/Header";
 import Hero4DAd from "./components/Hero4DAd";
@@ -28,6 +24,7 @@ const Viewer3DModal = lazy(() => import("./components/Viewer3DModal"));
 const AIAgentDrawer = lazy(() => import("./components/AIAgentDrawer"));
 const CartDrawer = lazy(() => import("./components/CartDrawer"));
 const EnterpriseERP = lazy(() => import("./components/EnterpriseERP"));
+const QuoteModal = lazy(() => import("./components/QuoteModal"));
 
 export default function App() {
   const [lang, setLang] = useState("en");
@@ -56,7 +53,9 @@ export default function App() {
     notes: "Need monthly pallet pricing on Rice 25kg, Sugar 50kg & Kraft Cartons.",
   });
 
-  const [heroTilt, setHeroTilt] = useState({ rx: 0, ry: 0 });
+  const heroTiltRef = useRef(null);
+  const heroBoxRef = useRef(null);
+  const [heroPaused, setHeroPaused] = useState(false);
   const [heroSlide, setHeroSlide] = useState(0); // 0: 4D Live Ad | 1: Motion Ad
   const heroTouchX = useRef(null);
   const t = TRANSLATIONS[lang];
@@ -70,19 +69,50 @@ export default function App() {
     return () => mq.removeEventListener("change", handler);
   }, []);
 
+  // Pause offscreen Hero GPU animations while user scrolls down products
+  useEffect(() => {
+    const box = heroBoxRef.current;
+    if (!box || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setHeroPaused(!entry.isIntersecting),
+      { rootMargin: "100px 0px" }
+    );
+    io.observe(box);
+    return () => io.disconnect();
+  }, [view]);
+
   // RTL direction toggle for Urdu
   useEffect(() => {
     document.documentElement.dir = t.dir;
     document.documentElement.lang = lang;
   }, [lang, t.dir]);
 
-  // Silently preload Slide 2 Motion Ad well after initial mobile paint settles
+  // Silently preload Slide 2 Motion Ad during browser idle well after load
   useEffect(() => {
     if (reducedMotion || view !== "store") return;
-    const timerId = window.setTimeout(() => {
-      import("./components/CategoryMotionAd");
-    }, 1800);
-    return () => window.clearTimeout(timerId);
+    let timerId;
+    let idleId;
+    const preload = () => import("./components/CategoryMotionAd");
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(preload, { timeout: 3200 });
+      } else {
+        timerId = window.setTimeout(preload, 2800);
+      }
+    };
+    if (document.readyState === "complete") {
+      timerId = window.setTimeout(schedule, 1500);
+    } else {
+      window.addEventListener("load", () => {
+        timerId = window.setTimeout(schedule, 1500);
+      }, { once: true });
+    }
+    return () => {
+      if (timerId) window.clearTimeout(timerId);
+      if (idleId && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+    };
   }, [reducedMotion, view]);
 
   // Auto-advance between Hero Box 1 & Box 2 while Hero is in view
@@ -205,6 +235,7 @@ export default function App() {
           {/* 4D Liquid-Amber Hero Banner matching HAZARA PACKAGES reference 1:1 */}
           <section className="mx-auto max-w-6xl px-0 pt-0 sm:px-5 sm:pt-4">
             <div
+              ref={heroBoxRef}
               onTouchStart={(e) => {
                 heroTouchX.current = e.touches[0].clientX;
               }}
@@ -217,14 +248,21 @@ export default function App() {
                 }
               }}
               onMouseMove={(e) => {
-                if (reducedMotion || heroSlide !== 0) return;
+                if (reducedMotion || heroSlide !== 0 || !heroTiltRef.current) return;
+                if (window.matchMedia && !window.matchMedia("(pointer: fine)").matches) return;
                 const r = e.currentTarget.getBoundingClientRect();
                 const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
                 const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-                setHeroTilt({ rx: -ny * 4, ry: nx * 6 });
+                heroTiltRef.current.style.transform = `perspective(950px) rotateX(${(-ny * 4).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg)`;
               }}
-              onMouseLeave={() => setHeroTilt({ rx: 0, ry: 0 })}
-              className="hp-liquid-hero relative h-[284px] sm:h-[410px] overflow-hidden rounded-b-[26px] sm:rounded-[28px] border-b sm:border border-blue-200/90 shadow-lg shadow-blue-600/15"
+              onMouseLeave={() => {
+                if (heroTiltRef.current) {
+                  heroTiltRef.current.style.transform = "";
+                }
+              }}
+              className={`hp-liquid-hero relative h-[284px] sm:h-[410px] overflow-hidden rounded-b-[26px] sm:rounded-[28px] border-b sm:border border-blue-200/90 shadow-lg shadow-blue-600/15 ${
+                heroPaused ? "hp-offscreen-paused" : ""
+              }`}
             >
               {/* Top-Right Compact Next / Prev Box Switcher (1 / 2, 2 / 2) */}
               <div className="absolute top-2 right-2 sm:top-3.5 sm:right-4 z-40 flex items-center gap-1 rounded-full border border-blue-200/90 bg-white/95 px-1.5 py-0.5 sm:px-2 sm:py-1 shadow-md">
@@ -297,7 +335,7 @@ export default function App() {
                     t={t}
                     currency={currency}
                     reducedMotion={reducedMotion}
-                    heroTilt={heroTilt}
+                    heroTiltRef={heroTiltRef}
                     onOpen3D={(product) => setViewerProduct(product)}
                     onAddQuick={(productId) => handleUpdateQty(productId, 1)}
                     onShopNow={() => {
@@ -509,126 +547,16 @@ export default function App() {
             onClearCart={() => setCart({})}
           />
         )}
+        {quoteModalOpen && (
+          <QuoteModal
+            onClose={() => setQuoteModalOpen(false)}
+            quoteSubmitted={quoteSubmitted}
+            setQuoteSubmitted={setQuoteSubmitted}
+            quoteForm={quoteForm}
+            setQuoteForm={setQuoteForm}
+          />
+        )}
       </Suspense>
-
-      {/* Smart Wholesale Quote / B2B Account Modal */}
-      {quoteModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between bg-gradient-to-r from-[#103b7a] to-[#ff6a00] px-5 py-4 text-white">
-              <div>
-                <h3 className="text-base font-black">B2B Account & Smart Bulk Quote</h3>
-                <p className="text-[11px] text-orange-50">
-                  Loyalty Tier: Gold Wholesale Partner • {Object.keys(CURRENCIES).join("/")}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setQuoteModalOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15 hover:bg-white/25"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="p-5">
-              {/* Advanced Gold Loyalty Partner Strip */}
-              <div className="mb-4 grid grid-cols-3 gap-2 rounded-2xl border border-amber-200 bg-amber-50/70 p-3 text-center">
-                <div>
-                  <div className="flex items-center justify-center gap-1 text-[10px] font-black text-amber-700">
-                    <Award className="h-3.5 w-3.5" /> LOYALTY
-                  </div>
-                  <div className="text-sm font-black text-[#103b7a]">4,250 Pts</div>
-                </div>
-                <div>
-                  <div className="text-[10px] font-black text-slate-500">CREDIT LIMIT</div>
-                  <div className="text-sm font-black text-emerald-700">Rs. 500K</div>
-                </div>
-                <div>
-                  <div className="text-[10px] font-black text-slate-500">ACTIVE TIER</div>
-                  <div className="text-sm font-black text-orange-600">VIP Gold</div>
-                </div>
-              </div>
-
-              {quoteSubmitted ? (
-                <div className="space-y-3 py-4 text-center">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500" />
-                  <h4 className="text-lg font-black text-[#103b7a]">Wholesale RFQ Sent!</h4>
-                  <p className="text-xs font-medium text-slate-600">
-                    Reference <span className="font-black text-orange-600">#HP-RFQ-904</span> generated for{" "}
-                    {quoteForm.company}. Dispatch rate sheet arrives within 15 minutes.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setQuoteModalOpen(false)}
-                    className="w-full rounded-xl bg-[#103b7a] py-2.5 text-xs font-black text-white"
-                  >
-                    Done
-                  </button>
-                </div>
-              ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setQuoteSubmitted(true);
-                  }}
-                  className="space-y-3"
-                >
-                  <div>
-                    <label className="text-[11px] font-black text-[#103b7a]">Business / Store Name</label>
-                    <input
-                      type="text"
-                      required
-                      value={quoteForm.company}
-                      onChange={(e) => setQuoteForm((p) => ({ ...p, company: e.target.value }))}
-                      className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold outline-none focus:border-orange-500"
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="text-[11px] font-black text-[#103b7a]">WhatsApp / Phone</label>
-                      <input
-                        type="tel"
-                        required
-                        value={quoteForm.contact}
-                        onChange={(e) => setQuoteForm((p) => ({ ...p, contact: e.target.value }))}
-                        className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold outline-none focus:border-orange-500"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[11px] font-black text-[#103b7a]">Monthly Volume</label>
-                      <select
-                        value={quoteForm.volume}
-                        onChange={(e) => setQuoteForm((p) => ({ ...p, volume: e.target.value }))}
-                        className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold outline-none focus:border-orange-500"
-                      >
-                        <option>10-50 Cartons / Month</option>
-                        <option>50-200 Cartons / Month</option>
-                        <option>200+ Container / Pallet</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div>
-                    <label className="text-[11px] font-black text-[#103b7a]">Requested Items & Custom Print</label>
-                    <textarea
-                      rows={3}
-                      value={quoteForm.notes}
-                      onChange={(e) => setQuoteForm((p) => ({ ...p, notes: e.target.value }))}
-                      className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold outline-none focus:border-orange-500"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff8800] to-[#ea5400] py-3 text-xs font-black text-white shadow-md hover:brightness-105"
-                  >
-                    <Send className="h-3.5 w-3.5" /> Request Up To 50% Bulk Quotation
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
