@@ -63,9 +63,9 @@ const CategoryGrid = memo(function CategoryGrid({
                 isActive ? "ring-2 ring-amber-400" : ""
               }`}
             >
-              <div className="flex h-full w-full flex-col justify-between overflow-hidden rounded-[15px] sm:rounded-[21px] bg-white">
+              <div className="hp-mirror-glass flex h-full w-full flex-col justify-between overflow-hidden rounded-[15px] sm:rounded-[21px]">
                 {/* Full-Fit Product Media Stage */}
-                <div className="relative h-[108px] sm:h-44 w-full overflow-hidden bg-white">
+                <div className="relative h-[108px] sm:h-44 w-full overflow-hidden bg-white/75">
                   <CategoryIcon3D
                     id={cat.id}
                     cover
@@ -73,8 +73,8 @@ const CategoryGrid = memo(function CategoryGrid({
                   />
                 </div>
 
-                {/* Glossy Royal Blue & Gold Signboard Footer Ribbon */}
-                <div className="flex w-full items-center justify-between gap-1 border-t border-amber-300/80 bg-gradient-to-r from-[#072269] via-[#1245b8] to-[#1d4ed8] px-1.5 py-2 sm:px-4 sm:py-3.5 text-white">
+                {/* Crystal Mirror-Glass Royal Blue & Gold Signboard Footer Ribbon */}
+                <div className="flex w-full items-center justify-between gap-1 border-t border-white/65 bg-gradient-to-r from-[#072269]/88 via-[#1245b8]/82 to-[#1d4ed8]/88 px-1.5 py-2 sm:px-4 sm:py-3.5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]">
                   <div className="min-w-0">
                     <h3 className="text-[9.5px] sm:text-lg font-black tracking-tight text-white leading-[1.1] line-clamp-2 sm:line-clamp-1">
                       {cat.name}

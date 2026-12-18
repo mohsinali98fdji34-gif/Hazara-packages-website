@@ -15,9 +15,9 @@ const Header = memo(function Header({
 }) {
 
   return (
-    <header className="sticky top-0 z-40 bg-gradient-to-r from-[#eaf1ff] via-white via-50% to-[#e3edff] border-b-2 border-[#fbbf24] shadow-[0_4px_20px_rgba(18,69,184,0.14)]">
+    <header className="sticky top-0 z-40 hp-mirror-bar border-b-2 border-white/80">
       {/* Slim Enterprise Top Bar (Desktop) */}
-      <div className="hidden md:block bg-[#0f2447] text-white text-xs py-1.5 px-4">
+      <div className="hidden md:block bg-[#0f2447]/88 text-white text-xs py-1.5 px-4 border-b border-white/20">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
           <span className="font-medium text-orange-200">
             🚚 Bulk &amp; Retail Supply • Multi-Warehouse Live Dispatch • 4D Configurator Ready
@@ -82,7 +82,7 @@ const Header = memo(function Header({
         {/* Desktop 4D Electric-Lit Search Bar */}
         <div className="hidden md:block flex-1 max-w-xl">
           <div className="hp-search-4d">
-            <div className="flex items-center bg-white/98 rounded-full pl-4 pr-1.5 py-1.5">
+            <div className="flex items-center bg-white/82 backdrop-blur-md rounded-full pl-4 pr-1.5 py-1.5 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95)]">
               <input
                 type="search"
                 value={search}
@@ -107,7 +107,7 @@ const Header = memo(function Header({
       {/* Mobile 4D Electric-Lit Search Bar */}
       <div className="md:hidden px-3 pb-3">
         <div className="hp-search-4d">
-          <div className="flex items-center bg-white/98 rounded-full pl-4 pr-1 py-1.5">
+          <div className="flex items-center bg-white/82 backdrop-blur-md rounded-full pl-4 pr-1 py-1.5 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95)]">
             <input
               type="search"
               value={search}
@@ -128,7 +128,7 @@ const Header = memo(function Header({
       </div>
 
       {/* Royal Cobalt Blue Urdu Awning Strip Matching Shop Signboard ("ہزارہ پیکجز") */}
-      <div className="bg-gradient-to-r from-[#072269] via-[#1245b8] to-[#072269] text-white py-1 px-3 flex items-center justify-center gap-3 text-xs sm:text-sm font-bold border-t border-blue-400/30">
+      <div className="bg-gradient-to-r from-[#072269]/90 via-[#1245b8]/84 to-[#072269]/90 text-white py-1 px-3 flex items-center justify-center gap-3 text-xs sm:text-sm font-bold border-t border-white/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.38)]">
         <span className="h-[1.5px] w-10 sm:w-20 bg-gradient-to-r from-transparent to-amber-300" />
         <span className="tracking-wide text-amber-50 drop-shadow">ہزارہ پیکجز • Your Packing Partner</span>
         <span className="h-[1.5px] w-10 sm:w-20 bg-gradient-to-l from-transparent to-amber-300" />

@@ -315,9 +315,9 @@ export default function App() {
             onResetFilters={handleResetFilters}
           />
 
-          {/* Enterprise Ecosystem Quick Trust Strip */}
+          {/* Enterprise Ecosystem Quick Trust Strip (Mirror Glass Panel) */}
           <section className="mx-auto max-w-6xl px-2.5 pb-8 sm:px-5">
-            <div className="grid gap-3 rounded-3xl border-[1.5px] border-blue-300/90 bg-gradient-to-b from-white via-[#f7faff] to-[#dceaff] p-4 sm:p-5 shadow-[0_6px_16px_rgba(18,69,184,0.12)] sm:grid-cols-3">
+            <div className="hp-mirror-bar grid gap-3 rounded-3xl border-[1.5px] border-white/85 p-4 sm:p-5 sm:grid-cols-3">
               {[
                 {
                   title: "3D Packaging & Tier Pricing",
@@ -332,7 +332,7 @@ export default function App() {
                   desc: "Tracked regional dispatch across Hazara Division with instant invoice CSV export.",
                 },
               ].map((feat) => (
-                <div key={feat.title} className="flex items-start gap-3 rounded-2xl bg-white/90 p-3 border border-blue-200/80 shadow-xs">
+                <div key={feat.title} className="hp-mirror-btn flex items-start gap-3 rounded-2xl p-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-[#072269] text-white shadow-sm">
                     <ShieldCheck className="h-5 w-5" />
                   </div>
@@ -347,10 +347,10 @@ export default function App() {
         </main>
       )}
 
-      {/* Persistent 4D Beveled Mobile Navigation Dock (Blue & White Boxes) */}
+      {/* Persistent Crystal Mirror-Glass Mobile Navigation Dock */}
       <nav
         aria-label="Mobile Navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t-[1.5px] border-blue-200/95 bg-gradient-to-t from-[#eaf1ff] via-white to-[#f8fbff] px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_22px_rgba(18,69,184,0.14)] md:hidden"
+        className="hp-mirror-dock fixed bottom-0 left-0 right-0 z-40 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
       >
         <div className="mx-auto grid max-w-md grid-cols-5 items-stretch gap-1.5">
           {[
@@ -407,8 +407,8 @@ export default function App() {
                 }}
                 className={`relative flex flex-col items-center justify-center rounded-2xl py-2 px-1 text-[10.5px] transition-all duration-200 active:scale-95 ${
                   isActive
-                    ? "btn-sheen -translate-y-1 bg-gradient-to-b from-[#3b82f6] via-[#1245b8] to-[#072269] text-white font-black border border-amber-300/85 shadow-[0_8px_18px_rgba(18,69,184,0.42),0_0_10px_rgba(56,189,248,0.28)]"
-                    : "bg-gradient-to-b from-white via-[#f7faff] to-[#dceaff] text-[#072269] font-extrabold border-[1.5px] border-blue-200/95 shadow-[0_4px_10px_rgba(18,69,184,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] hover:border-blue-400"
+                    ? "btn-sheen -translate-y-1 bg-gradient-to-b from-[#3b82f6]/92 via-[#1245b8]/92 to-[#072269]/95 text-white font-black border border-white/85 shadow-[0_8px_18px_rgba(18,69,184,0.42),inset_0_1.5px_0_rgba(255,255,255,0.6)]"
+                    : "hp-mirror-btn text-[#072269] font-extrabold hover:border-blue-400"
                 }`}
               >
                 <span

@@ -11,7 +11,7 @@ export default function QuoteModal({
 }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <div className="hp-mirror-glass w-full max-w-md overflow-hidden rounded-3xl">
         <div className="flex items-center justify-between bg-gradient-to-r from-[#103b7a] to-[#ff6a00] px-5 py-4 text-white">
           <div>
             <h3 className="text-base font-black">B2B Account & Smart Bulk Quote</h3>

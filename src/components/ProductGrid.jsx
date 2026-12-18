@@ -34,7 +34,7 @@ const ProductGrid = memo(function ProductGrid({
   return (
     <section id="featuredProducts" className="max-w-6xl mx-auto px-2.5 sm:px-5 pt-2 pb-20">
       {products.length === 0 ? (
-        <div className="rounded-3xl bg-white border border-dashed border-blue-200 p-8 text-center">
+        <div className="hp-mirror-glass rounded-3xl p-8 text-center">
           <p className="text-slate-600 font-semibold text-sm">No products matched your search.</p>
           <button
             type="button"
@@ -52,16 +52,16 @@ const ProductGrid = memo(function ProductGrid({
             return (
               <article
                 key={product.id}
-                className="hp-product-card group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white via-[#f8fbff] to-[#dceaff] border-[1.5px] border-blue-300/95 p-2.5 sm:p-3.5 flex flex-col items-center text-center shadow-[0_6px_18px_rgba(18,69,184,0.13)] hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl hover:border-blue-500 transition-transform duration-200"
+                className="hp-product-card hp-mirror-glass group relative overflow-hidden rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 flex flex-col items-center text-center hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl transition-transform duration-200"
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-3 top-0.5 h-1 rounded-full bg-white/85"
+                  className="pointer-events-none absolute inset-x-3 top-0.5 h-1 rounded-full bg-white/90"
                 />
 
                 <div
                   onClick={() => onOpen3D(product)}
-                  className="w-full h-36 sm:h-44 flex items-center justify-center rounded-xl bg-white p-1.5 cursor-pointer group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-36 sm:h-44 flex items-center justify-center rounded-xl bg-white/85 border border-white/90 p-1.5 cursor-pointer group-hover:scale-105 transition-transform duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.98)]"
                 >
                   <ProductPackArt
                     product={product}

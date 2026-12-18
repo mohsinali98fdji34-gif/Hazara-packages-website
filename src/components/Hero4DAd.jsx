@@ -127,16 +127,16 @@ export default function Hero4DAd({
             {t.heroSub}
           </p>
 
-          {/* Compact Animated Neon-Rimmed Perks Pills */}
+          {/* Compact Animated Neon-Rimmed Glass Perks Pills */}
           <div className="hero-stagger mt-2 flex flex-wrap gap-1 sm:mt-3 sm:gap-2">
             {[
-              { label: "Factory Rates", ring: "border-cyan-300 text-[#072269]" },
-              { label: "360° 3D View", ring: "border-pink-300 text-[#6b1152]" },
-              { label: "35-Min Fleet", ring: "border-amber-300 text-[#92400e]" },
+              { label: "Factory Rates", ring: "border-white/90 text-[#072269]" },
+              { label: "360° 3D View", ring: "border-white/90 text-[#6b1152]" },
+              { label: "35-Min Fleet", ring: "border-white/90 text-[#92400e]" },
             ].map((perk) => (
               <span
                 key={perk.label}
-                className={`rounded-lg border ${perk.ring} bg-white/95 px-1.5 py-0.5 text-[9px] font-extrabold shadow-2xs sm:px-2.5 sm:py-1 sm:text-[11px]`}
+                className={`hp-mirror-btn rounded-lg border ${perk.ring} px-1.5 py-0.5 text-[9px] font-extrabold sm:px-2.5 sm:py-1 sm:text-[11px]`}
               >
                 ✓ {perk.label}
               </span>
@@ -175,12 +175,12 @@ export default function Hero4DAd({
             }}
           />
 
-          {/* 4 Orbiting Floating Satellite Products With Distinct Color Borders */}
+          {/* 4 Orbiting Floating Satellite Products With Crystal Mirror Glass Frames */}
           <button
             type="button"
             onClick={() => onOpen3D(satellites[0])}
             title={satellites[0].name}
-            className="hp-ad-sat-a absolute -left-1 top-0 z-10 flex h-11 w-11 flex-col items-center justify-center rounded-2xl border-2 border-cyan-400/90 bg-gradient-to-b from-white to-[#e0f7ff] p-1 shadow-[0_6px_16px_rgba(6,182,212,0.28)] hover:scale-110 transition sm:left-3 sm:top-2 sm:z-30 sm:h-20 sm:w-20 sm:p-1.5"
+            className="hp-ad-sat-a hp-mirror-btn absolute -left-1 top-0 z-10 flex h-11 w-11 flex-col items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:left-3 sm:top-2 sm:z-30 sm:h-20 sm:w-20 sm:p-1.5"
           >
             <ProductPackArt product={satellites[0]} priority className="h-8 w-8 sm:h-14 sm:w-14" />
           </button>
@@ -189,7 +189,7 @@ export default function Hero4DAd({
             type="button"
             onClick={() => onOpen3D(satellites[1])}
             title={satellites[1].name}
-            className="hp-ad-sat-b absolute -right-1 top-0 z-10 flex h-11 w-11 flex-col items-center justify-center rounded-2xl border-2 border-pink-400/90 bg-gradient-to-b from-white to-[#fdf2f8] p-1 shadow-[0_6px_16px_rgba(236,72,153,0.26)] hover:scale-110 transition sm:right-4 sm:top-3 sm:z-30 sm:h-20 sm:w-20 sm:p-1.5"
+            className="hp-ad-sat-b hp-mirror-btn absolute -right-1 top-0 z-10 flex h-11 w-11 flex-col items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:right-4 sm:top-3 sm:z-30 sm:h-20 sm:w-20 sm:p-1.5"
           >
             <ProductPackArt product={satellites[1]} priority className="h-8 w-8 sm:h-14 sm:w-14" />
           </button>
@@ -198,7 +198,7 @@ export default function Hero4DAd({
             type="button"
             onClick={() => onOpen3D(satellites[2])}
             title={satellites[2].name}
-            className="hp-ad-sat-b absolute bottom-5 -left-1 z-10 flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-emerald-400/90 bg-gradient-to-b from-white to-[#ecfdf5] p-1 shadow-[0_6px_16px_rgba(16,185,129,0.26)] hover:scale-110 transition sm:bottom-7 sm:left-4 sm:z-30 sm:h-18 sm:w-18"
+            className="hp-ad-sat-b hp-mirror-btn absolute bottom-5 -left-1 z-10 flex h-11 w-11 items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:bottom-7 sm:left-4 sm:z-30 sm:h-18 sm:w-18"
           >
             <ProductPackArt product={satellites[2]} priority className="h-8 w-8 sm:h-12 sm:w-12" />
           </button>
@@ -207,14 +207,14 @@ export default function Hero4DAd({
             type="button"
             onClick={() => onOpen3D(satellites[3])}
             title={satellites[3].name}
-            className="hp-ad-sat-a absolute bottom-5 -right-1 z-10 flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-amber-400/90 bg-gradient-to-b from-white to-[#fffbeb] p-1 shadow-[0_6px_16px_rgba(245,158,11,0.28)] hover:scale-110 transition sm:bottom-7 sm:right-4 sm:z-30 sm:h-18 sm:w-18"
+            className="hp-ad-sat-a hp-mirror-btn absolute bottom-5 -right-1 z-10 flex h-11 w-11 items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:bottom-7 sm:right-4 sm:z-30 sm:h-18 sm:w-18"
           >
             <ProductPackArt product={satellites[3]} priority className="h-8 w-8 sm:h-12 sm:w-12" />
           </button>
 
-          {/* Central Motion Spotlight Card With Rainbow Prism LED Border */}
+          {/* Central Motion Spotlight Card With Crystal Mirror Glass & Prism Frame */}
           <div className="hp-prism-card relative z-20 w-[132px] sm:w-[228px]">
-            <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-b from-white via-[#f7faff] to-[#e0ecff] p-2.5 text-center shadow-[inset_0_2px_6px_rgba(255,255,255,0.95)] sm:p-4">
+            <div className="hp-mirror-glass relative overflow-hidden rounded-[22px] p-2.5 text-center sm:p-4">
               {/* Top Multi-Color Discount Ribbon */}
               <div className="flex items-center justify-between gap-1">
                 <span className="truncate rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#7c3aed] to-[#ec4899] px-1.5 py-0.5 text-[7.5px] font-black text-white shadow-xs sm:px-2.5 sm:text-[10px]">
@@ -265,7 +265,7 @@ export default function Hero4DAd({
                 {activeScene.tag}
               </p>
 
-              <div className="mt-1.5 flex items-center justify-between gap-1 rounded-xl bg-white/95 px-2 py-1 border border-blue-200/80 shadow-2xs sm:mt-2 sm:px-2.5 sm:py-1.5">
+              <div className="mt-1.5 flex items-center justify-between gap-1 rounded-xl bg-white/78 px-2 py-1 border border-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] sm:mt-2 sm:px-2.5 sm:py-1.5">
                 <span className="whitespace-nowrap text-[11px] font-black text-[#1245b8] sm:text-sm">
                   {formatMoney(activeProduct.price, currency)}
                 </span>

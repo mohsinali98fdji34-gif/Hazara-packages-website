@@ -637,7 +637,68 @@
 
 .hp-hero-prism-bg {
   background:
-    radial-gradient(circle at 18% 25%, #ffffff 0%, #f5faff 46%, rgba(236, 254, 255, 0.92) 72%, #e0e7ff 100%);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(235, 246, 255, 0.56) 48%, rgba(224, 242, 254, 0.68) 100%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Global Crystal Mirror-Glass Front Surfaces */
+.hp-mirror-bar {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(232, 243, 255, 0.56) 50%, rgba(255, 255, 255, 0.74) 100%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 28px rgba(7, 34, 105, 0.22);
+}
+
+.hp-mirror-dock {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(226, 239, 255, 0.66) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 -8px 26px rgba(7, 34, 105, 0.24);
+}
+
+.hp-mirror-glass {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(240, 248, 255, 0.62) 52%, rgba(219, 234, 254, 0.72) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.42),
+    0 10px 26px rgba(7, 34, 105, 0.22);
+}
+
+.hp-mirror-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.08) 24%,
+    transparent 45%,
+    rgba(255, 255, 255, 0.08) 82%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  z-index: 2;
+}
+
+.hp-mirror-btn {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 247, 255, 0.66) 55%, rgba(219, 234, 254, 0.78) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 5px 14px rgba(7, 34, 105, 0.16);
 }
 
 .hp-hero-prism-a {
