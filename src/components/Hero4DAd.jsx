@@ -1,102 +1,69 @@
-import { useState, useEffect, useMemo } from "react";
-import { ArrowRight, Box, Plus, Zap } from "lucide-react";
-import { PRODUCTS } from "../data/catalog";
-import { formatMoney } from "../i18n/translations";
-import { ProductPackArt } from "./ArtworkIcons";
+import { useState, useEffect } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, Zap } from "lucide-react";
 
-const SPOTLIGHT_SCENES = [
-  {
-    productId: "cleaning-pro-bundle",
-    customImg: "/assets/hd/hero-trolley.jpg",
-    coverImg: true,
-    badge: "MEGA TROLLEY",
-    highlight: "18% OFF • 4-PACK DEAL",
-    tag: "Commercial Cleaning Fleet",
-  },
-  {
-    productId: "hp-corrugated-box",
-    customImg: "/assets/hd/bulk-truck.jpg",
-    coverImg: true,
-    badge: "BULK FLEET",
-    highlight: "UP TO 50% • DISPATCH",
-    tag: "35-Min Wholesale Van",
-  },
-  {
-    productId: "hp-corrugated-box",
-    badge: "5-PLY KRAFT",
-    highlight: "16% OFF • 20 PCS",
-    tag: "Heavy Master Cartons",
-  },
-  {
-    productId: "ultra-soft-tissue",
-    badge: "ROSE VELVET",
-    highlight: "15% OFF • 24 BOXES",
-    tag: "2-Ply Luxury Case",
-  },
-  {
-    productId: "food-tubs-50",
-    badge: "BISTRO TUBS",
-    highlight: "17% OFF • BPA FREE",
-    tag: "50 Containers + Lids",
-  },
-  {
-    productId: "thermapole-cooler",
-    badge: "COLD CHAIN",
-    highlight: "17% OFF • INSULATED",
-    tag: "24L High-Density Box",
-  },
-  {
-    productId: "hdpe-poly-bags",
-    badge: "POLY CARRIERS",
-    highlight: "10% OFF • 5KG PACK",
-    tag: "Tear-Resistant Handle",
-  },
-  {
-    productId: "flour-25kg",
-    badge: "CHAKI ATTA",
-    highlight: "WHOLESALE PACK",
-    tag: "Fresh 25kg Wheat Bag",
-  },
+const HERO_SLIDES = [
+  { img: "/assets/hero-ads/banner-wholesale.jpg", title: "Wholesale Partner", category: "all", landscape: true },
+  { img: "/assets/hero-ads/banner-grocery.jpg", title: "Grocery Items", category: "grocery", landscape: true },
+  { img: "/assets/hero-ads/card-01.jpg", title: "All Products", category: "all", landscape: false },
+  { img: "/assets/hero-ads/card-02.jpg", title: "Groceries", category: "grocery", landscape: false },
+  { img: "/assets/hero-ads/card-03.jpg", title: "Food Items", category: "grocery", landscape: false },
+  { img: "/assets/hero-ads/card-04.jpg", title: "Cleaning Items", category: "cleaning", landscape: false },
+  { img: "/assets/hero-ads/card-05.jpg", title: "Paper Products", category: "paper", landscape: false },
+  { img: "/assets/hero-ads/card-06.jpg", title: "Hardware", category: "all", landscape: false },
+  { img: "/assets/hero-ads/card-07.jpg", title: "Plastic Items", category: "plastic", landscape: false },
+  { img: "/assets/hero-ads/card-08.jpg", title: "Textiles", category: "all", landscape: false },
+  { img: "/assets/hero-ads/card-09.jpg", title: "Disposable Items", category: "plastic", landscape: false },
+  { img: "/assets/hero-ads/card-10.jpg", title: "Packaging", category: "packaging", landscape: false },
+  { img: "/assets/hero-ads/card-11.jpg", title: "Fresh Vegetables", category: "grocery", landscape: false },
+  { img: "/assets/hero-ads/card-12.jpg", title: "Fresh Fruits", category: "grocery", landscape: false },
+  { img: "/assets/hero-ads/card-13.jpg", title: "Flour & Atta", category: "grocery", landscape: false },
+  { img: "/assets/hero-ads/card-14.jpg", title: "Cooking Oil", category: "grocery", landscape: false },
+  { img: "/assets/hero-ads/card-15.jpg", title: "Tea & Beverages", category: "grocery", landscape: false },
+  { img: "/assets/hero-ads/card-16.jpg", title: "Cleaning Items", category: "cleaning", landscape: false },
+  { img: "/assets/hero-ads/card-17.jpg", title: "Pasta & Dry Foods", category: "grocery", landscape: false },
+  { img: "/assets/hero-ads/card-18.jpg", title: "Tissue & Paper", category: "tissue", landscape: false },
+  { img: "/assets/hero-ads/card-19.jpg", title: "Fast Delivery", category: "all", landscape: false },
+  { img: "/assets/hero-ads/card-20.jpg", title: "Best Prices", category: "all", landscape: false },
 ];
 
 export default function Hero4DAd({
   t,
-  currency,
   reducedMotion,
   heroTiltRef,
-  onOpen3D,
-  onAddQuick,
+  onSelectCategory,
   onShopNow,
 }) {
   const [sceneIdx, setSceneIdx] = useState(0);
 
+  // Auto-advance step by step sequentially through all 22 slides
   useEffect(() => {
     if (reducedMotion) return;
-    const timer = setInterval(() => {
-      if ((window.scrollY || 0) < 320) {
-        setSceneIdx((prev) => (prev + 1) % SPOTLIGHT_SCENES.length);
+    const timer = window.setInterval(() => {
+      if ((window.scrollY || 0) < 340) {
+        setSceneIdx((prev) => (prev + 1) % HERO_SLIDES.length);
       }
-    }, 2300);
-    return () => clearInterval(timer);
+    }, 2000);
+    return () => window.clearInterval(timer);
   }, [reducedMotion]);
 
-  const activeScene = SPOTLIGHT_SCENES[sceneIdx];
-  const activeProduct = useMemo(
-    () => PRODUCTS.find((p) => p.id === activeScene.productId) || PRODUCTS[0],
-    [activeScene.productId]
-  );
+  // Silently preload only the next upcoming slide for instant flicker-free step transitions
+  useEffect(() => {
+    const nextSlide = HERO_SLIDES[(sceneIdx + 1) % HERO_SLIDES.length];
+    const preload = new Image();
+    preload.src = nextSlide.img;
+  }, [sceneIdx]);
 
-  // Pick 4 surrounding orbiting satellite products distinct from active spotlight
-  const satellites = useMemo(() => {
-    const others = PRODUCTS.filter((p) => !p.isSubCatalog && p.id !== activeProduct.id);
-    const offset = (sceneIdx * 2) % others.length;
-    return [0, 1, 2, 3].map((i) => others[(offset + i) % others.length]);
-  }, [activeProduct.id, sceneIdx]);
+  const activeSlide = HERO_SLIDES[sceneIdx];
+  const prevSlide = HERO_SLIDES[(sceneIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length];
+  const nextSlide = HERO_SLIDES[(sceneIdx + 1) % HERO_SLIDES.length];
+
+  const handleNext = () => setSceneIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+  const handlePrev = () => setSceneIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
 
   return (
-    <div className="relative z-20 flex flex-col justify-between">
-      {/* Main Split Stage: Animated Color-Lit Copy + Dynamic 5D Motion Product Stage */}
-      <div className="grid grid-cols-12 items-center gap-2 px-3.5 pt-4 pb-5 sm:gap-6 sm:px-10 sm:pt-7 sm:pb-8">
+    <div className="relative z-20 flex flex-col justify-between h-full">
+      {/* Main Split Stage: Animated Color-Lit Copy + Step-by-Step 5D Motion Carousel */}
+      <div className="grid grid-cols-12 items-center gap-1.5 px-3 pt-3 pb-3 sm:gap-6 sm:px-10 sm:pt-5 sm:pb-5 h-full">
         {/* Left Side Animated Color-Motion & Lit Typography */}
         <div className="col-span-6 flex flex-col items-start">
           {/* Glowing Multi-Color 5D Live Ad Pill */}
@@ -105,7 +72,7 @@ export default function Hero4DAd({
             <span>5D MOTION AD • HAZARA</span>
           </div>
 
-          <h1 className="hero-stagger text-[24px] font-black leading-[1.03] tracking-tight sm:text-[52px]">
+          <h1 className="hero-stagger text-[23px] font-black leading-[1.03] tracking-tight sm:text-[50px]">
             <span className="hp-text-motion-1 block drop-shadow-[0_2px_10px_rgba(37,99,235,0.22)]">
               {t.heroLine1}
             </span>
@@ -123,7 +90,7 @@ export default function Hero4DAd({
             </span>
           </h1>
 
-          <p className="hp-sub-lit hero-stagger mt-1.5 text-[10.5px] font-black leading-snug sm:mt-3 sm:text-base">
+          <p className="hp-sub-lit hero-stagger mt-1.5 text-[10px] font-black leading-snug sm:mt-3 sm:text-base">
             {t.heroSub}
           </p>
 
@@ -136,7 +103,7 @@ export default function Hero4DAd({
             ].map((perk) => (
               <span
                 key={perk.label}
-                className={`hp-mirror-btn rounded-lg border ${perk.ring} px-1.5 py-0.5 text-[9px] font-extrabold sm:px-2.5 sm:py-1 sm:text-[11px]`}
+                className={`hp-mirror-btn rounded-lg border ${perk.ring} px-1.5 py-0.5 text-[8.5px] font-extrabold sm:px-2.5 sm:py-1 sm:text-[11px]`}
               >
                 ✓ {perk.label}
               </span>
@@ -144,11 +111,11 @@ export default function Hero4DAd({
           </div>
 
           {/* Primary Shop CTA With Animated Multi-Color Glow */}
-          <div className="hero-stagger mt-3 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-3">
+          <div className="hero-stagger mt-2.5 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-3">
             <button
               type="button"
               onClick={onShopNow}
-              className="btn-sheen inline-flex items-center gap-1.5 rounded-full border border-cyan-200/90 bg-gradient-to-r from-[#0ea5e9] via-[#2563eb] to-[#9333ea] px-4 py-2 text-[12.5px] font-black text-white shadow-[0_8px_22px_rgba(79,70,229,0.45),0_0_16px_rgba(0,242,234,0.3)] transition-transform hover:scale-[1.03] active:scale-[0.98] sm:gap-2.5 sm:px-7 sm:py-3 sm:text-lg"
+              className="btn-sheen inline-flex items-center gap-1.5 rounded-full border border-cyan-200/90 bg-gradient-to-r from-[#0ea5e9] via-[#2563eb] to-[#9333ea] px-4 py-2 text-[12px] font-black text-white shadow-[0_8px_22px_rgba(79,70,229,0.45),0_0_16px_rgba(0,242,234,0.3)] transition-transform hover:scale-[1.03] active:scale-[0.98] sm:gap-2.5 sm:px-7 sm:py-3 sm:text-lg"
             >
               {t.shopNow}
               <ArrowRight className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
@@ -156,144 +123,106 @@ export default function Hero4DAd({
           </div>
         </div>
 
-        {/* Right Side: Hatke 5D Multi-Color Motion Product Stage */}
+        {/* Right Side: Step-by-Step Next-Sliding 5D Motion Carousel (All 22 Cartoon Pics) */}
         <div
           ref={heroTiltRef}
-          className="col-span-6 relative flex h-[240px] items-center justify-center transition-transform duration-200 ease-out sm:h-[350px]"
+          className="col-span-6 relative flex h-[282px] flex-col items-center justify-center transition-transform duration-200 ease-out sm:h-[385px]"
         >
-          {/* Rotating Mixed-Color Neon Orbital Halo */}
+          {/* Rotating Mixed-Color Neon Orbital Halo Behind Active Slide */}
           <div
             aria-hidden="true"
-            className="hp-ad-ring hp-hero-neon-ring pointer-events-none absolute h-[182px] w-[182px] rounded-full sm:h-[312px] sm:w-[312px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute h-[142px] w-[142px] rounded-full border border-cyan-300/60 sm:h-[240px] sm:w-[240px]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(56,189,248,0.22) 52%, transparent 100%)",
-            }}
+            className="hp-ad-ring hp-hero-neon-ring pointer-events-none absolute h-[200px] w-[200px] rounded-full sm:h-[320px] sm:w-[320px]"
           />
 
-          {/* 4 Orbiting Floating Satellite Products With Crystal Mirror Glass Frames */}
-          <button
-            type="button"
-            onClick={() => onOpen3D(satellites[0])}
-            title={satellites[0].name}
-            className="hp-ad-sat-a hp-mirror-btn absolute -left-1 top-0 z-10 flex h-11 w-11 flex-col items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:left-3 sm:top-2 sm:z-30 sm:h-20 sm:w-20 sm:p-1.5"
-          >
-            <ProductPackArt product={satellites[0]} className="h-8 w-8 sm:h-14 sm:w-14" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onOpen3D(satellites[1])}
-            title={satellites[1].name}
-            className="hp-ad-sat-b hp-mirror-btn absolute -right-1 top-0 z-10 flex h-11 w-11 flex-col items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:right-4 sm:top-3 sm:z-30 sm:h-20 sm:w-20 sm:p-1.5"
-          >
-            <ProductPackArt product={satellites[1]} className="h-8 w-8 sm:h-14 sm:w-14" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onOpen3D(satellites[2])}
-            title={satellites[2].name}
-            className="hp-ad-sat-b hp-mirror-btn absolute bottom-5 -left-1 z-10 flex h-11 w-11 items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:bottom-7 sm:left-4 sm:z-30 sm:h-18 sm:w-18"
-          >
-            <ProductPackArt product={satellites[2]} className="h-8 w-8 sm:h-12 sm:w-12" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onOpen3D(satellites[3])}
-            title={satellites[3].name}
-            className="hp-ad-sat-a hp-mirror-btn absolute bottom-5 -right-1 z-10 flex h-11 w-11 items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:bottom-7 sm:right-4 sm:z-30 sm:h-18 sm:w-18"
-          >
-            <ProductPackArt product={satellites[3]} className="h-8 w-8 sm:h-12 sm:w-12" />
-          </button>
-
-          {/* Central Motion Spotlight Card With Crystal Mirror Glass & Prism Frame */}
-          <div className="hp-prism-card relative z-20 w-[132px] sm:w-[228px]">
-            <div className="hp-mirror-glass relative overflow-hidden rounded-[22px] p-2.5 text-center sm:p-4">
-              {/* Top Multi-Color Discount Ribbon */}
-              <div className="flex items-center justify-between gap-1">
-                <span className="truncate rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#7c3aed] to-[#ec4899] px-1.5 py-0.5 text-[7.5px] font-black text-white shadow-xs sm:px-2.5 sm:text-[10px]">
-                  {activeScene.highlight}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onOpen3D(activeProduct)}
-                  aria-label="Inspect in 3D"
-                  className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-100 text-[#0b3ba8] hover:bg-blue-600 hover:text-white transition sm:h-6 sm:w-6"
-                >
-                  <Box className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" />
-                </button>
-              </div>
-
-              {/* Dynamic Motion Showcase Picture (Live 3D Float + Glow Sweep) */}
+          {/* Desktop Side Peek Previous & Upcoming Motion Cards */}
+          {!activeSlide.landscape && (
+            <>
               <button
                 type="button"
-                onClick={() => onOpen3D(activeProduct)}
-                className="btn-sheen mx-auto mt-1.5 flex h-[78px] w-full items-center justify-center overflow-hidden rounded-xl bg-white p-1 focus:outline-none sm:mt-2 sm:h-[144px]"
+                onClick={handlePrev}
+                title={prevSlide.title}
+                className="hp-ad-sat-a hp-mirror-btn hidden sm:flex absolute left-1 top-1/2 -translate-y-1/2 z-10 h-[150px] w-[94px] overflow-hidden rounded-2xl p-1 opacity-75 hover:opacity-100 hover:scale-105 transition"
               >
-                {activeScene.customImg ? (
-                  <img
-                    key={activeScene.customImg}
-                    src={activeScene.customImg}
-                    alt={activeScene.badge}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className={`hp-hero-pic-motion h-full w-full ${
-                      activeScene.coverImg ? "object-cover rounded-lg" : "object-contain"
-                    } select-none`}
-                  />
-                ) : (
-                  <ProductPackArt
-                    product={activeProduct}
-                    priority
-                    className="hp-hero-pic-motion h-[72px] w-[72px] drop-shadow-md sm:h-[134px] sm:w-[134px]"
-                  />
-                )}
+                <img
+                  src={prevSlide.img}
+                  alt={prevSlide.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full rounded-xl object-cover select-none"
+                />
               </button>
 
-              {/* Animated Lit Spotlight Title + Tag + Quick Add */}
-              <h3 className="hp-text-motion-1 mt-1 truncate text-[11px] font-black sm:text-sm">
-                {activeScene.customImg ? activeScene.badge : activeProduct.name}
-              </h3>
-              <p className="truncate text-[9px] font-bold text-slate-600 sm:text-[11px]">
-                {activeScene.tag}
-              </p>
+              <button
+                type="button"
+                onClick={handleNext}
+                title={nextSlide.title}
+                className="hp-ad-sat-b hp-mirror-btn hidden sm:flex absolute right-1 top-1/2 -translate-y-1/2 z-10 h-[150px] w-[94px] overflow-hidden rounded-2xl p-1 opacity-75 hover:opacity-100 hover:scale-105 transition"
+              >
+                <img
+                  src={nextSlide.img}
+                  alt={nextSlide.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full rounded-xl object-cover select-none"
+                />
+              </button>
+            </>
+          )}
 
-              <div className="mt-1.5 flex items-center justify-between gap-1 rounded-xl bg-white/78 px-2 py-1 border border-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] sm:mt-2 sm:px-2.5 sm:py-1.5">
-                <span className="whitespace-nowrap text-[11px] font-black text-[#1245b8] sm:text-sm">
-                  {formatMoney(activeProduct.price, currency)}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onAddQuick(activeProduct.id)}
-                  aria-label={`Add ${activeProduct.name}`}
-                  className="flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#2563eb] via-[#7c3aed] to-[#ec4899] px-2 py-0.5 text-[9.5px] font-black text-white hover:brightness-110 active:scale-95 transition sm:px-2.5 sm:py-1 sm:text-[11px]"
-                >
-                  <Plus className="h-2.5 w-2.5 sm:h-3 sm:w-3" /> Add
-                </button>
+          {/* Central Active Motion Card (Auto Steps Next Sequentially With 3D Slide Entrance) */}
+          <div
+            className={`hp-prism-card relative z-20 transition-all duration-300 ${
+              activeSlide.landscape
+                ? "w-[172px] sm:w-[348px]"
+                : "w-[144px] sm:w-[208px]"
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => onSelectCategory(activeSlide.category)}
+              className="hp-mirror-glass relative block w-full overflow-hidden rounded-[22px] p-1 text-left focus:outline-none sm:p-1.5"
+            >
+              <div
+                key={sceneIdx}
+                className={`hp-step-next-motion relative w-full overflow-hidden rounded-[18px] bg-white ${
+                  activeSlide.landscape
+                    ? "h-[118px] sm:h-[228px]"
+                    : "h-[222px] sm:h-[318px]"
+                }`}
+              >
+                <img
+                  src={activeSlide.img}
+                  alt={activeSlide.title}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center select-none"
+                />
               </div>
-            </div>
+            </button>
           </div>
 
-          {/* Interactive Motion Scene Dots */}
-          <div className="absolute -bottom-0.5 z-30 flex items-center gap-1 rounded-full bg-[#072269]/90 px-2 py-1 border border-cyan-300/40">
-            {SPOTLIGHT_SCENES.map((sc, idx) => (
-              <button
-                key={`${sc.productId}-${idx}`}
-                type="button"
-                aria-label={`Show ${sc.badge}`}
-                onClick={() => setSceneIdx(idx)}
-                className={`h-1.5 rounded-full transition-all ${
-                  idx === sceneIdx ? "w-4 bg-gradient-to-r from-cyan-300 via-amber-300 to-pink-400" : "w-1.5 bg-white/45"
-                }`}
-              />
-            ))}
+          {/* Step-by-Step Next / Prev Control Bar + Live Counter (1 / 22 -> 22 / 22) */}
+          <div className="hp-mirror-btn relative z-30 mt-2 flex items-center gap-1.5 rounded-full px-2 py-1 text-[#072269]">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous Ad Picture"
+              className="flex h-5 w-5 items-center justify-center rounded-full bg-white/90 text-[#072269] hover:bg-blue-600 hover:text-white active:scale-90 transition sm:h-6 sm:w-6"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </button>
+            <span className="hp-text-motion-1 px-1 text-[9.5px] font-black tracking-tight sm:text-xs select-none whitespace-nowrap">
+              {sceneIdx + 1} / {HERO_SLIDES.length} • {activeSlide.title}
+            </span>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next Ad Picture"
+              className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#2563eb] to-[#ec4899] text-white hover:brightness-110 active:scale-90 transition sm:h-6 sm:w-6"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
       </div>

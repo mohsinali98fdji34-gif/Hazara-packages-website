@@ -208,7 +208,7 @@ export default function App() {
                 heroPaused ? "hp-offscreen-paused" : ""
               }`}
             >
-              <div className="hp-hero-prism-bg relative h-[292px] sm:h-[416px] overflow-hidden rounded-[24px] sm:rounded-[28px]">
+              <div className="hp-hero-prism-bg relative min-h-[312px] sm:h-[430px] overflow-hidden rounded-[24px] sm:rounded-[28px]">
                 {/* Multi-Color Moving Prism Plasma Mixture Inside Box */}
                 <div
                   aria-hidden="true"
@@ -281,11 +281,9 @@ export default function App() {
                 {/* Redesigned Single 5D Multi-Color Animated Ad Showcase */}
                 <Hero4DAd
                   t={t}
-                  currency={currency}
                   reducedMotion={reducedMotion}
                   heroTiltRef={heroTiltRef}
-                  onOpen3D={(product) => setViewerProduct(product)}
-                  onAddQuick={(productId) => handleUpdateQty(productId, 1)}
+                  onSelectCategory={handleSelectCategory}
                   onShopNow={() => {
                     const el = document.getElementById("featuredProducts");
                     if (el) el.scrollIntoView({ behavior: "smooth" });
