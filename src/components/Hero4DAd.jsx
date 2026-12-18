@@ -73,7 +73,7 @@ export default function Hero4DAd({
             <span>5D MOTION AD • HAZARA</span>
           </div>
 
-          <h1 className="hero-stagger text-[23px] font-black leading-[1.03] tracking-tight sm:text-[50px]">
+          <h1 className="hero-stagger text-[21px] min-[390px]:text-[23px] font-black leading-[1.03] tracking-tight sm:text-[50px]">
             <span className="hp-text-motion-1 block drop-shadow-[0_2px_10px_rgba(37,99,235,0.22)]">
               {t.heroLine1}
             </span>
@@ -91,7 +91,7 @@ export default function Hero4DAd({
             </span>
           </h1>
 
-          <p className="hp-sub-lit hero-stagger mt-1.5 text-[10px] font-black leading-snug sm:mt-3 sm:text-base">
+          <p className="hp-sub-lit hero-stagger mt-1.5 pr-1 text-[9.5px] min-[390px]:text-[10px] font-black leading-snug sm:mt-3 sm:pr-0 sm:text-base">
             {t.heroSub}
           </p>
 
@@ -174,8 +174,8 @@ export default function Hero4DAd({
           <div
             className={`hp-prism-card relative z-20 transition-all duration-300 ${
               activeSlide.landscape
-                ? "w-[172px] sm:w-[348px]"
-                : "w-[144px] sm:w-[208px]"
+                ? "w-[152px] min-[390px]:w-[164px] sm:w-[348px]"
+                : "w-[134px] min-[390px]:w-[144px] sm:w-[208px]"
             }`}
           >
             <button
@@ -187,8 +187,8 @@ export default function Hero4DAd({
                 key={sceneIdx}
                 className={`hp-step-next-motion relative w-full overflow-hidden rounded-[18px] bg-white ${
                   activeSlide.landscape
-                    ? "h-[118px] sm:h-[228px]"
-                    : "h-[222px] sm:h-[318px]"
+                    ? "h-[106px] min-[390px]:h-[114px] sm:h-[228px]"
+                    : "h-[208px] min-[390px]:h-[222px] sm:h-[318px]"
                 }`}
               >
                 <img
@@ -206,23 +206,23 @@ export default function Hero4DAd({
           </div>
 
           {/* Step-by-Step Next / Prev Control Bar + Live Counter (1 / 22 -> 22 / 22) */}
-          <div className="hp-mirror-btn relative z-30 mt-2 flex items-center gap-1.5 rounded-full px-2 py-1 text-[#072269]">
+          <div className="hp-mirror-btn relative z-30 mt-2 flex max-w-full items-center gap-1 rounded-full px-1.5 py-1 text-[#072269] sm:gap-1.5 sm:px-2">
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous Ad Picture"
-              className="flex h-5 w-5 items-center justify-center rounded-full bg-white/90 text-[#072269] hover:bg-blue-600 hover:text-white active:scale-90 transition sm:h-6 sm:w-6"
+              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/90 text-[#072269] hover:bg-blue-600 hover:text-white active:scale-90 transition sm:h-6 sm:w-6"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
-            <span className="hp-text-motion-1 px-1 text-[9.5px] font-black tracking-tight sm:text-xs select-none whitespace-nowrap">
+            <span className="hp-text-motion-1 max-w-[104px] min-[390px]:max-w-[118px] truncate px-0.5 text-[9px] font-black tracking-tight sm:max-w-none sm:px-1 sm:text-xs select-none whitespace-nowrap">
               {sceneIdx + 1} / {HERO_SLIDES.length} • {activeSlide.title}
             </span>
             <button
               type="button"
               onClick={handleNext}
               aria-label="Next Ad Picture"
-              className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#2563eb] to-[#ec4899] text-white hover:brightness-110 active:scale-90 transition sm:h-6 sm:w-6"
+              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#2563eb] to-[#ec4899] text-white hover:brightness-110 active:scale-90 transition sm:h-6 sm:w-6"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </button>

@@ -64,16 +64,16 @@ const Header = memo(function Header({
           />
 
           <div className="relative shrink-0">
-            <HpLogoMark className="hp-logo-3d w-[70px] h-[50px] sm:w-24 sm:h-16 transition-transform group-hover:scale-110" />
+            <HpLogoMark className="hp-logo-3d w-[58px] h-[42px] min-[390px]:w-[68px] min-[390px]:h-[48px] sm:w-24 sm:h-16 transition-transform group-hover:scale-110" />
           </div>
 
-          <div className="relative">
-            <div className="text-[21px] sm:text-[34px] font-black tracking-tight leading-none flex items-center gap-1.5">
+          <div className="relative min-w-0">
+            <div className="text-[19px] min-[390px]:text-[21px] sm:text-[34px] font-black tracking-tight leading-none flex items-center gap-1.5">
               <span className="hp-text-light-navy">HAZARA</span>
               <span className="hp-text-light-orange">PACKAGES</span>
             </div>
 
-            <div className="hp-subline-light text-[12.5px] sm:text-base font-black tracking-tight mt-0.5">
+            <div className="hp-subline-light text-[11.5px] min-[390px]:text-[12.5px] sm:text-base font-black tracking-tight mt-0.5">
               {t.brandSub}
             </div>
           </div>

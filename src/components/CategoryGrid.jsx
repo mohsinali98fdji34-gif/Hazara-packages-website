@@ -39,7 +39,7 @@ const CategoryGrid = memo(function CategoryGrid({
     <section
       ref={sectionRef}
       id="categoriesSection"
-      className={`max-w-7xl mx-auto px-1.5 sm:px-5 pt-4 pb-2.5 ${paused ? "hp-offscreen-paused" : ""}`}
+      className={`scroll-mt-40 md:scroll-mt-32 max-w-7xl mx-auto px-1.5 sm:px-5 pt-4 pb-2.5 ${paused ? "hp-offscreen-paused" : ""}`}
     >
       {/* Clean 4x2 Category Boxes with Different Multi-Color Animated LED Border Lighting */}
       <div className="grid grid-cols-4 gap-1.5 sm:gap-5">
@@ -74,25 +74,25 @@ const CategoryGrid = memo(function CategoryGrid({
                 </div>
 
                 {/* Crystal Mirror-Glass Royal Blue & Gold Signboard Footer Ribbon */}
-                <div className="flex w-full items-center justify-between gap-1 border-t border-white/65 bg-gradient-to-r from-[#072269]/88 via-[#1245b8]/82 to-[#1d4ed8]/88 px-1.5 py-2 sm:px-4 sm:py-3.5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]">
-                  <div className="min-w-0">
-                    <h3 className="text-[9.5px] sm:text-lg font-black tracking-tight text-white leading-[1.1] line-clamp-2 sm:line-clamp-1">
+                <div className="flex w-full items-center justify-between gap-0.5 sm:gap-1 border-t border-white/65 bg-gradient-to-r from-[#072269]/88 via-[#1245b8]/82 to-[#1d4ed8]/88 px-1.5 py-2 sm:px-4 sm:py-3.5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-[8.8px] min-[390px]:text-[9.5px] sm:text-lg font-black tracking-tight text-white leading-[1.1] line-clamp-2 sm:line-clamp-1">
                       {cat.name}
                     </h3>
-                    <p className="text-[8.5px] sm:text-xs font-extrabold text-amber-200 leading-none mt-1">
+                    <p className="text-[8px] min-[390px]:text-[8.5px] sm:text-xs font-extrabold text-amber-200 leading-none mt-1">
                       {cat.itemCount} Items
                     </p>
                   </div>
 
                   {/* Gold-Rimmed Royal Blue Arrow Orb */}
                   <span
-                    className={`shrink-0 w-5 h-5 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border border-amber-300/90 shadow-xs ${
+                    className={`shrink-0 w-4 h-4 min-[390px]:w-5 min-[390px]:h-5 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border border-amber-300/90 shadow-xs ${
                       isActive
                         ? "bg-amber-400 text-[#072269]"
                         : "bg-gradient-to-b from-[#60a5fa] to-[#0b3ba8] text-white"
                     }`}
                   >
-                    <ChevronRight className="w-3 h-3 sm:w-4.5 sm:h-4.5 stroke-[3]" />
+                    <ChevronRight className="w-2.5 h-2.5 min-[390px]:w-3 min-[390px]:h-3 sm:w-4.5 sm:h-4.5 stroke-[3]" />
                   </span>
                 </div>
               </div>

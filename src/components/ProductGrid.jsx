@@ -32,7 +32,7 @@ const ProductGrid = memo(function ProductGrid({
   };
 
   return (
-    <section id="featuredProducts" className="max-w-6xl mx-auto px-2.5 sm:px-5 pt-2 pb-20">
+    <section id="featuredProducts" className="scroll-mt-40 md:scroll-mt-32 max-w-6xl mx-auto px-2.5 sm:px-5 pt-2 pb-20">
       {products.length === 0 ? (
         <div className="hp-mirror-glass rounded-3xl p-8 text-center">
           <p className="text-slate-600 font-semibold text-sm">No products matched your search.</p>
