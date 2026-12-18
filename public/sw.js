@@ -1,4 +1,4 @@
-const CACHE_NAME = "hazara-packages-v9";
+const CACHE_NAME = "hazara-packages-v10";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -23,8 +23,8 @@ self.addEventListener("fetch", (event) => {
   // Never intercept byte-range or MP4 video streams (prevents 206 Cache.put failures & mobile stalls)
   if (event.request.headers.get("range") || url.pathname.endsWith(".mp4")) return;
 
-  // Only serve immutable /assets/ JS/CSS/images cache-first; let HTML/manifest bypass SW startup delay
-  if (!url.pathname.startsWith("/assets/")) return;
+  // Serve immutable /assets/ and manifest.json cache-first; let HTML navigate cleanly without SW startup wait
+  if (!url.pathname.startsWith("/assets/") && url.pathname !== "/manifest.json") return;
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {

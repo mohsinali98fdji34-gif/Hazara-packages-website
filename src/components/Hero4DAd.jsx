@@ -182,7 +182,7 @@ export default function Hero4DAd({
             title={satellites[0].name}
             className="hp-ad-sat-a hp-mirror-btn absolute -left-1 top-0 z-10 flex h-11 w-11 flex-col items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:left-3 sm:top-2 sm:z-30 sm:h-20 sm:w-20 sm:p-1.5"
           >
-            <ProductPackArt product={satellites[0]} priority className="h-8 w-8 sm:h-14 sm:w-14" />
+            <ProductPackArt product={satellites[0]} className="h-8 w-8 sm:h-14 sm:w-14" />
           </button>
 
           <button
@@ -191,7 +191,7 @@ export default function Hero4DAd({
             title={satellites[1].name}
             className="hp-ad-sat-b hp-mirror-btn absolute -right-1 top-0 z-10 flex h-11 w-11 flex-col items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:right-4 sm:top-3 sm:z-30 sm:h-20 sm:w-20 sm:p-1.5"
           >
-            <ProductPackArt product={satellites[1]} priority className="h-8 w-8 sm:h-14 sm:w-14" />
+            <ProductPackArt product={satellites[1]} className="h-8 w-8 sm:h-14 sm:w-14" />
           </button>
 
           <button
@@ -200,7 +200,7 @@ export default function Hero4DAd({
             title={satellites[2].name}
             className="hp-ad-sat-b hp-mirror-btn absolute bottom-5 -left-1 z-10 flex h-11 w-11 items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:bottom-7 sm:left-4 sm:z-30 sm:h-18 sm:w-18"
           >
-            <ProductPackArt product={satellites[2]} priority className="h-8 w-8 sm:h-12 sm:w-12" />
+            <ProductPackArt product={satellites[2]} className="h-8 w-8 sm:h-12 sm:w-12" />
           </button>
 
           <button
@@ -209,7 +209,7 @@ export default function Hero4DAd({
             title={satellites[3].name}
             className="hp-ad-sat-a hp-mirror-btn absolute bottom-5 -right-1 z-10 flex h-11 w-11 items-center justify-center rounded-2xl p-1 hover:scale-110 transition sm:bottom-7 sm:right-4 sm:z-30 sm:h-18 sm:w-18"
           >
-            <ProductPackArt product={satellites[3]} priority className="h-8 w-8 sm:h-12 sm:w-12" />
+            <ProductPackArt product={satellites[3]} className="h-8 w-8 sm:h-12 sm:w-12" />
           </button>
 
           {/* Central Motion Spotlight Card With Crystal Mirror Glass & Prism Frame */}

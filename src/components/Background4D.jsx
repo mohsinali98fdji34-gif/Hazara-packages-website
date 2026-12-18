@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const LIVE_SPOTS = [
   {
@@ -65,17 +65,27 @@ const SPARK_BOLTS = [
 ];
 
 export default function Background4D({ reducedMotion = false }) {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const onVis = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
   if (reducedMotion) return null;
 
   return (
     <div
-      className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-gradient-to-b from-[#051748] via-[#0d38a6] to-[#051748]"
+      className={`fixed inset-0 z-0 pointer-events-none overflow-hidden bg-gradient-to-b from-[#051748] via-[#0d38a6] to-[#051748] ${
+        hidden ? "hp-offscreen-paused" : ""
+      }`}
       style={{ contain: "strict", transform: "translateZ(0)" }}
       aria-hidden="true"
     >
       {/* Fast Spinning 5D TikTok-Energy Mixed Color Aurora Sweep */}
       <div
-        className="hp-live-aura pointer-events-none absolute left-1/2 top-1/2 h-[145vmax] w-[145vmax] opacity-75"
+        className="hp-live-aura pointer-events-none absolute left-1/2 top-1/2 h-[115vmax] w-[115vmax] opacity-75"
         style={{
           background:
             "conic-gradient(from 0deg, rgba(0,242,234,0.72) 0deg, rgba(255,255,255,0.65) 35deg, rgba(37,99,235,0.85) 80deg, transparent 120deg, rgba(255,0,80,0.65) 165deg, rgba(251,191,36,0.72) 205deg, rgba(255,255,255,0.6) 240deg, transparent 275deg, rgba(56,189,248,0.8) 320deg, rgba(0,242,234,0.72) 360deg)",
@@ -103,18 +113,17 @@ export default function Background4D({ reducedMotion = false }) {
         />
       ))}
 
-      {/* Fast Shooting Luminous Energy Sparks */}
+      {/* Fast Shooting Luminous Energy Sparks (Zero box-shadow paint cost) */}
       {SPARK_BOLTS.map((sp, i) => (
         <span
           key={i}
-          className="hp-live-spark pointer-events-none absolute h-3 w-3 rounded-full sm:h-4 sm:w-4"
+          className="hp-live-spark pointer-events-none absolute h-5 w-5 rounded-full sm:h-6 sm:w-6"
           style={{
             left: sp.left,
             top: sp.top,
             animationDelay: sp.delay,
             animationDuration: sp.dur,
-            background: `radial-gradient(circle, #ffffff 0%, ${sp.color} 45%, transparent 100%)`,
-            boxShadow: `0 0 18px 4px ${sp.color}`,
+            background: `radial-gradient(circle, #ffffff 0%, ${sp.color} 38%, transparent 74%)`,
           }}
         />
       ))}

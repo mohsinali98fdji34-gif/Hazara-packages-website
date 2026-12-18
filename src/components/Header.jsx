@@ -82,7 +82,7 @@ const Header = memo(function Header({
         {/* Desktop 4D Electric-Lit Search Bar */}
         <div className="hidden md:block flex-1 max-w-xl">
           <div className="hp-search-4d">
-            <div className="flex items-center bg-white/82 backdrop-blur-md rounded-full pl-4 pr-1.5 py-1.5 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95)]">
+            <div className="flex items-center bg-white/85 rounded-full pl-4 pr-1.5 py-1.5 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95)]">
               <input
                 type="search"
                 value={search}
@@ -107,7 +107,7 @@ const Header = memo(function Header({
       {/* Mobile 4D Electric-Lit Search Bar */}
       <div className="md:hidden px-3 pb-3">
         <div className="hp-search-4d">
-          <div className="flex items-center bg-white/82 backdrop-blur-md rounded-full pl-4 pr-1 py-1.5 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95)]">
+          <div className="flex items-center bg-white/85 rounded-full pl-4 pr-1 py-1.5 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.95)]">
             <input
               type="search"
               value={search}
