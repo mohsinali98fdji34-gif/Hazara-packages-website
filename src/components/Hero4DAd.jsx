@@ -64,7 +64,7 @@ export default function Hero4DAd({
   return (
     <div className="relative z-20 flex flex-col justify-between h-full">
       {/* Main Split Stage: Animated Color-Lit Copy + Step-by-Step 5D Motion Carousel */}
-      <div className="grid grid-cols-12 items-center gap-1.5 px-3 pt-3 pb-3 sm:gap-6 sm:px-10 sm:pt-5 sm:pb-5 h-full">
+      <div className="grid grid-cols-12 items-center gap-1.5 px-3 pt-7 pb-3 sm:gap-6 sm:px-10 sm:pt-5 sm:pb-5 h-full">
         {/* Left Side Animated Color-Motion & Lit Typography */}
         <div className="col-span-6 flex flex-col items-start">
           {/* Glowing Multi-Color 5D Live Ad Pill */}

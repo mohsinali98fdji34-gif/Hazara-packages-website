@@ -7,6 +7,8 @@ import {
   Headphones,
   ShieldCheck,
   Bot,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 import { TRANSLATIONS } from "./i18n/translations";
@@ -52,6 +54,8 @@ export default function App() {
 
   const heroTiltRef = useRef(null);
   const heroBoxRef = useRef(null);
+  const heroSwipeX = useRef(null);
+  const [heroShopOpen, setHeroShopOpen] = useState(false);
   const [heroPaused, setHeroPaused] = useState(false);
   const t = TRANSLATIONS[lang];
 
@@ -191,8 +195,28 @@ export default function App() {
           <section className="mx-auto max-w-6xl px-1.5 pt-2 sm:px-5 sm:pt-4">
             <div
               ref={heroBoxRef}
+              onTouchStart={(e) => {
+                heroSwipeX.current = e.touches[0].clientX;
+              }}
+              onTouchEnd={(e) => {
+                if (heroSwipeX.current === null) return;
+                const dx = e.changedTouches[0].clientX - heroSwipeX.current;
+                heroSwipeX.current = null;
+                if (dx <= -36) setHeroShopOpen(true);
+                else if (dx >= 36) setHeroShopOpen(false);
+              }}
+              onMouseDown={(e) => {
+                heroSwipeX.current = e.clientX;
+              }}
+              onMouseUp={(e) => {
+                if (heroSwipeX.current === null) return;
+                const dx = e.clientX - heroSwipeX.current;
+                heroSwipeX.current = null;
+                if (dx <= -45) setHeroShopOpen(true);
+                else if (dx >= 45) setHeroShopOpen(false);
+              }}
               onMouseMove={(e) => {
-                if (reducedMotion || !heroTiltRef.current) return;
+                if (reducedMotion || heroShopOpen || !heroTiltRef.current) return;
                 if (window.matchMedia && !window.matchMedia("(pointer: fine)").matches) return;
                 const r = e.currentTarget.getBoundingClientRect();
                 const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
@@ -200,95 +224,137 @@ export default function App() {
                 heroTiltRef.current.style.transform = `perspective(950px) rotateX(${(-ny * 4).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg)`;
               }}
               onMouseLeave={() => {
+                heroSwipeX.current = null;
                 if (heroTiltRef.current) {
                   heroTiltRef.current.style.transform = "";
                 }
               }}
-              className={`hp-hero-hatke relative shadow-xl ${
+              className={`hp-hero-hatke relative shadow-xl select-none ${
                 heroPaused ? "hp-offscreen-paused" : ""
               }`}
             >
-              <div className="hp-hero-prism-bg relative min-h-[312px] sm:h-[430px] overflow-hidden rounded-[24px] sm:rounded-[28px]">
-                {/* Multi-Color Moving Prism Plasma Mixture Inside Box */}
-                <div
-                  aria-hidden="true"
-                  className="hp-hero-prism-a pointer-events-none absolute -top-24 -left-16 h-[250px] w-[250px] rounded-full sm:h-[380px] sm:w-[380px]"
-                  style={{
-                    background:
-                      "radial-gradient(circle, rgba(0,242,234,0.34) 0%, rgba(139,92,246,0.22) 48%, transparent 74%)",
-                  }}
-                />
-                <div
-                  aria-hidden="true"
-                  className="hp-hero-prism-b pointer-events-none absolute -bottom-20 right-[18%] h-[230px] w-[230px] rounded-full sm:h-[340px] sm:w-[340px]"
-                  style={{
-                    background:
-                      "radial-gradient(circle, rgba(251,191,36,0.36) 0%, rgba(236,72,153,0.24) 48%, transparent 76%)",
-                  }}
-                />
-                <div
-                  aria-hidden="true"
-                  className="hp-hero-beam pointer-events-none absolute -top-[40%] left-[-30%] h-[180%] w-[45%]"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 45%, rgba(56,189,248,0.26) 65%, transparent 100%)",
-                  }}
-                />
-
-                {/* Sweeping Multi-Color Prism Wave Backdrop */}
-                <svg
-                  viewBox="0 0 1200 420"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full"
+              <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] overflow-hidden rounded-[24px] sm:rounded-[28px]">
+                {/* Mirror-Glass Swipe Control Pill to Open / Close Full-Fit Storefront */}
+                <button
+                  type="button"
+                  onClick={() => setHeroShopOpen((prev) => !prev)}
+                  aria-label={heroShopOpen ? "Swipe back to Motion Ad" : "Swipe open Hazara Storefront"}
+                  className="hp-mirror-btn absolute top-2 right-2 z-40 flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-black text-[#072269] transition hover:scale-105 active:scale-95 sm:top-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[11px]"
                 >
-                  <defs>
-                    <linearGradient id="wavePrismRim" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#00f2ea" stopOpacity="0.95" />
-                      <stop offset="35%" stopColor="#fbbf24" stopOpacity="0.98" />
-                      <stop offset="70%" stopColor="#ec4899" stopOpacity="0.95" />
-                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.98" />
-                    </linearGradient>
-                    <linearGradient id="wavePrismBody" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.9" />
-                      <stop offset="48%" stopColor="#1245b8" stopOpacity="0.96" />
-                      <stop offset="80%" stopColor="#0e7490" stopOpacity="0.96" />
-                      <stop offset="100%" stopColor="#072269" stopOpacity="0.99" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M0,413 C315,407 535,380 785,263 C975,173 1105,83 1200,13 L1200,32 C1108,100 980,190 790,278 C540,393 320,417 0,420 Z"
-                    fill="url(#wavePrismRim)"
-                  />
-                  <path
-                    d="M0,418 C320,414 540,390 790,275 C980,185 1110,95 1200,25 L1200,420 L0,420 Z"
-                    fill="url(#wavePrismBody)"
-                  />
-                </svg>
+                  {heroShopOpen ? (
+                    <>
+                      <ChevronLeft className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                      <span>5D Ad</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Swipe Shop</span>
+                      <ChevronRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                    </>
+                  )}
+                </button>
 
-                {/* Decorative floating emerald & gold accents */}
-                <span
-                  aria-hidden="true"
-                  className="leaf-float pointer-events-none absolute left-[45%] top-5 z-20 h-4 w-7 rounded-full bg-gradient-to-br from-cyan-400 via-emerald-400 to-teal-600 opacity-95 shadow-md sm:left-[47%] sm:top-7 sm:h-6 sm:w-10"
-                  style={{ borderRadius: "80% 10% 80% 10%" }}
-                />
-                <span
-                  aria-hidden="true"
-                  className="leaf-float-delay pointer-events-none absolute bottom-3 right-2.5 z-20 h-4 w-6 rounded-full bg-gradient-to-br from-amber-300 via-pink-500 to-violet-600 opacity-90 shadow sm:bottom-5 sm:right-7 sm:h-5 sm:w-8"
-                  style={{ borderRadius: "10% 80% 10% 80%" }}
-                />
+                {/* Horizontal 200% Swipe Track Inside Hero Box */}
+                <div
+                  className={`flex h-full w-[200%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    heroShopOpen ? "-translate-x-1/2" : "translate-x-0"
+                  }`}
+                >
+                  {/* Panel 1: 5D Multi-Color Prism Motion Ad */}
+                  <div className="relative h-full w-1/2 shrink-0 overflow-hidden">
+                    {/* Multi-Color Moving Prism Plasma Mixture Inside Box */}
+                    <div
+                      aria-hidden="true"
+                      className="hp-hero-prism-a pointer-events-none absolute -top-24 -left-16 h-[250px] w-[250px] rounded-full sm:h-[380px] sm:w-[380px]"
+                      style={{
+                        background:
+                          "radial-gradient(circle, rgba(0,242,234,0.34) 0%, rgba(139,92,246,0.22) 48%, transparent 74%)",
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="hp-hero-prism-b pointer-events-none absolute -bottom-20 right-[18%] h-[230px] w-[230px] rounded-full sm:h-[340px] sm:w-[340px]"
+                      style={{
+                        background:
+                          "radial-gradient(circle, rgba(251,191,36,0.36) 0%, rgba(236,72,153,0.24) 48%, transparent 76%)",
+                      }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="hp-hero-beam pointer-events-none absolute -top-[40%] left-[-30%] h-[180%] w-[45%]"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 45%, rgba(56,189,248,0.26) 65%, transparent 100%)",
+                      }}
+                    />
 
-                {/* Redesigned Single 5D Multi-Color Animated Ad Showcase */}
-                <Hero4DAd
-                  t={t}
-                  reducedMotion={reducedMotion}
-                  heroTiltRef={heroTiltRef}
-                  onSelectCategory={handleSelectCategory}
-                  onShopNow={() => {
-                    const el = document.getElementById("featuredProducts");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
-                  }}
-                />
+                    {/* Sweeping Multi-Color Prism Wave Backdrop */}
+                    <svg
+                      viewBox="0 0 1200 420"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full"
+                    >
+                      <defs>
+                        <linearGradient id="wavePrismRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#00f2ea" stopOpacity="0.95" />
+                          <stop offset="35%" stopColor="#fbbf24" stopOpacity="0.98" />
+                          <stop offset="70%" stopColor="#ec4899" stopOpacity="0.95" />
+                          <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.98" />
+                        </linearGradient>
+                        <linearGradient id="wavePrismBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.9" />
+                          <stop offset="48%" stopColor="#1245b8" stopOpacity="0.96" />
+                          <stop offset="80%" stopColor="#0e7490" stopOpacity="0.96" />
+                          <stop offset="100%" stopColor="#072269" stopOpacity="0.99" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M0,413 C315,407 535,380 785,263 C975,173 1105,83 1200,13 L1200,32 C1108,100 980,190 790,278 C540,393 320,417 0,420 Z"
+                        fill="url(#wavePrismRim)"
+                      />
+                      <path
+                        d="M0,418 C320,414 540,390 790,275 C980,185 1110,95 1200,25 L1200,420 L0,420 Z"
+                        fill="url(#wavePrismBody)"
+                      />
+                    </svg>
+
+                    {/* Decorative floating emerald & gold accents */}
+                    <span
+                      aria-hidden="true"
+                      className="leaf-float pointer-events-none absolute left-[45%] top-5 z-20 h-4 w-7 rounded-full bg-gradient-to-br from-cyan-400 via-emerald-400 to-teal-600 opacity-95 shadow-md sm:left-[47%] sm:top-7 sm:h-6 sm:w-10"
+                      style={{ borderRadius: "80% 10% 80% 10%" }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="leaf-float-delay pointer-events-none absolute bottom-3 right-2.5 z-20 h-4 w-6 rounded-full bg-gradient-to-br from-amber-300 via-pink-500 to-violet-600 opacity-90 shadow sm:bottom-5 sm:right-7 sm:h-5 sm:w-8"
+                      style={{ borderRadius: "10% 80% 10% 80%" }}
+                    />
+
+                    {/* Redesigned Single 5D Multi-Color Animated Ad Showcase */}
+                    <Hero4DAd
+                      t={t}
+                      reducedMotion={reducedMotion}
+                      heroTiltRef={heroTiltRef}
+                      onSelectCategory={handleSelectCategory}
+                      onShopNow={() => {
+                        const el = document.getElementById("featuredProducts");
+                        if (el) el.scrollIntoView({ behavior: "smooth" });
+                      }}
+                    />
+                  </div>
+
+                  {/* Panel 2: Full-Bleed 4-Side Fitted HAZARA PACKAGES Storefront */}
+                  <div className="relative h-full w-1/2 shrink-0 overflow-hidden bg-[#072269]">
+                    <img
+                      src="/assets/hd/storefront-shop.jpg"
+                      alt="HAZARA PACKAGES Wholesale & Retail Store"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-[50%_38%] select-none pointer-events-none"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </section>
