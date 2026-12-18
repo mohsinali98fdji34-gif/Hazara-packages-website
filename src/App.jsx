@@ -7,8 +7,6 @@ import {
   Headphones,
   ShieldCheck,
   Bot,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 
 import { TRANSLATIONS } from "./i18n/translations";
@@ -19,7 +17,6 @@ import Background4D from "./components/Background4D";
 import CategoryGrid from "./components/CategoryGrid";
 import ProductGrid from "./components/ProductGrid";
 
-const CategoryMotionAd = lazy(() => import("./components/CategoryMotionAd"));
 const Viewer3DModal = lazy(() => import("./components/Viewer3DModal"));
 const AIAgentDrawer = lazy(() => import("./components/AIAgentDrawer"));
 const CartDrawer = lazy(() => import("./components/CartDrawer"));
@@ -56,8 +53,6 @@ export default function App() {
   const heroTiltRef = useRef(null);
   const heroBoxRef = useRef(null);
   const [heroPaused, setHeroPaused] = useState(false);
-  const [heroSlide, setHeroSlide] = useState(0); // 0: 4D Live Ad | 1: Motion Ad
-  const heroTouchX = useRef(null);
   const t = TRANSLATIONS[lang];
 
   // Respect prefers-reduced-motion
@@ -86,46 +81,6 @@ export default function App() {
     document.documentElement.dir = t.dir;
     document.documentElement.lang = lang;
   }, [lang, t.dir]);
-
-  // Silently preload Slide 2 Motion Ad during browser idle well after load
-  useEffect(() => {
-    if (reducedMotion || view !== "store") return;
-    let timerId;
-    let idleId;
-    const preload = () => import("./components/CategoryMotionAd");
-    const schedule = () => {
-      if (typeof window.requestIdleCallback === "function") {
-        idleId = window.requestIdleCallback(preload, { timeout: 3200 });
-      } else {
-        timerId = window.setTimeout(preload, 2800);
-      }
-    };
-    if (document.readyState === "complete") {
-      timerId = window.setTimeout(schedule, 1500);
-    } else {
-      window.addEventListener("load", () => {
-        timerId = window.setTimeout(schedule, 1500);
-      }, { once: true });
-    }
-    return () => {
-      if (timerId) window.clearTimeout(timerId);
-      if (idleId && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      }
-    };
-  }, [reducedMotion, view]);
-
-  // Auto-advance between Hero Box 1 & Box 2 while Hero is in view
-  useEffect(() => {
-    if (reducedMotion || view !== "store") return;
-    const delay = heroSlide === 0 ? 5500 : 8400;
-    const id = window.setTimeout(() => {
-      if ((window.scrollY || 0) < 320) {
-        setHeroSlide((prev) => (prev === 0 ? 1 : 0));
-      }
-    }, delay);
-    return () => window.clearTimeout(id);
-  }, [heroSlide, reducedMotion, view]);
 
   const totalItems = useMemo(
     () => Object.values(cart).reduce((acc, qty) => acc + (qty > 0 ? qty : 0), 0),
@@ -232,23 +187,12 @@ export default function App() {
         </Suspense>
       ) : (
         <main className="relative z-10">
-          {/* 4D Liquid-Amber Hero Banner matching HAZARA PACKAGES reference 1:1 */}
-          <section className="mx-auto max-w-6xl px-0 pt-0 sm:px-5 sm:pt-4">
+          {/* Single Hatke Multi-Color 5D Live Lighting & Motion Ad Box */}
+          <section className="mx-auto max-w-6xl px-1.5 pt-2 sm:px-5 sm:pt-4">
             <div
               ref={heroBoxRef}
-              onTouchStart={(e) => {
-                heroTouchX.current = e.touches[0].clientX;
-              }}
-              onTouchEnd={(e) => {
-                if (heroTouchX.current === null) return;
-                const dx = e.changedTouches[0].clientX - heroTouchX.current;
-                heroTouchX.current = null;
-                if (Math.abs(dx) >= 48) {
-                  setHeroSlide((prev) => (prev === 0 ? 1 : 0));
-                }
-              }}
               onMouseMove={(e) => {
-                if (reducedMotion || heroSlide !== 0 || !heroTiltRef.current) return;
+                if (reducedMotion || !heroTiltRef.current) return;
                 if (window.matchMedia && !window.matchMedia("(pointer: fine)").matches) return;
                 const r = e.currentTarget.getBoundingClientRect();
                 const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
@@ -260,105 +204,94 @@ export default function App() {
                   heroTiltRef.current.style.transform = "";
                 }
               }}
-              className={`hp-liquid-hero relative h-[284px] sm:h-[410px] overflow-hidden rounded-b-[26px] sm:rounded-[28px] border-b sm:border border-blue-200/90 shadow-lg shadow-blue-600/15 ${
+              className={`hp-hero-hatke relative shadow-xl ${
                 heroPaused ? "hp-offscreen-paused" : ""
               }`}
             >
-              {/* Top-Right Compact Next / Prev Box Switcher (1 / 2, 2 / 2) */}
-              <div className="absolute top-2 right-2 sm:top-3.5 sm:right-4 z-40 flex items-center gap-1 rounded-full border border-blue-200/90 bg-white/95 px-1.5 py-0.5 sm:px-2 sm:py-1 shadow-md">
-                <button
-                  type="button"
-                  onClick={() => setHeroSlide((prev) => (prev === 0 ? 1 : 0))}
-                  aria-label="Previous Hero Box"
-                  className="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full text-[#072269] hover:bg-blue-100 active:scale-90 transition"
+              <div className="hp-hero-prism-bg relative h-[292px] sm:h-[416px] overflow-hidden rounded-[24px] sm:rounded-[28px]">
+                {/* Multi-Color Moving Prism Plasma Mixture Inside Box */}
+                <div
+                  aria-hidden="true"
+                  className="hp-hero-prism-a pointer-events-none absolute -top-24 -left-16 h-[250px] w-[250px] rounded-full sm:h-[380px] sm:w-[380px]"
+                  style={{
+                    background:
+                      "radial-gradient(circle, rgba(0,242,234,0.34) 0%, rgba(139,92,246,0.22) 48%, transparent 74%)",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="hp-hero-prism-b pointer-events-none absolute -bottom-20 right-[18%] h-[230px] w-[230px] rounded-full sm:h-[340px] sm:w-[340px]"
+                  style={{
+                    background:
+                      "radial-gradient(circle, rgba(251,191,36,0.36) 0%, rgba(236,72,153,0.24) 48%, transparent 76%)",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="hp-hero-beam pointer-events-none absolute -top-[40%] left-[-30%] h-[180%] w-[45%]"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 45%, rgba(56,189,248,0.26) 65%, transparent 100%)",
+                  }}
+                />
+
+                {/* Sweeping Multi-Color Prism Wave Backdrop */}
+                <svg
+                  viewBox="0 0 1200 420"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
                 >
-                  <ChevronLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                </button>
-                <span className="px-1 text-[9.5px] sm:text-[11px] font-black text-[#072269] select-none">
-                  {heroSlide + 1} / 2
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setHeroSlide((prev) => (prev === 0 ? 1 : 0))}
-                  aria-label="Next Hero Box"
-                  className="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#1245b8] text-white hover:bg-[#072269] active:scale-90 transition"
-                >
-                  <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                </button>
+                  <defs>
+                    <linearGradient id="wavePrismRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#00f2ea" stopOpacity="0.95" />
+                      <stop offset="35%" stopColor="#fbbf24" stopOpacity="0.98" />
+                      <stop offset="70%" stopColor="#ec4899" stopOpacity="0.95" />
+                      <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.98" />
+                    </linearGradient>
+                    <linearGradient id="wavePrismBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.9" />
+                      <stop offset="48%" stopColor="#1245b8" stopOpacity="0.96" />
+                      <stop offset="80%" stopColor="#0e7490" stopOpacity="0.96" />
+                      <stop offset="100%" stopColor="#072269" stopOpacity="0.99" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0,413 C315,407 535,380 785,263 C975,173 1105,83 1200,13 L1200,32 C1108,100 980,190 790,278 C540,393 320,417 0,420 Z"
+                    fill="url(#wavePrismRim)"
+                  />
+                  <path
+                    d="M0,418 C320,414 540,390 790,275 C980,185 1110,95 1200,25 L1200,420 L0,420 Z"
+                    fill="url(#wavePrismBody)"
+                  />
+                </svg>
+
+                {/* Decorative floating emerald & gold accents */}
+                <span
+                  aria-hidden="true"
+                  className="leaf-float pointer-events-none absolute left-[45%] top-5 z-20 h-4 w-7 rounded-full bg-gradient-to-br from-cyan-400 via-emerald-400 to-teal-600 opacity-95 shadow-md sm:left-[47%] sm:top-7 sm:h-6 sm:w-10"
+                  style={{ borderRadius: "80% 10% 80% 10%" }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="leaf-float-delay pointer-events-none absolute bottom-3 right-2.5 z-20 h-4 w-6 rounded-full bg-gradient-to-br from-amber-300 via-pink-500 to-violet-600 opacity-90 shadow sm:bottom-5 sm:right-7 sm:h-5 sm:w-8"
+                  style={{ borderRadius: "10% 80% 10% 80%" }}
+                />
+
+                {/* Redesigned Single 5D Multi-Color Animated Ad Showcase */}
+                <Hero4DAd
+                  t={t}
+                  currency={currency}
+                  reducedMotion={reducedMotion}
+                  heroTiltRef={heroTiltRef}
+                  onOpen3D={(product) => setViewerProduct(product)}
+                  onAddQuick={(productId) => handleUpdateQty(productId, 1)}
+                  onShopNow={() => {
+                    const el = document.getElementById("featuredProducts");
+                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                  }}
+                />
               </div>
-
-              {heroSlide === 0 ? (
-                <>
-                  {/* Pure White Left Half -> Sweeping Lower-Right Royal Cobalt Blue + Gold Trim */}
-                  <svg
-                    viewBox="0 0 1200 420"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full"
-                  >
-                    <defs>
-                      <linearGradient id="waveBlue" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.88" />
-                        <stop offset="55%" stopColor="#1245b8" stopOpacity="0.96" />
-                        <stop offset="100%" stopColor="#072269" stopOpacity="0.99" />
-                      </linearGradient>
-                      <linearGradient id="waveBlueRim" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#fcd34d" stopOpacity="0.95" />
-                        <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.95" />
-                      </linearGradient>
-                    </defs>
-                    {/* Thin Golden Swoosh Border Matching Shop Counter */}
-                    <path
-                      d="M0,414 C315,408 535,382 785,265 C975,175 1105,85 1200,15 L1200,32 C1108,100 980,190 790,278 C540,393 320,417 0,420 Z"
-                      fill="url(#waveBlueRim)"
-                    />
-                    <path
-                      d="M0,418 C320,414 540,390 790,275 C980,185 1110,95 1200,25 L1200,420 L0,420 Z"
-                      fill="url(#waveBlue)"
-                    />
-                  </svg>
-
-                  {/* Decorative 4D floating green leaves */}
-                  <span
-                    aria-hidden="true"
-                    className="leaf-float pointer-events-none absolute left-[45%] top-6 z-20 h-4 w-7 rounded-full bg-gradient-to-br from-lime-400 via-emerald-500 to-green-700 opacity-95 shadow-md sm:left-[47%] sm:top-8 sm:h-6 sm:w-10"
-                    style={{ borderRadius: "80% 10% 80% 10%" }}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="leaf-float-delay pointer-events-none absolute bottom-3 right-2.5 z-20 h-4 w-6 rounded-full bg-gradient-to-br from-lime-400 to-emerald-700 opacity-90 shadow sm:bottom-5 sm:right-7 sm:h-5 sm:w-8"
-                    style={{ borderRadius: "10% 80% 10% 80%" }}
-                  />
-
-                  {/* Redesigned 4D Multi-Product Animated Ad Showcase */}
-                  <Hero4DAd
-                    t={t}
-                    currency={currency}
-                    reducedMotion={reducedMotion}
-                    heroTiltRef={heroTiltRef}
-                    onOpen3D={(product) => setViewerProduct(product)}
-                    onAddQuick={(productId) => handleUpdateQty(productId, 1)}
-                    onShopNow={() => {
-                      const el = document.getElementById("featuredProducts");
-                      if (el) el.scrollIntoView({ behavior: "smooth" });
-                    }}
-                  />
-                </>
-              ) : (
-                <Suspense
-                  fallback={
-                    <div className="flex h-full items-center justify-center bg-white text-xs font-bold text-[#1245b8]">
-                      Loading Motion Ad...
-                    </div>
-                  }
-                >
-                  <CategoryMotionAd
-                    embedded
-                    onSelectCategory={handleSelectCategory}
-                    onOpenBulkQuote={handleOpenBulkQuote}
-                  />
-                </Suspense>
-              )}
             </div>
           </section>
 
