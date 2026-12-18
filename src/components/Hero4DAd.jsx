@@ -46,11 +46,12 @@ export default function Hero4DAd({
     return () => window.clearInterval(timer);
   }, [reducedMotion]);
 
-  // Silently preload only the next upcoming slide for instant flicker-free step transitions
+  // Silently preload the next two upcoming slides for instant flicker-free step transitions
   useEffect(() => {
-    const nextSlide = HERO_SLIDES[(sceneIdx + 1) % HERO_SLIDES.length];
-    const preload = new Image();
-    preload.src = nextSlide.img;
+    [1, 2].forEach((offset) => {
+      const preload = new Image();
+      preload.src = HERO_SLIDES[(sceneIdx + offset) % HERO_SLIDES.length].img;
+    });
   }, [sceneIdx]);
 
   const activeSlide = HERO_SLIDES[sceneIdx];
