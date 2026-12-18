@@ -387,114 +387,160 @@
   contain-intrinsic-size: auto 265px;
 }
 
-@keyframes hp5dOrbFloatA {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.78;
+@keyframes hpLiveAuraSpin {
+  0% {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1);
   }
   50% {
-    transform: translate3d(38px, -28px, 0) scale(1.16);
+    transform: translate3d(-50%, -50%, 0) rotate(180deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) rotate(360deg) scale(1);
+  }
+}
+
+@keyframes hpLiveSpot1 {
+  0%, 100% {
+    transform: translate3d(-15%, -10%, 0) scale(0.95);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(55%, 28%, 0) scale(1.25);
     opacity: 1;
   }
 }
 
-@keyframes hp5dOrbFloatB {
+@keyframes hpLiveSpot2 {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1.06);
+    transform: translate3d(15%, -5%, 0) scale(1.1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(-58%, 22%, 0) scale(0.9);
+    opacity: 1;
+  }
+}
+
+@keyframes hpLiveSpot3 {
+  0%, 100% {
+    transform: translate3d(-10%, 12%, 0) scale(1);
     opacity: 0.72;
   }
   50% {
-    transform: translate3d(-42px, 32px, 0) scale(0.92);
-    opacity: 0.98;
-  }
-}
-
-@keyframes hp5dBeamSweepA {
-  0%, 100% {
-    transform: translate3d(-8%, 0, 0) rotate(22deg) scaleX(0.95);
-    opacity: 0.48;
-  }
-  50% {
-    transform: translate3d(38%, 4%, 0) rotate(28deg) scaleX(1.15);
-    opacity: 0.85;
-  }
-}
-
-@keyframes hp5dBeamSweepB {
-  0%, 100% {
-    transform: translate3d(10%, 0, 0) rotate(-24deg) scaleX(1);
-    opacity: 0.42;
-  }
-  50% {
-    transform: translate3d(-34%, -4%, 0) rotate(-18deg) scaleX(1.18);
-    opacity: 0.82;
-  }
-}
-
-@keyframes hp5dRingSpin {
-  0% {
-    transform: translate3d(-50%, -50%, 0) perspective(900px) rotateX(62deg) rotateZ(0deg) scale(1);
-  }
-  50% {
-    transform: translate3d(-50%, -50%, 0) perspective(900px) rotateX(56deg) rotateZ(180deg) scale(1.08);
-  }
-  100% {
-    transform: translate3d(-50%, -50%, 0) perspective(900px) rotateX(62deg) rotateZ(360deg) scale(1);
-  }
-}
-
-@keyframes hp5dGridDrift {
-  0% {
-    transform: perspective(620px) rotateX(64deg) translate3d(0, 0, 0);
-  }
-  100% {
-    transform: perspective(620px) rotateX(64deg) translate3d(0, 46px, 0);
-  }
-}
-
-@keyframes hp5dSparkPulse {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(0.65);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translate3d(8px, -22px, 0) scale(1.35);
+    transform: translate3d(62%, -26%, 0) scale(1.22);
     opacity: 1;
   }
 }
 
-.hp-5d-orb-a {
-  animation: hp5dOrbFloatA 5.8s ease-in-out infinite;
-  will-change: transform, opacity;
+@keyframes hpLiveSpot4 {
+  0%, 100% {
+    transform: translate3d(10%, 8%, 0) scale(1.15);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(-52%, -24%, 0) scale(0.92);
+    opacity: 1;
+  }
 }
 
-.hp-5d-orb-b {
-  animation: hp5dOrbFloatB 7.2s ease-in-out infinite;
-  will-change: transform, opacity;
+@keyframes hpLiveLaserSweepA {
+  0% {
+    transform: translate3d(-55%, 0, 0) rotate(-14deg) scaleY(0.9);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(55%, -14px, 0) rotate(-14deg) scaleY(1.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-55%, 0, 0) rotate(-14deg) scaleY(0.9);
+    opacity: 0.25;
+  }
 }
 
-.hp-5d-beam-a {
-  animation: hp5dBeamSweepA 6.4s ease-in-out infinite;
-  will-change: transform, opacity;
+@keyframes hpLiveLaserSweepB {
+  0% {
+    transform: translate3d(55%, 0, 0) rotate(13deg) scaleY(0.9);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(-55%, 14px, 0) rotate(13deg) scaleY(1.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(55%, 0, 0) rotate(13deg) scaleY(0.9);
+    opacity: 0.25;
+  }
 }
 
-.hp-5d-beam-b {
-  animation: hp5dBeamSweepB 7.8s ease-in-out infinite;
-  will-change: transform, opacity;
+@keyframes hpLiveLaserSweepC {
+  0% {
+    transform: translate3d(-60%, 10px, 0) rotate(-7deg) scaleY(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(60%, -18px, 0) rotate(-7deg) scaleY(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-60%, 10px, 0) rotate(-7deg) scaleY(1);
+    opacity: 0.3;
+  }
 }
 
-.hp-5d-ring {
-  animation: hp5dRingSpin 10s linear infinite;
+@keyframes hpLiveSparkZoom {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(24px, -36px, 0) scale(1.65);
+    opacity: 1;
+  }
+}
+
+.hp-live-aura {
+  animation: hpLiveAuraSpin 2.8s linear infinite;
   will-change: transform;
 }
 
-.hp-5d-grid {
-  animation: hp5dGridDrift 2.2s linear infinite;
-  will-change: transform;
+.hp-live-spot-1 {
+  animation: hpLiveSpot1 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-.hp-5d-spark {
-  animation: hp5dSparkPulse 4.5s ease-in-out infinite;
+.hp-live-spot-2 {
+  animation: hpLiveSpot2 2.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hp-live-spot-3 {
+  animation: hpLiveSpot3 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hp-live-spot-4 {
+  animation: hpLiveSpot4 2.1s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hp-live-laser-a {
+  animation: hpLiveLaserSweepA 1.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hp-live-laser-b {
+  animation: hpLiveLaserSweepB 1.9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hp-live-laser-c {
+  animation: hpLiveLaserSweepC 1.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hp-live-spark {
+  animation: hpLiveSparkZoom 1.6s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
@@ -520,13 +566,15 @@
   .hp-ad-sat-b,
   .hp-light-ray,
   .hp-light-ray-slow,
-  .hp-5d-orb-a,
-  .hp-5d-orb-b,
-  .hp-5d-beam-a,
-  .hp-5d-beam-b,
-  .hp-5d-ring,
-  .hp-5d-grid,
-  .hp-5d-spark,
+  .hp-live-aura,
+  .hp-live-spot-1,
+  .hp-live-spot-2,
+  .hp-live-spot-3,
+  .hp-live-spot-4,
+  .hp-live-laser-a,
+  .hp-live-laser-b,
+  .hp-live-laser-c,
+  .hp-live-spark,
   .btn-sheen::after {
     animation: none !important;
   }
