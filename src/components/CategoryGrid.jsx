@@ -1,105 +1,7 @@
-import React, { memo, useEffect, useRef, useState } from "react";
+import React, { memo } from "react";
 import { ChevronRight } from "lucide-react";
 import { CATEGORIES } from "../data/catalog";
 import { CategoryIcon3D } from "./ArtworkIcons";
-
-const CATEGORY_VIDEOS = {
-  cleaning: {
-    src: "/assets/cat-cleaning.mp4",
-    poster: "/assets/hd/cat-cleaning.jpg",
-    wrapperClass: "bg-[#eaf5fd]",
-    className: "absolute left-0 -top-[25%] h-[128%] w-full object-cover object-[50%_52%]",
-    startAt: 3,
-  },
-  packaging: {
-    src: "/assets/cat-packaging.mp4",
-    poster: "/assets/hd/cat-packaging.jpg",
-    wrapperClass: "bg-[#061224]",
-    className: "h-full w-full object-cover object-center",
-    startAt: 0,
-  },
-};
-
-function CategoryBoxVideo({ src, poster, className, wrapperClass = "", startAt = 0 }) {
-  const containerRef = useRef(null);
-  const ref = useRef(null);
-  const [streamReady, setStreamReady] = useState(false);
-
-  // Show fast JPG poster immediately; stream heavy MP4s cleanly after hero & category posters load
-  useEffect(() => {
-    let id;
-    const arm = () => {
-      id = window.setTimeout(() => setStreamReady(true), 850);
-    };
-    if (document.readyState === "complete") {
-      arm();
-    } else {
-      window.addEventListener("load", arm, { once: true });
-    }
-    return () => {
-      window.removeEventListener("load", arm);
-      if (id) window.clearTimeout(id);
-    };
-  }, []);
-
-  // Pause offscreen category videos to free mobile GPU during scrolling
-  useEffect(() => {
-    const vid = ref.current;
-    const box = containerRef.current;
-    if (!vid || !box || !streamReady) return;
-    vid.muted = true;
-    vid.play().catch(() => {});
-
-    if (typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          vid.play().catch(() => {});
-        } else {
-          vid.pause();
-        }
-      },
-      { rootMargin: "120px 0px" }
-    );
-    io.observe(box);
-    return () => io.disconnect();
-  }, [streamReady]);
-
-  return (
-    <div ref={containerRef} className={`relative h-full w-full overflow-hidden ${wrapperClass}`}>
-      {!streamReady ? (
-        <img
-          src={poster}
-          alt=""
-          loading="eager"
-          decoding="async"
-          className="h-full w-full object-cover object-center select-none"
-        />
-      ) : (
-        <video
-          ref={ref}
-          src={src}
-          poster={poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          onLoadedMetadata={(e) => {
-            if (startAt > 0 && e.currentTarget.duration > startAt + 1) {
-              e.currentTarget.currentTime = startAt;
-            }
-          }}
-          onCanPlay={(e) => {
-            e.currentTarget.muted = true;
-            e.currentTarget.play().catch(() => {});
-          }}
-          className={className}
-        />
-      )}
-    </div>
-  );
-}
 
 const BORDER_PALETTES = {
   cleaning: { c1: "#38bdf8", c2: "#4ade80", c3: "#60a5fa", c4: "#fde047", glow: "rgba(56, 189, 248, 0.2)" },
@@ -145,15 +47,11 @@ const CategoryGrid = memo(function CategoryGrid({
               <div className="flex h-full w-full flex-col justify-between overflow-hidden rounded-[15px] sm:rounded-[21px] bg-white">
                 {/* Full-Fit Product Media Stage */}
                 <div className="relative h-[108px] sm:h-44 w-full overflow-hidden bg-white">
-                  {CATEGORY_VIDEOS[cat.id] ? (
-                    <CategoryBoxVideo {...CATEGORY_VIDEOS[cat.id]} />
-                  ) : (
-                    <CategoryIcon3D
-                      id={cat.id}
-                      cover
-                      className="w-full h-full object-center"
-                    />
-                  )}
+                  <CategoryIcon3D
+                    id={cat.id}
+                    cover
+                    className="w-full h-full object-center"
+                  />
                 </div>
 
                 {/* Glossy Royal Blue & Gold Signboard Footer Ribbon */}
