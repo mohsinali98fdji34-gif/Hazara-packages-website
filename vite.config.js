@@ -18,7 +18,7 @@ export default defineConfig({
     cssMinify: "lightningcss",
     modulePreload: {
       resolveDependencies: (_filename, deps) =>
-        deps.filter((d) => !d.includes("three-vendor") && !d.includes("motion-vendor")),
+        deps.filter((d) => !d.includes("three") && !d.includes("motion") && !d.includes("Scene4D") && !d.includes("Viewer3DModal") && !d.includes("CategoryMotionAd")),
     },
     terserOptions: {
       compress: {
@@ -29,10 +29,15 @@ export default defineConfig({
     },
     rollupOptions: {
       output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom"],
-          "motion-vendor": ["framer-motion"],
-          "three-vendor": ["three", "@react-three/fiber", "simplex-noise"],
+        manualChunks(id) {
+          const norm = id.replace(/\\/g, "/");
+          if (
+            norm.includes("node_modules/react/") ||
+            norm.includes("node_modules/react-dom/") ||
+            norm.includes("node_modules/scheduler/")
+          ) {
+            return "react-vendor";
+          }
         },
       },
     },
