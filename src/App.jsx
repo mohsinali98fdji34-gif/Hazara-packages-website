@@ -198,7 +198,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-[#e8f1ff] via-[#d7e8ff] to-[#ebf3ff] pb-24 text-[#072469] md:pb-8">
+    <div className="relative min-h-screen bg-gradient-to-b from-[#0b2b7a] via-[#1245b8] to-[#082266] pb-24 text-[#072469] md:pb-8">
       {/* Full-Page Live Motion Background Video */}
       {!reducedMotion && <Background4D reducedMotion={reducedMotion} />}
 
