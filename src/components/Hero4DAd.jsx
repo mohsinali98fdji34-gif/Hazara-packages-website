@@ -196,7 +196,9 @@ export default function Hero4DAd({
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="h-full w-full object-cover object-center select-none"
+                  className={`h-full w-full ${
+                    activeSlide.landscape ? "object-contain bg-[#eaf3ff]" : "object-cover object-center"
+                  } select-none`}
                 />
               </div>
             </button>
