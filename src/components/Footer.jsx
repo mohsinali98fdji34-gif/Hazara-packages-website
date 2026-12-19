@@ -59,7 +59,7 @@ export default function Footer({
                 <div className="text-[11px] font-bold text-[#1245b8]">Wholesale &amp; Retail Store</div>
               </div>
             </div>
-            <p className="text-xs font-medium text-slate-600 leading-relaxed">
+            <p className="text-xs font-semibold text-slate-700 leading-relaxed">
               Factory-direct packaging cartons, bulk groceries, cleaning supplies, and tissue solutions across Hazara Division.
             </p>
             <div className="mt-3 space-y-1 text-xs font-bold text-[#072269]">
@@ -84,7 +84,7 @@ export default function Footer({
                     <button
                       type="button"
                       onClick={lk.onClick}
-                      className="text-left text-xs font-bold text-slate-600 hover:text-[#1245b8] transition"
+                      className="text-left text-xs font-bold text-slate-700 hover:text-[#1245b8] transition"
                     >
                       {lk.label}
                     </button>

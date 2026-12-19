@@ -32,17 +32,17 @@ const DealsSection = memo(function DealsSection({ currency, onUpdateQty, onOpen3
         {/* Header Row */}
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between mb-3.5">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f97316] via-[#ec4899] to-[#2563eb] text-white shadow-md">
-              <Tag className="h-4 w-4" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0ea5e9] via-[#1245b8] to-[#072269] text-white shadow-md border border-amber-300/80">
+              <Tag className="h-4 w-4 text-amber-300" />
             </span>
             <div>
               <h2 className="text-base sm:text-xl font-black text-[#072269] flex items-center gap-1.5">
                 Deals &amp; Wholesale Offers
-                <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-amber-400/90 px-2 py-0.5 text-[10px] font-black text-[#072269]">
+                <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-black text-[#072269]">
                   <Sparkles className="h-3 w-3" /> Factory Direct
                 </span>
               </h2>
-              <p className="text-[11px] font-bold text-slate-600">
+              <p className="text-[11px] font-bold text-slate-700">
                 Verified retail vs wholesale bundle savings • Limited stock rates
               </p>
             </div>
@@ -74,10 +74,10 @@ const DealsSection = memo(function DealsSection({ currency, onUpdateQty, onOpen3
             return (
               <div
                 key={item.id}
-                className="hp-mirror-glass group relative flex flex-col rounded-2xl p-2.5 sm:p-3 transition-transform duration-200 hover:-translate-y-1"
+                className="hp-mirror-glass group relative flex flex-col rounded-2xl p-2.5 sm:p-3 transition-all duration-200 hover:-translate-y-1.5 md:hover:shadow-[0_18px_36px_rgba(14,165,233,0.3)]"
               >
                 <div className="mb-1.5 flex items-center justify-between gap-1">
-                  <span className="rounded-full bg-gradient-to-r from-orange-500 to-pink-600 px-2 py-0.5 text-[9.5px] font-black text-white shadow-xs">
+                  <span className="rounded-full bg-gradient-to-r from-[#fbbf24] to-[#f59e0b] px-2 py-0.5 text-[9.5px] font-black text-[#072269] shadow-xs">
                     Save {pct}%
                   </span>
                   <button
@@ -100,7 +100,7 @@ const DealsSection = memo(function DealsSection({ currency, onUpdateQty, onOpen3
                 <h3 className="mt-2 line-clamp-1 text-xs sm:text-sm font-black text-[#072269]">
                   {item.name}
                 </h3>
-                <p className="line-clamp-1 text-[10px] font-semibold text-slate-500">
+                <p className="line-clamp-1 text-[10px] font-bold text-slate-700">
                   {item.unit}
                 </p>
 
@@ -108,7 +108,7 @@ const DealsSection = memo(function DealsSection({ currency, onUpdateQty, onOpen3
                   <span className="text-sm sm:text-base font-black text-[#1245b8]">
                     {formatMoney(item.price, currency)}
                   </span>
-                  <span className="text-[10.5px] font-bold text-slate-400 line-through">
+                  <span className="text-[10.5px] font-bold text-slate-500 line-through">
                     {formatMoney(item.oldPrice, currency)}
                   </span>
                 </div>

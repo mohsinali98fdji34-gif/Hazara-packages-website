@@ -96,9 +96,9 @@ export default function Hero4DAd({
           {/* Compact Animated Neon-Rimmed Glass Perks Pills */}
           <div className="hero-stagger mt-2 flex flex-wrap gap-1 sm:mt-3 sm:gap-2">
             {[
-              { label: "Factory Rates", ring: "border-white/90 text-[#072269]" },
-              { label: "360° 3D View", ring: "border-white/90 text-[#6b1152]" },
-              { label: "35-Min Fleet", ring: "border-white/90 text-[#92400e]" },
+              { label: "Factory Rates", ring: "border-blue-200 text-[#072269]" },
+              { label: "360° 3D View", ring: "border-sky-200 text-[#0b3ba8]" },
+              { label: "35-Min Fleet", ring: "border-amber-300 text-[#92400e]" },
             ].map((perk) => (
               <span
                 key={perk.label}
@@ -109,12 +109,12 @@ export default function Hero4DAd({
             ))}
           </div>
 
-          {/* Primary Shop CTA With Animated Multi-Color Glow */}
+          {/* Primary Shop CTA With Animated Royal Blue & Cyan 5D Glow */}
           <div className="hero-stagger mt-2.5 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-3">
             <button
               type="button"
               onClick={onShopNow}
-              className="btn-sheen inline-flex items-center gap-1.5 rounded-full border border-cyan-200/90 bg-gradient-to-r from-[#0ea5e9] via-[#2563eb] to-[#9333ea] px-4 py-2 text-[12px] font-black text-white shadow-[0_8px_22px_rgba(79,70,229,0.45),0_0_16px_rgba(0,242,234,0.3)] transition-transform hover:scale-[1.03] active:scale-[0.98] sm:gap-2.5 sm:px-7 sm:py-3 sm:text-lg"
+              className="btn-sheen inline-flex items-center gap-1.5 rounded-full border border-amber-300/95 bg-gradient-to-r from-[#0ea5e9] via-[#1245b8] to-[#072269] px-4 py-2 text-[12px] font-black text-white shadow-[0_10px_24px_rgba(18,69,184,0.45),0_0_18px_rgba(14,165,233,0.38)] transition-transform hover:scale-[1.03] active:scale-[0.98] sm:gap-2.5 sm:px-7 sm:py-3 sm:text-lg"
             >
               {t.shopNow}
               <ArrowRight className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
@@ -220,7 +220,7 @@ export default function Hero4DAd({
               type="button"
               onClick={handleNext}
               aria-label="Next Ad Picture"
-              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#2563eb] to-[#ec4899] text-white hover:brightness-110 active:scale-90 transition sm:h-6 sm:w-6"
+              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#1245b8] to-[#072269] text-white hover:brightness-110 active:scale-90 transition sm:h-6 sm:w-6"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </button>

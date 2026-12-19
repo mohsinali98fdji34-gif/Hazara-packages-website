@@ -377,13 +377,13 @@ export default function App() {
                 >
                   {/* Panel 1: 5D Multi-Color Prism Motion Ad */}
                   <div className="relative h-full w-1/2 shrink-0 overflow-hidden">
-                    {/* Multi-Color Moving Prism Plasma Mixture Inside Box */}
+                    {/* 5D Royal Blue + Ice Cyan + Gold Plasma Mixture Inside Box */}
                     <div
                       aria-hidden="true"
                       className="hp-hero-prism-a pointer-events-none absolute -top-24 -left-16 h-[250px] w-[250px] rounded-full sm:h-[380px] sm:w-[380px]"
                       style={{
                         background:
-                          "radial-gradient(circle, rgba(0,242,234,0.34) 0%, rgba(139,92,246,0.22) 48%, transparent 74%)",
+                          "radial-gradient(circle, rgba(0,242,234,0.28) 0%, rgba(37,99,235,0.18) 48%, transparent 74%)",
                       }}
                     />
                     <div
@@ -391,7 +391,7 @@ export default function App() {
                       className="hp-hero-prism-b pointer-events-none absolute -bottom-20 right-[18%] h-[230px] w-[230px] rounded-full sm:h-[340px] sm:w-[340px]"
                       style={{
                         background:
-                          "radial-gradient(circle, rgba(251,191,36,0.36) 0%, rgba(236,72,153,0.24) 48%, transparent 76%)",
+                          "radial-gradient(circle, rgba(251,191,36,0.28) 0%, rgba(56,189,248,0.22) 48%, transparent 76%)",
                       }}
                     />
                     <div
@@ -399,11 +399,11 @@ export default function App() {
                       className="hp-hero-beam pointer-events-none absolute -top-[40%] left-[-30%] h-[180%] w-[45%]"
                       style={{
                         background:
-                          "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 45%, rgba(56,189,248,0.26) 65%, transparent 100%)",
+                          "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.52) 45%, rgba(56,189,248,0.28) 65%, transparent 100%)",
                       }}
                     />
 
-                    {/* Sweeping Multi-Color Prism Wave Backdrop */}
+                    {/* Sweeping Royal Blue, Sky Cyan & Gold 5D Wave Backdrop */}
                     <svg
                       viewBox="0 0 1200 420"
                       preserveAspectRatio="none"
@@ -412,16 +412,16 @@ export default function App() {
                     >
                       <defs>
                         <linearGradient id="wavePrismRim" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#00f2ea" stopOpacity="0.95" />
-                          <stop offset="35%" stopColor="#fbbf24" stopOpacity="0.98" />
-                          <stop offset="70%" stopColor="#ec4899" stopOpacity="0.95" />
-                          <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.98" />
+                          <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.95" />
+                          <stop offset="40%" stopColor="#fbbf24" stopOpacity="0.98" />
+                          <stop offset="75%" stopColor="#38bdf8" stopOpacity="0.95" />
+                          <stop offset="100%" stopColor="#00f2ea" stopOpacity="0.98" />
                         </linearGradient>
                         <linearGradient id="wavePrismBody" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.9" />
+                          <stop offset="0%" stopColor="#1d4ed8" stopOpacity="0.9" />
                           <stop offset="48%" stopColor="#1245b8" stopOpacity="0.96" />
-                          <stop offset="80%" stopColor="#0e7490" stopOpacity="0.96" />
-                          <stop offset="100%" stopColor="#072269" stopOpacity="0.99" />
+                          <stop offset="82%" stopColor="#0b3ba8" stopOpacity="0.98" />
+                          <stop offset="100%" stopColor="#072269" stopOpacity="1" />
                         </linearGradient>
                       </defs>
                       <path

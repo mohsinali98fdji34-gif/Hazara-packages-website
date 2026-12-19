@@ -351,10 +351,10 @@ const ProductGrid = memo(function ProductGrid({
                         />
                       </div>
 
-                      <h3 className="mt-1.5 text-[12.5px] sm:text-sm font-black text-[#0f2447] leading-tight line-clamp-1">
+                      <h3 className="mt-1.5 text-[12.5px] sm:text-sm font-black text-[#072269] leading-tight line-clamp-1">
                         {product.name}
                       </h3>
-                      <p className="text-[10px] font-semibold text-slate-500 line-clamp-1">
+                      <p className="text-[10px] font-bold text-slate-700 line-clamp-1">
                         {product.unit}
                       </p>
 
