@@ -116,7 +116,7 @@ export default function Viewer3DModal({ product, currency, onClose, onAddToCart,
             </div>
 
             {/* Product Detail Tabs */}
-            <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {[
                 { id: "tiers", label: "Wholesale Tiers" },
                 { id: "specs", label: "Specs & 3D" },
@@ -127,7 +127,7 @@ export default function Viewer3DModal({ product, currency, onClose, onAddToCart,
                   key={tb.id}
                   type="button"
                   onClick={() => setDetailTab(tb.id)}
-                  className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-black transition ${
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-black transition ${
                     detailTab === tb.id
                       ? "bg-[#1245b8] text-white"
                       : "bg-slate-100 text-[#072269] hover:bg-blue-50"
