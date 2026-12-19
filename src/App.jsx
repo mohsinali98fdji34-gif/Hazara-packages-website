@@ -348,7 +348,7 @@ export default function App() {
                 heroPaused ? "hp-offscreen-paused" : ""
               }`}
             >
-              <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] overflow-hidden rounded-[24px] sm:rounded-[28px]">
+              <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] overflow-hidden rounded-[26px] sm:rounded-[29px]">
                 {/* Mirror-Glass Swipe Control Pill to Open / Close Full-Fit Storefront */}
                 <button
                   type="button"
@@ -418,10 +418,10 @@ export default function App() {
                           <stop offset="100%" stopColor="#00f2ea" stopOpacity="0.98" />
                         </linearGradient>
                         <linearGradient id="wavePrismBody" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#1d4ed8" stopOpacity="0.9" />
-                          <stop offset="48%" stopColor="#1245b8" stopOpacity="0.96" />
-                          <stop offset="82%" stopColor="#0b3ba8" stopOpacity="0.98" />
-                          <stop offset="100%" stopColor="#072269" stopOpacity="1" />
+                          <stop offset="0%" stopColor="#1d4ed8" stopOpacity="0.62" />
+                          <stop offset="48%" stopColor="#1245b8" stopOpacity="0.72" />
+                          <stop offset="82%" stopColor="#0b3ba8" stopOpacity="0.82" />
+                          <stop offset="100%" stopColor="#072269" stopOpacity="0.9" />
                         </linearGradient>
                       </defs>
                       <path
@@ -434,15 +434,15 @@ export default function App() {
                       />
                     </svg>
 
-                    {/* Decorative floating emerald & gold accents */}
+                    {/* Decorative floating crystal cyan & gold accents */}
                     <span
                       aria-hidden="true"
-                      className="leaf-float pointer-events-none absolute left-[45%] top-5 z-20 h-4 w-7 rounded-full bg-gradient-to-br from-cyan-400 via-emerald-400 to-teal-600 opacity-95 shadow-md sm:left-[47%] sm:top-7 sm:h-6 sm:w-10"
+                      className="leaf-float pointer-events-none absolute left-[45%] top-5 z-20 h-4 w-7 rounded-full bg-gradient-to-br from-cyan-300 via-sky-400 to-blue-600 opacity-95 shadow-md sm:left-[47%] sm:top-7 sm:h-6 sm:w-10"
                       style={{ borderRadius: "80% 10% 80% 10%" }}
                     />
                     <span
                       aria-hidden="true"
-                      className="leaf-float-delay pointer-events-none absolute bottom-3 right-2.5 z-20 h-4 w-6 rounded-full bg-gradient-to-br from-amber-300 via-pink-500 to-violet-600 opacity-90 shadow sm:bottom-5 sm:right-7 sm:h-5 sm:w-8"
+                      className="leaf-float-delay pointer-events-none absolute bottom-3 right-2.5 z-20 h-4 w-6 rounded-full bg-gradient-to-br from-amber-300 via-sky-400 to-blue-700 opacity-90 shadow sm:bottom-5 sm:right-7 sm:h-5 sm:w-8"
                       style={{ borderRadius: "10% 80% 10% 80%" }}
                     />
 

@@ -63,10 +63,10 @@ export default function Hero4DAd({
     <div className="relative z-20 flex flex-col justify-between h-full">
       {/* Main Split Stage: Animated Color-Lit Copy + Step-by-Step 5D Motion Carousel */}
       <div className="grid grid-cols-12 items-center gap-1.5 px-3 pt-7 pb-3 sm:gap-6 sm:px-10 sm:pt-5 sm:pb-5 h-full">
-        {/* Left Side Animated Color-Motion & Lit Typography */}
-        <div className="col-span-6 flex flex-col items-start">
+        {/* Left Side Animated Color-Motion & Lit Typography inside Soft Frosted Readability Glow */}
+        <div className="col-span-6 flex flex-col items-start rounded-2xl sm:rounded-3xl bg-white/40 px-2.5 py-2 sm:px-5 sm:py-4 border border-white/75 shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_12px_28px_rgba(7,34,105,0.12)]">
           {/* Glowing Multi-Color 5D Live Ad Pill */}
-          <div className="hp-pill-lit hero-stagger mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-300/90 px-2.5 py-1 text-[9px] font-black tracking-wide text-white shadow-[0_0_16px_rgba(56,189,248,0.45)] sm:mb-3 sm:px-3.5 sm:py-1.5 sm:text-xs">
+          <div className="hp-pill-lit hero-stagger mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-200/95 px-2.5 py-1 text-[9px] font-black tracking-wide text-white shadow-[0_0_18px_rgba(56,189,248,0.5)] sm:mb-3 sm:px-3.5 sm:py-1.5 sm:text-xs">
             <Zap className="h-3 w-3 text-amber-300 animate-pulse sm:h-3.5 sm:w-3.5" />
             <span>5D MOTION AD • HAZARA</span>
           </div>
