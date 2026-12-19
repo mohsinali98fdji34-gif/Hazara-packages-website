@@ -2,66 +2,66 @@ import React, { useEffect, useState } from "react";
 
 const LIVE_SPOTS = [
   {
-    cls: "hp-live-spot-1 -top-16 -left-16 h-[290px] w-[290px] sm:h-[460px] sm:w-[460px]",
-    bg: "radial-gradient(circle, rgba(255,255,255,0.82) 0%, rgba(0,242,234,0.65) 28%, rgba(37,99,235,0.55) 56%, transparent 74%)",
+    cls: "hp-live-spot-1 -top-16 -left-16 h-[310px] w-[310px] sm:h-[500px] sm:w-[500px]",
+    bg: "radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(0,242,234,0.78) 26%, rgba(37,99,235,0.62) 56%, transparent 74%)",
   },
   {
-    cls: "hp-live-spot-2 top-[20%] -right-16 h-[300px] w-[300px] sm:h-[480px] sm:w-[480px]",
-    bg: "radial-gradient(circle, rgba(224,242,254,0.82) 0%, rgba(56,189,248,0.68) 28%, rgba(29,78,216,0.56) 56%, transparent 74%)",
+    cls: "hp-live-spot-2 top-[18%] -right-16 h-[320px] w-[320px] sm:h-[510px] sm:w-[510px]",
+    bg: "radial-gradient(circle, rgba(224,242,254,0.9) 0%, rgba(99,102,241,0.72) 28%, rgba(14,165,233,0.58) 56%, transparent 74%)",
   },
   {
-    cls: "hp-live-spot-3 top-[48%] -left-16 h-[280px] w-[280px] sm:h-[450px] sm:w-[450px]",
-    bg: "radial-gradient(circle, rgba(253,224,71,0.56) 0%, rgba(56,189,248,0.52) 34%, rgba(29,78,216,0.54) 60%, transparent 74%)",
+    cls: "hp-live-spot-3 top-[46%] -left-16 h-[300px] w-[300px] sm:h-[480px] sm:w-[480px]",
+    bg: "radial-gradient(circle, rgba(253,224,71,0.72) 0%, rgba(16,185,129,0.56) 32%, rgba(29,78,216,0.58) 60%, transparent 74%)",
   },
   {
-    cls: "hp-live-spot-4 bottom-[-40px] right-[4%] h-[300px] w-[300px] sm:h-[470px] sm:w-[470px]",
-    bg: "radial-gradient(circle, rgba(125,211,252,0.84) 0%, rgba(37,99,235,0.72) 38%, rgba(14,165,233,0.42) 64%, transparent 76%)",
+    cls: "hp-live-spot-4 bottom-[-40px] right-[4%] h-[320px] w-[320px] sm:h-[500px] sm:w-[500px]",
+    bg: "radial-gradient(circle, rgba(165,243,252,0.9) 0%, rgba(37,99,235,0.76) 36%, rgba(99,102,241,0.48) 64%, transparent 76%)",
   },
 ];
 
 const LASER_BEAMS = [
   {
-    cls: "hp-live-laser-a top-[6%]",
-    h: "h-[26px] sm:h-[38px]",
-    bg: "linear-gradient(90deg, transparent 0%, rgba(0,242,234,0.82) 35%, #ffffff 50%, rgba(37,99,235,0.88) 65%, transparent 100%)",
-  },
-  {
-    cls: "hp-live-laser-b top-[27%]",
-    h: "h-[22px] sm:h-[34px]",
-    bg: "linear-gradient(90deg, transparent 0%, rgba(56,189,248,0.82) 32%, #ffffff 50%, rgba(251,191,36,0.78) 68%, transparent 100%)",
-  },
-  {
-    cls: "hp-live-laser-c top-[44%]",
+    cls: "hp-live-laser-a top-[5%]",
     h: "h-[28px] sm:h-[42px]",
-    bg: "linear-gradient(90deg, transparent 0%, rgba(14,165,233,0.86) 34%, #ffffff 50%, rgba(59,130,246,0.85) 66%, transparent 100%)",
+    bg: "linear-gradient(90deg, transparent 0%, rgba(0,242,234,0.92) 34%, #ffffff 50%, rgba(37,99,235,0.92) 66%, transparent 100%)",
   },
   {
-    cls: "hp-live-laser-a top-[64%]",
-    h: "h-[24px] sm:h-[36px]",
-    bg: "linear-gradient(90deg, transparent 0%, rgba(251,191,36,0.72) 35%, #ffffff 50%, rgba(0,242,234,0.85) 65%, transparent 100%)",
-    delay: "-0.75s",
+    cls: "hp-live-laser-b top-[24%]",
+    h: "h-[26px] sm:h-[38px]",
+    bg: "linear-gradient(90deg, transparent 0%, rgba(99,102,241,0.88) 32%, #ffffff 50%, rgba(251,191,36,0.88) 68%, transparent 100%)",
   },
   {
-    cls: "hp-live-laser-b top-[83%]",
-    h: "h-[24px] sm:h-[36px]",
-    bg: "linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.88) 34%, #ffffff 50%, rgba(56,189,248,0.84) 66%, transparent 100%)",
-    delay: "-0.9s",
+    cls: "hp-live-laser-c top-[43%]",
+    h: "h-[32px] sm:h-[48px]",
+    bg: "linear-gradient(90deg, transparent 0%, rgba(16,185,129,0.86) 32%, #ffffff 50%, rgba(56,189,248,0.92) 68%, transparent 100%)",
+  },
+  {
+    cls: "hp-live-laser-a top-[62%]",
+    h: "h-[28px] sm:h-[40px]",
+    bg: "linear-gradient(90deg, transparent 0%, rgba(251,191,36,0.86) 34%, #ffffff 50%, rgba(0,242,234,0.92) 66%, transparent 100%)",
+    delay: "-0.45s",
+  },
+  {
+    cls: "hp-live-laser-b top-[81%]",
+    h: "h-[28px] sm:h-[42px]",
+    bg: "linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.94) 34%, #ffffff 50%, rgba(34,211,238,0.9) 66%, transparent 100%)",
+    delay: "-0.6s",
   },
 ];
 
 const SPARK_BOLTS = [
-  { left: "6%", top: "10%", color: "#00f2ea", delay: "0s", dur: "1.5s" },
-  { left: "18%", top: "24%", color: "#fbbf24", delay: "0.3s", dur: "1.8s" },
-  { left: "34%", top: "15%", color: "#ffffff", delay: "0.6s", dur: "1.4s" },
-  { left: "52%", top: "30%", color: "#38bdf8", delay: "0.2s", dur: "1.7s" },
-  { left: "68%", top: "12%", color: "#60a5fa", delay: "0.8s", dur: "1.6s" },
-  { left: "86%", top: "26%", color: "#fbbf24", delay: "0.4s", dur: "1.9s" },
-  { left: "12%", top: "52%", color: "#ffffff", delay: "0.7s", dur: "1.5s" },
-  { left: "28%", top: "68%", color: "#00f2ea", delay: "0.1s", dur: "1.7s" },
-  { left: "46%", top: "58%", color: "#93c5fd", delay: "0.9s", dur: "1.6s" },
-  { left: "64%", top: "74%", color: "#38bdf8", delay: "0.5s", dur: "1.4s" },
-  { left: "80%", top: "56%", color: "#00f2ea", delay: "0.25s", dur: "1.8s" },
-  { left: "92%", top: "78%", color: "#ffffff", delay: "0.65s", dur: "1.5s" },
+  { left: "6%", top: "10%", color: "#00f2ea", delay: "0s", dur: "1.0s" },
+  { left: "18%", top: "24%", color: "#fbbf24", delay: "0.2s", dur: "1.15s" },
+  { left: "34%", top: "15%", color: "#ffffff", delay: "0.4s", dur: "0.95s" },
+  { left: "52%", top: "30%", color: "#34d399", delay: "0.15s", dur: "1.1s" },
+  { left: "68%", top: "12%", color: "#818cf8", delay: "0.5s", dur: "1.05s" },
+  { left: "86%", top: "26%", color: "#fbbf24", delay: "0.25s", dur: "1.2s" },
+  { left: "12%", top: "52%", color: "#ffffff", delay: "0.45s", dur: "1.0s" },
+  { left: "28%", top: "68%", color: "#00f2ea", delay: "0.1s", dur: "1.1s" },
+  { left: "46%", top: "58%", color: "#38bdf8", delay: "0.55s", dur: "1.05s" },
+  { left: "64%", top: "74%", color: "#34d399", delay: "0.35s", dur: "0.95s" },
+  { left: "80%", top: "56%", color: "#00f2ea", delay: "0.18s", dur: "1.15s" },
+  { left: "92%", top: "78%", color: "#ffffff", delay: "0.42s", dur: "1.0s" },
 ];
 
 export default function Background4D({ reducedMotion = false }) {
@@ -83,12 +83,21 @@ export default function Background4D({ reducedMotion = false }) {
       style={{ contain: "strict", transform: "translateZ(0)" }}
       aria-hidden="true"
     >
-      {/* Fast Spinning 5D Royal Blue + Ice Cyan + Gold Aurora Sweep */}
+      {/* Fast Spinning 5D Gemstone Dual-Prism Aurora Sweep */}
       <div
-        className="hp-live-aura pointer-events-none absolute left-1/2 top-1/2 h-[115vmax] w-[115vmax] opacity-70"
+        className="hp-live-aura pointer-events-none absolute left-1/2 top-1/2 h-[118vmax] w-[118vmax] opacity-80"
         style={{
           background:
-            "conic-gradient(from 0deg, rgba(0,242,234,0.68) 0deg, rgba(255,255,255,0.58) 38deg, rgba(37,99,235,0.88) 85deg, transparent 125deg, rgba(56,189,248,0.72) 170deg, rgba(251,191,36,0.54) 210deg, rgba(255,255,255,0.55) 245deg, transparent 280deg, rgba(29,78,216,0.85) 325deg, rgba(0,242,234,0.68) 360deg)",
+            "conic-gradient(from 0deg, rgba(0,242,234,0.78) 0deg, rgba(255,255,255,0.68) 32deg, rgba(37,99,235,0.92) 78deg, transparent 118deg, rgba(16,185,129,0.68) 158deg, rgba(251,191,36,0.68) 198deg, rgba(255,255,255,0.65) 235deg, transparent 272deg, rgba(99,102,241,0.82) 318deg, rgba(0,242,234,0.78) 360deg)",
+        }}
+      />
+
+      {/* Counter-Rotating 5D Diamond Prism Cross-Beam Layer */}
+      <div
+        className="hp-live-aura-reverse pointer-events-none absolute left-1/2 top-1/2 h-[108vmax] w-[108vmax] opacity-55"
+        style={{
+          background:
+            "conic-gradient(from 90deg, transparent 0deg, rgba(56,189,248,0.72) 28deg, rgba(255,255,255,0.75) 42deg, transparent 72deg, rgba(99,102,241,0.65) 140deg, rgba(0,242,234,0.76) 175deg, transparent 215deg, rgba(251,191,36,0.62) 275deg, rgba(255,255,255,0.7) 295deg, transparent 360deg)",
         }}
       />
 

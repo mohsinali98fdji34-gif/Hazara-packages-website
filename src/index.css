@@ -500,47 +500,52 @@
 }
 
 .hp-live-aura {
-  animation: hpLiveAuraSpin 2.8s linear infinite;
+  animation: hpLiveAuraSpin 1.85s linear infinite;
+  will-change: transform;
+}
+
+.hp-live-aura-reverse {
+  animation: hpLiveAuraSpin 2.25s linear infinite reverse;
   will-change: transform;
 }
 
 .hp-live-spot-1 {
-  animation: hpLiveSpot1 2.2s ease-in-out infinite;
+  animation: hpLiveSpot1 1.35s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .hp-live-spot-2 {
-  animation: hpLiveSpot2 2.5s ease-in-out infinite;
+  animation: hpLiveSpot2 1.55s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .hp-live-spot-3 {
-  animation: hpLiveSpot3 2.4s ease-in-out infinite;
+  animation: hpLiveSpot3 1.45s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .hp-live-spot-4 {
-  animation: hpLiveSpot4 2.1s ease-in-out infinite;
+  animation: hpLiveSpot4 1.3s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .hp-live-laser-a {
-  animation: hpLiveLaserSweepA 1.6s ease-in-out infinite;
+  animation: hpLiveLaserSweepA 0.95s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .hp-live-laser-b {
-  animation: hpLiveLaserSweepB 1.9s ease-in-out infinite;
+  animation: hpLiveLaserSweepB 1.15s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .hp-live-laser-c {
-  animation: hpLiveLaserSweepC 1.4s ease-in-out infinite;
+  animation: hpLiveLaserSweepC 0.9s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .hp-live-spark {
-  animation: hpLiveSparkZoom 1.6s ease-in-out infinite;
+  animation: hpLiveSparkZoom 1.05s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
@@ -937,6 +942,7 @@
   .hp-light-ray,
   .hp-light-ray-slow,
   .hp-live-aura,
+  .hp-live-aura-reverse,
   .hp-live-spot-1,
   .hp-live-spot-2,
   .hp-live-spot-3,
