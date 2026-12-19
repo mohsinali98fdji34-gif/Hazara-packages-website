@@ -36,7 +36,9 @@ const ProductGrid = memo(function ProductGrid({
   onOpen3D,
   onResetFilters,
 }) {
-  const [visibleLimit, setVisibleLimit] = useState(20);
+  const [visibleLimit, setVisibleLimit] = useState(() =>
+    typeof window !== "undefined" && window.innerWidth < 640 ? 12 : 20
+  );
 
   const triggerCartAdd = (e, id) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -66,9 +68,9 @@ const ProductGrid = memo(function ProductGrid({
   const hasMore = products.length > visibleLimit;
 
   return (
-    <section id="featuredProducts" className="scroll-mt-40 md:scroll-mt-32 max-w-6xl mx-auto px-2.5 sm:px-5 pt-2 pb-10">
+    <section id="featuredProducts" className="hp-section-cv scroll-mt-40 md:scroll-mt-32 max-w-6xl mx-auto px-2.5 sm:px-5 pt-2 pb-10">
       {/* Breadcrumbs + Results Summary + Desktop/Mobile Sort & Filter Controls */}
-      <div className="hp-mirror-bar mb-3.5 rounded-2xl border border-white/85 px-3.5 py-2.5 sm:px-4">
+      <div className="hp-mirror-panel mb-3.5 rounded-2xl border border-white/85 px-3.5 py-2.5 sm:px-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           {/* Short Scrollable Breadcrumbs */}
           <div className="flex items-center gap-1 overflow-x-auto text-[11px] font-black text-[#072269] whitespace-nowrap">
@@ -165,7 +167,7 @@ const ProductGrid = memo(function ProductGrid({
       {/* Desktop Left FilterSidebar + Main Product Grid */}
       <div className="lg:grid lg:grid-cols-12 lg:gap-4 items-start">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3 hp-mirror-bar rounded-3xl border border-white/85 p-4 space-y-4 sticky top-36">
+        <aside className="hidden lg:block lg:col-span-3 hp-mirror-panel rounded-3xl border border-white/85 p-4 space-y-4 sticky top-36">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-black text-[#072269] flex items-center gap-1.5">
               <SlidersHorizontal className="h-4 w-4 text-[#1245b8]" />

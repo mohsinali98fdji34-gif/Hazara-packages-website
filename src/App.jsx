@@ -557,8 +557,8 @@ export default function App() {
           />
 
           {/* Enterprise Ecosystem Quick Trust Strip (Mirror Glass Panel) */}
-          <section className="mx-auto max-w-6xl px-2.5 pb-8 sm:px-5">
-            <div className="hp-mirror-bar grid gap-3 rounded-3xl border-[1.5px] border-white/85 p-4 sm:p-5 sm:grid-cols-3">
+          <section className="hp-section-cv mx-auto max-w-6xl px-2.5 pb-8 sm:px-5">
+            <div className="hp-mirror-panel grid gap-3 rounded-3xl border-[1.5px] border-white/85 p-4 sm:p-5 sm:grid-cols-3">
               {[
                 {
                   title: "3D Packaging & Tier Pricing",

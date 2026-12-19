@@ -47,8 +47,8 @@ export default function Footer({
   ];
 
   return (
-    <footer id="footerSection" className="mx-auto max-w-6xl px-2.5 pb-10 sm:px-5">
-      <div className="hp-mirror-bar overflow-hidden rounded-3xl border-[1.5px] border-white/85 p-4 sm:p-6">
+    <footer id="footerSection" className="hp-section-cv mx-auto max-w-6xl px-2.5 pb-10 sm:px-5">
+      <div className="hp-mirror-panel overflow-hidden rounded-3xl border-[1.5px] border-white/85 p-4 sm:p-6">
         {/* Desktop Multi-Column Layout */}
         <div className="hidden md:grid md:grid-cols-4 gap-6">
           <div>

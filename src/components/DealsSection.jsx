@@ -27,8 +27,8 @@ const DealsSection = memo(function DealsSection({ currency, onUpdateQty, onOpen3
   }, [dealTab]);
 
   return (
-    <section id="dealsSection" className="scroll-mt-40 md:scroll-mt-32 mx-auto max-w-6xl px-2.5 pt-2 pb-6 sm:px-5">
-      <div className="hp-mirror-bar rounded-3xl border-[1.5px] border-white/85 p-3.5 sm:p-5">
+    <section id="dealsSection" className="hp-section-cv scroll-mt-40 md:scroll-mt-32 mx-auto max-w-6xl px-2.5 pt-2 pb-6 sm:px-5">
+      <div className="hp-mirror-panel rounded-3xl border-[1.5px] border-white/85 p-3.5 sm:p-5">
         {/* Header Row */}
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between mb-3.5">
           <div className="flex items-center gap-2.5">

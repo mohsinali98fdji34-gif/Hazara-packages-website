@@ -637,23 +637,57 @@
 
 .hp-hero-prism-bg {
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(235, 246, 255, 0.6) 48%, rgba(224, 242, 254, 0.7) 100%);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(235, 246, 255, 0.78) 48%, rgba(224, 242, 254, 0.84) 100%);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.96),
     inset 0 -1.5px 0 rgba(255, 255, 255, 0.45);
 }
 
-/* Global Crystal Mirror-Glass Front Surfaces (Lightweight GPU blur) */
+@media (min-width: 768px) {
+  .hp-hero-prism-bg {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(235, 246, 255, 0.62) 48%, rgba(224, 242, 254, 0.72) 100%);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+}
+
+/* Global Crystal Mirror-Glass Front Surfaces (Sticky bars use blur; scrollable panels stay 60fps zero-reblur) */
 .hp-mirror-bar {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(232, 243, 255, 0.6) 50%, rgba(255, 255, 255, 0.76) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(232, 243, 255, 0.72) 50%, rgba(255, 255, 255, 0.82) 100%);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
     inset 0 -1px 0 rgba(255, 255, 255, 0.45),
     0 8px 24px rgba(7, 34, 105, 0.2);
+}
+
+.hp-mirror-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(232, 243, 255, 0.78) 50%, rgba(255, 255, 255, 0.85) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 24px rgba(7, 34, 105, 0.18);
+}
+
+.hp-section-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+
+.hp-product-card {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 255px;
+}
+
+@media (max-width: 767px) {
+  .hp-product-card .btn-sheen::after,
+  .hp-mirror-btn .btn-sheen::after {
+    display: none;
+    animation: none;
+  }
 }
 
 .hp-mirror-dock {

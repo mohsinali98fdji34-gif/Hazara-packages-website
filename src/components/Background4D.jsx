@@ -105,7 +105,9 @@ export default function Background4D({ reducedMotion = false }) {
       {LASER_BEAMS.map((beam, i) => (
         <div
           key={i}
-          className={`pointer-events-none absolute left-[-40%] w-[180%] ${beam.h} ${beam.cls}`}
+          className={`pointer-events-none absolute left-[-40%] w-[180%] ${beam.h} ${beam.cls} ${
+            i >= 3 ? "hidden sm:block" : ""
+          }`}
           style={{
             background: beam.bg,
             animationDelay: beam.delay || "0s",
@@ -117,7 +119,9 @@ export default function Background4D({ reducedMotion = false }) {
       {SPARK_BOLTS.map((sp, i) => (
         <span
           key={i}
-          className="hp-live-spark pointer-events-none absolute h-5 w-5 rounded-full sm:h-6 sm:w-6"
+          className={`hp-live-spark pointer-events-none absolute h-5 w-5 rounded-full sm:h-6 sm:w-6 ${
+            i % 2 === 1 ? "hidden sm:block" : ""
+          }`}
           style={{
             left: sp.left,
             top: sp.top,
