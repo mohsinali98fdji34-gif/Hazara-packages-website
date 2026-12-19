@@ -1,4 +1,4 @@
-const CACHE_NAME = "hazara-packages-v22";
+const CACHE_NAME = "hazara-packages-v23";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

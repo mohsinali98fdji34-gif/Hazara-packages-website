@@ -17,7 +17,6 @@ import Header from "./components/Header";
 import Hero4DAd from "./components/Hero4DAd";
 import Background4D from "./components/Background4D";
 import CategoryGrid from "./components/CategoryGrid";
-import DealsSection from "./components/DealsSection";
 import ProductGrid from "./components/ProductGrid";
 import Footer from "./components/Footer";
 import { HpLogoMark } from "./components/ArtworkIcons";
@@ -241,8 +240,10 @@ export default function App() {
 
   const handleOpenDeals = useCallback(() => {
     setView("store");
+    setActiveCategory("all");
+    setDealsOnly(true);
     window.setTimeout(() => {
-      document.getElementById("dealsSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("featuredProducts")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 60);
   }, []);
 
@@ -520,13 +521,6 @@ export default function App() {
             activeCategory={activeCategory}
             onSelectCategory={handleSelectCategory}
             onOpenBulkQuote={handleOpenBulkQuote}
-          />
-
-          {/* Deals & Bulk Promotions Showcase */}
-          <DealsSection
-            currency={currency}
-            onUpdateQty={handleUpdateQty}
-            onOpen3D={handleOpen3D}
           />
 
           {/* Featured & Filtered Products Grid */}
