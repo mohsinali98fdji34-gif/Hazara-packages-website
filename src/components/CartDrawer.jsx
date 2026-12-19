@@ -233,6 +233,20 @@ export default function CartDrawer({ open, onClose, cart, currency, onUpdateQty,
     if (lineItems.length === 0) return;
 
     const orderId = `HP-${Math.floor(100000 + Math.random() * 900000)}`;
+    const newOrderRecord = {
+      id: orderId,
+      date: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " • Dispatch Active",
+      status: "processing",
+      total: grandTotal,
+      city,
+      address: address.trim() || `Main Market, ${city}`,
+      items: lineItems.map((i) => ({ id: i.product.id, qty: i.qty })),
+    };
+    try {
+      const prev = JSON.parse(localStorage.getItem("hp_orders_v1") || "[]");
+      localStorage.setItem("hp_orders_v1", JSON.stringify([newOrderRecord, ...(Array.isArray(prev) ? prev : [])].slice(0, 12)));
+    } catch {}
+
     setOrderPlaced({
       id: orderId,
       total: grandTotal,

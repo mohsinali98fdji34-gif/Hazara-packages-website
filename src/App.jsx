@@ -12,12 +12,14 @@ import {
 } from "lucide-react";
 
 import { TRANSLATIONS } from "./i18n/translations";
-import { CATEGORIES, PRODUCTS } from "./data/catalog";
+import { CATEGORIES, PRODUCTS, getTierUnitPrice } from "./data/catalog";
 import Header from "./components/Header";
 import Hero4DAd from "./components/Hero4DAd";
 import Background4D from "./components/Background4D";
 import CategoryGrid from "./components/CategoryGrid";
+import DealsSection from "./components/DealsSection";
 import ProductGrid from "./components/ProductGrid";
+import Footer from "./components/Footer";
 import { HpLogoMark } from "./components/ArtworkIcons";
 
 const Viewer3DModal = lazy(() => import("./components/Viewer3DModal"));
@@ -25,6 +27,9 @@ const AIAgentDrawer = lazy(() => import("./components/AIAgentDrawer"));
 const CartDrawer = lazy(() => import("./components/CartDrawer"));
 const EnterpriseERP = lazy(() => import("./components/EnterpriseERP"));
 const QuoteModal = lazy(() => import("./components/QuoteModal"));
+const AccountOrderModal = lazy(() => import("./components/AccountOrderModal"));
+const MobileMenuDrawer = lazy(() => import("./components/MobileMenuDrawer"));
+const MobileFilterDrawer = lazy(() => import("./components/MobileFilterDrawer"));
 
 export default function App() {
   const [lang, setLang] = useState("en");
@@ -45,6 +50,24 @@ export default function App() {
   const [aiOpen, setAiOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
+  const [deliveryCity, setDeliveryCity] = useState("Haripur");
+  const [wishlist, setWishlist] = useState(() => {
+    try {
+      const saved = localStorage.getItem("hp_wishlist_v1");
+      const parsed = saved ? JSON.parse(saved) : ["rice-25kg", "hp-corrugated-box"];
+      return Array.isArray(parsed) ? parsed : ["rice-25kg", "hp-corrugated-box"];
+    } catch {
+      return ["rice-25kg", "hp-corrugated-box"];
+    }
+  });
+  const [sortBy, setSortBy] = useState("featured");
+  const [priceRange, setPriceRange] = useState("all");
+  const [inStockOnly, setInStockOnly] = useState(false);
+  const [dealsOnly, setDealsOnly] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [accountTab, setAccountTab] = useState("orders");
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
   const [quoteForm, setQuoteForm] = useState({
     company: "Al-Noor Superstore",
@@ -111,26 +134,52 @@ export default function App() {
     [cart]
   );
 
+  const cartSubtotal = useMemo(() => {
+    return Object.entries(cart).reduce((sum, [id, qty]) => {
+      if (!qty || qty <= 0) return sum;
+      const item = PRODUCTS.find((p) => p.id === id);
+      if (!item) return sum;
+      return sum + getTierUnitPrice(item, qty) * qty;
+    }, 0);
+  }, [cart]);
+
   const filteredProducts = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return PRODUCTS.filter((item) => {
+    const base = PRODUCTS.filter((item) => {
       if (q) {
         const catMatch = activeCategory === "all" || item.category === activeCategory;
         const searchMatch =
           item.name.toLowerCase().includes(q) ||
           item.sku.toLowerCase().includes(q) ||
           item.tags.some((tag) => tag.toLowerCase().includes(q));
-        return catMatch && searchMatch;
+        if (!(catMatch && searchMatch)) return false;
+      } else if (activeCategory === "cleaning") {
+        if (!(item.category === "cleaning" && item.isSubCatalog)) return false;
+      } else if (activeCategory === "all") {
+        if (item.isSubCatalog) return false;
+      } else if (item.category !== activeCategory) {
+        return false;
       }
-      if (activeCategory === "cleaning") {
-        return item.category === "cleaning" && item.isSubCatalog;
-      }
-      if (activeCategory === "all") {
-        return !item.isSubCatalog;
-      }
-      return item.category === activeCategory;
+
+      if (priceRange === "under1000" && item.price >= 1000) return false;
+      if (priceRange === "1000to2500" && (item.price < 1000 || item.price > 2500)) return false;
+      if (priceRange === "above2500" && item.price <= 2500) return false;
+      if (inStockOnly && item.stock <= 0) return false;
+      if (dealsOnly && !(item.oldPrice && item.oldPrice > item.price && item.discount > 0)) return false;
+      return true;
     });
-  }, [activeCategory, search]);
+
+    if (sortBy === "price-asc") {
+      return [...base].sort((a, b) => a.price - b.price);
+    }
+    if (sortBy === "price-desc") {
+      return [...base].sort((a, b) => b.price - a.price);
+    }
+    if (sortBy === "discount") {
+      return [...base].sort((a, b) => (b.discount || 0) - (a.discount || 0));
+    }
+    return base;
+  }, [activeCategory, search, priceRange, inStockOnly, dealsOnly, sortBy]);
 
   const activeCategoryName = useMemo(() => {
     if (activeCategory === "all") return t.featuredTitle;
@@ -165,6 +214,48 @@ export default function App() {
   const handleResetFilters = useCallback(() => {
     setActiveCategory("all");
     setSearch("");
+    setPriceRange("all");
+    setInStockOnly(false);
+    setDealsOnly(false);
+    setSortBy("featured");
+  }, []);
+
+  const handleToggleWishlist = useCallback((productId) => {
+    setWishlist((prev) => {
+      const next = prev.includes(productId)
+        ? prev.filter((id) => id !== productId)
+        : [productId, ...prev];
+      try {
+        localStorage.setItem("hp_wishlist_v1", JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }, []);
+
+  const handleOpenAccount = useCallback((tab = "orders") => {
+    setAccountTab(tab);
+    setAccountOpen(true);
+  }, []);
+
+  const handleOpenDeals = useCallback(() => {
+    setView("store");
+    window.setTimeout(() => {
+      document.getElementById("dealsSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  }, []);
+
+  const handleReorderItems = useCallback((items = []) => {
+    setCart((prev) => {
+      const next = { ...prev };
+      items.forEach(({ id, qty }) => {
+        if (id && qty > 0) next[id] = (next[id] || 0) + qty;
+      });
+      return next;
+    });
+    setAccountOpen(false);
+    setCartOpen(true);
   }, []);
 
   const handleOpen3D = useCallback((product) => {
@@ -194,9 +285,13 @@ export default function App() {
           if (view !== "store") setView("store");
         }}
         totalItems={totalItems}
+        cartSubtotal={cartSubtotal}
         onOpenCart={() => setCartOpen(true)}
-        onOpenAI={() => setAiOpen(true)}
-        view={view}
+        onOpenAccount={handleOpenAccount}
+        onOpenDeals={handleOpenDeals}
+        onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        deliveryCity={deliveryCity}
+        onChangeCity={setDeliveryCity}
         onSwitchView={(nextView) => setView(nextView)}
         onSelectCategory={handleSelectCategory}
       />
@@ -427,13 +522,35 @@ export default function App() {
             onOpenBulkQuote={handleOpenBulkQuote}
           />
 
+          {/* Deals & Bulk Promotions Showcase */}
+          <DealsSection
+            currency={currency}
+            onUpdateQty={handleUpdateQty}
+            onOpen3D={handleOpen3D}
+          />
+
           {/* Featured & Filtered Products Grid */}
           <ProductGrid
             t={t}
             products={filteredProducts}
+            activeCategory={activeCategory}
             activeCategoryName={activeCategoryName}
+            search={search}
             currency={currency}
             cart={cart}
+            wishlist={wishlist}
+            onToggleWishlist={handleToggleWishlist}
+            onSelectCategory={handleSelectCategory}
+            sortBy={sortBy}
+            onChangeSort={setSortBy}
+            priceRange={priceRange}
+            onChangePriceRange={setPriceRange}
+            inStockOnly={inStockOnly}
+            onToggleInStock={() => setInStockOnly((v) => !v)}
+            dealsOnly={dealsOnly}
+            onToggleDealsOnly={() => setDealsOnly((v) => !v)}
+            onOpenMobileFilters={() => setMobileFilterOpen(true)}
+            onSearchQuick={(term) => setSearch(term)}
             onUpdateQty={handleUpdateQty}
             onOpen3D={handleOpen3D}
             onResetFilters={handleResetFilters}
@@ -468,6 +585,14 @@ export default function App() {
               ))}
             </div>
           </section>
+          {/* Responsive Desktop Columns & Mobile Accordion Footer */}
+          <Footer
+            onSelectCategory={handleSelectCategory}
+            onOpenDeals={handleOpenDeals}
+            onOpenAccount={handleOpenAccount}
+            onOpenQuote={handleOpenBulkQuote}
+            onSwitchView={(nextView) => setView(nextView)}
+          />
         </main>
       )}
 
@@ -507,10 +632,7 @@ export default function App() {
               id: "account",
               label: t.navAccount,
               icon: User,
-              onPress: () => {
-                setQuoteSubmitted(false);
-                setQuoteModalOpen(true);
-              },
+              onPress: () => handleOpenAccount("orders"),
             },
             {
               id: "support",
@@ -578,6 +700,55 @@ export default function App() {
             currency={currency}
             onClose={() => setViewerProduct(null)}
             onAddToCart={handleAddFromModal}
+            onSelectProduct={(nextProduct) => setViewerProduct(nextProduct)}
+          />
+        )}
+
+        {mobileMenuOpen && (
+          <MobileMenuDrawer
+            open={mobileMenuOpen}
+            onClose={() => setMobileMenuOpen(false)}
+            lang={lang}
+            onToggleLang={() => setLang((prev) => (prev === "en" ? "ur" : "en"))}
+            currency={currency}
+            onChangeCurrency={setCurrency}
+            deliveryCity={deliveryCity}
+            onChangeCity={setDeliveryCity}
+            onSelectCategory={handleSelectCategory}
+            onOpenDeals={handleOpenDeals}
+            onOpenAccount={handleOpenAccount}
+            onOpenAI={() => setAiOpen(true)}
+            onSwitchView={(nextView) => setView(nextView)}
+          />
+        )}
+
+        {mobileFilterOpen && (
+          <MobileFilterDrawer
+            open={mobileFilterOpen}
+            onClose={() => setMobileFilterOpen(false)}
+            activeCategory={activeCategory}
+            onSelectCategory={handleSelectCategory}
+            priceRange={priceRange}
+            onChangePriceRange={setPriceRange}
+            inStockOnly={inStockOnly}
+            onToggleInStock={() => setInStockOnly((v) => !v)}
+            dealsOnly={dealsOnly}
+            onToggleDealsOnly={() => setDealsOnly((v) => !v)}
+            onResetAll={handleResetFilters}
+            resultCount={filteredProducts.length}
+          />
+        )}
+
+        {accountOpen && (
+          <AccountOrderModal
+            open={accountOpen}
+            initialTab={accountTab}
+            onClose={() => setAccountOpen(false)}
+            currency={currency}
+            wishlist={wishlist}
+            onToggleWishlist={handleToggleWishlist}
+            onReorderItems={handleReorderItems}
+            onOpenQuote={handleOpenBulkQuote}
           />
         )}
 
