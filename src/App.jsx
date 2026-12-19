@@ -18,6 +18,7 @@ import Hero4DAd from "./components/Hero4DAd";
 import Background4D from "./components/Background4D";
 import CategoryGrid from "./components/CategoryGrid";
 import ProductGrid from "./components/ProductGrid";
+import { HpLogoMark } from "./components/ArtworkIcons";
 
 const Viewer3DModal = lazy(() => import("./components/Viewer3DModal"));
 const AIAgentDrawer = lazy(() => import("./components/AIAgentDrawer"));
@@ -79,6 +80,25 @@ export default function App() {
     io.observe(box);
     return () => io.disconnect();
   }, [view]);
+
+  // Auto-sweep between 5D Motion Ad and 4-side Storefront Logo Box without needing manual swipe
+  useEffect(() => {
+    if (reducedMotion || view !== "store") return;
+    const preload = window.setTimeout(() => {
+      const img = new Image();
+      img.src = "/assets/hd/storefront-shop.jpg";
+    }, 1500);
+    const delay = heroShopOpen ? 4200 : 5000;
+    const id = window.setTimeout(() => {
+      if ((window.scrollY || 0) < 340) {
+        setHeroShopOpen((prev) => !prev);
+      }
+    }, delay);
+    return () => {
+      window.clearTimeout(preload);
+      window.clearTimeout(id);
+    };
+  }, [heroShopOpen, reducedMotion, view]);
 
   // RTL direction toggle for Urdu
   useEffect(() => {
@@ -344,15 +364,55 @@ export default function App() {
                     />
                   </div>
 
-                  {/* Panel 2: Full-Bleed 4-Side Fitted HAZARA PACKAGES Storefront */}
+                  {/* Panel 2: Full-Bleed 4-Side Fitted HAZARA PACKAGES Storefront With Live Motion */}
                   <div className="relative h-full w-1/2 shrink-0 overflow-hidden bg-[#072269]">
                     <img
                       src="/assets/hd/storefront-shop.jpg"
                       alt="HAZARA PACKAGES Wholesale & Retail Store"
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-[50%_38%] select-none pointer-events-none"
+                      className="hp-shop-motion h-full w-full object-cover object-[50%_38%] select-none pointer-events-none"
                     />
+
+                    {/* Diagonal Moving Mirror & Golden Spotlight Sweep Across Shop Signboard */}
+                    <div
+                      aria-hidden="true"
+                      className="hp-hero-beam pointer-events-none absolute -top-[40%] left-[-30%] h-[180%] w-[42%]"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.42) 45%, rgba(251,191,36,0.28) 65%, transparent 100%)",
+                      }}
+                    />
+
+                    {/* Animated Twinkling Cyan & Gold Sparks Around Storefront Logo */}
+                    <span
+                      aria-hidden="true"
+                      className="hp-live-spark pointer-events-none absolute left-[18%] top-[16%] h-4 w-4 rounded-full"
+                      style={{ background: "radial-gradient(circle, #ffffff 0%, #00f2ea 45%, transparent 75%)" }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="hp-live-spark pointer-events-none absolute right-[20%] top-[22%] h-4 w-4 rounded-full"
+                      style={{ animationDelay: "0.45s", background: "radial-gradient(circle, #ffffff 0%, #fbbf24 45%, transparent 75%)" }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="hp-live-spark pointer-events-none absolute left-[38%] bottom-[24%] h-4 w-4 rounded-full"
+                      style={{ animationDelay: "0.85s", background: "radial-gradient(circle, #ffffff 0%, #38bdf8 45%, transparent 75%)" }}
+                    />
+
+                    {/* Animated Crystal Mirror Logo Badge Overlay */}
+                    <div className="hp-mirror-bar pointer-events-none absolute bottom-2.5 left-2.5 z-20 flex items-center gap-2 rounded-2xl border border-white/85 px-2.5 py-1.5 sm:bottom-4 sm:left-4 sm:px-3.5 sm:py-2">
+                      <HpLogoMark className="hp-logo-3d h-7 w-9 shrink-0 sm:h-10 sm:w-12" />
+                      <div className="leading-tight">
+                        <div className="hp-text-motion-1 text-[10px] font-black tracking-tight sm:text-sm">
+                          HAZARA PACKAGES
+                        </div>
+                        <div className="hp-text-motion-2 text-[8.5px] font-extrabold sm:text-xs">
+                          Wholesale &amp; Retail • Live Store
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

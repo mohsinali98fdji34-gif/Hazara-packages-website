@@ -835,6 +835,20 @@
   animation: hpHeroTextFlow 3s linear infinite;
 }
 
+@keyframes hpShopMotion {
+  0%, 100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.5%, -1.5%, 0);
+  }
+}
+
+.hp-shop-motion {
+  animation: hpShopMotion 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
 .hp-offscreen-paused *,
 .hp-offscreen-paused *::before,
 .hp-offscreen-paused *::after {
@@ -879,6 +893,7 @@
   .hp-text-motion-3,
   .hp-bar-flow,
   .hp-sub-lit,
+  .hp-shop-motion,
   .btn-sheen::after {
     animation: none !important;
   }
