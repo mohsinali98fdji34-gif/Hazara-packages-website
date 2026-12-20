@@ -1,7 +1,7 @@
 import { SAMPLE_CATEGORIES, SAMPLE_PRODUCTS } from "../data/shelfCatalog";
 
-const PRODUCTS_KEY = "hp_store_products_v2";
-const CATEGORIES_KEY = "hp_store_categories_v2";
+const PRODUCTS_KEY = "hp_store_products_v3";
+const CATEGORIES_KEY = "hp_store_categories_v3";
 const ORDERS_KEY = "hp_orders_v1";
 
 export function normalizeProduct(p) {
