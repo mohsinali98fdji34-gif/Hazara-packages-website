@@ -383,7 +383,7 @@ export default function App() {
                 heroPaused ? "hp-offscreen-paused" : ""
               }`}
             >
-              <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] md:h-[clamp(330px,calc(100vh-235px),425px)] overflow-hidden rounded-[26px] sm:rounded-[29px]">
+              <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] md:h-[clamp(295px,calc(100vh-265px),420px)] overflow-hidden rounded-[26px] sm:rounded-[29px]">
                 {/* Mirror-Glass Swipe Control Pill to Open / Close Full-Fit Storefront */}
                 <button
                   type="button"
@@ -567,7 +567,7 @@ export default function App() {
                   heroPaused ? "hp-offscreen-paused" : ""
                 }`}
               >
-                <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] md:h-[clamp(330px,calc(100vh-235px),425px)] overflow-hidden rounded-[26px] sm:rounded-[29px]">
+                <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] md:h-[clamp(295px,calc(100vh-265px),420px)] overflow-hidden rounded-[26px] sm:rounded-[29px]">
                   <button
                     type="button"
                     onClick={() => setHeroShopOpen((prev) => !prev)}

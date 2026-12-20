@@ -141,6 +141,17 @@ export default function DesktopCinematicStage({
   const finRef = useRef(null);
 
   const [stageIdx, setStageIdx] = useState(0);
+  const [headerH, setHeaderH] = useState(182);
+
+  useEffect(() => {
+    const syncHeader = () => {
+      const h = document.querySelector("header")?.getBoundingClientRect().height;
+      if (h && h > 80) setHeaderH(Math.round(h));
+    };
+    syncHeader();
+    window.addEventListener("resize", syncHeader, { passive: true });
+    return () => window.removeEventListener("resize", syncHeader);
+  }, []);
 
   const jumpToChapter = (idx) => {
     const el = scrollerRef.current;
@@ -294,7 +305,10 @@ export default function DesktopCinematicStage({
 
   return (
     <div ref={scrollerRef} id="hp-desktop-tour" className="hidden md:block relative h-[350vh]">
-      <div className="sticky top-0 h-screen pt-[152px] pb-16 overflow-hidden">
+      <div
+        className="sticky pb-16 pt-2 overflow-hidden"
+        style={{ top: `${headerH}px`, height: `calc(100vh - ${headerH}px)` }}
+      >
         {/* Background Damped Zoom & Crossfade Visual Stage (Scenes 1..5) */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           {SCENES.map((sc) => (
@@ -346,12 +360,12 @@ export default function DesktopCinematicStage({
         </div>
 
         {/* Right-Side Vertical Level & Stat Rail (Responsive height between Header and Bottom Controls) */}
-        <aside className="pointer-events-none absolute right-7 top-[166px] bottom-[92px] z-30 w-0">
+        <aside className="pointer-events-none absolute right-7 top-4 bottom-[78px] z-30 w-0">
           <div className="absolute left-0 top-0 -translate-x-1/2 text-sm font-black tracking-wider text-white drop-shadow">
             {meta.idx}
           </div>
           <div className="absolute left-0 top-7 bottom-0 w-[1.5px] bg-white/75 shadow-[0_0_8px_rgba(56,189,248,0.65)]" />
-          <div className="absolute left-0 top-[30%] -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap rounded-full bg-[#072269]/85 px-2.5 py-0.5 text-[10px] font-black tracking-[0.22em] text-cyan-200 border border-white/35">
+          <div className="absolute left-0 top-[28%] -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap rounded-full bg-[#072269]/85 px-2.5 py-0.5 text-[10px] font-black tracking-[0.22em] text-cyan-200 border border-white/35">
             HAZARA HUB
           </div>
           <div className="absolute left-0 top-[56%] h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_5px_rgba(56,189,248,0.45),0_0_18px_rgba(255,255,255,0.95)]" />
@@ -360,7 +374,7 @@ export default function DesktopCinematicStage({
               {meta.rail}
             </div>
           </div>
-          <div className="absolute right-5 top-[69%] text-right whitespace-nowrap">
+          <div className="absolute right-5 top-[72%] text-right whitespace-nowrap">
             <div className="text-lg font-black text-amber-300 drop-shadow leading-none">
               {meta.stat}
             </div>
@@ -435,7 +449,7 @@ export default function DesktopCinematicStage({
 
         {/* Scene 5 Finale Glass Overlay */}
         <div ref={finRef} className="hp-dc-fin pointer-events-none absolute inset-0 z-30">
-          <div className="absolute left-14 top-[172px] max-w-lg rounded-3xl border border-white/60 bg-[#072269]/65 p-7 backdrop-blur-md shadow-2xl">
+          <div className="absolute left-12 top-8 max-w-lg rounded-3xl border border-white/60 bg-[#072269]/65 p-7 backdrop-blur-md shadow-2xl">
             <div className="hp-dc-fx inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-black tracking-[0.2em] text-[#072269]">
               <Sparkles className="h-3 w-3" /> SUMMIT WHOLESALE HUB
             </div>
@@ -470,7 +484,7 @@ export default function DesktopCinematicStage({
         <button
           type="button"
           onClick={onExploreCatalog}
-          className="hp-mirror-btn absolute bottom-5 right-48 z-35 inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-black text-[#072269] shadow-xl hover:scale-105 active:scale-95 transition"
+          className="hp-mirror-btn absolute bottom-5 right-[212px] z-35 inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-black text-[#072269] shadow-xl hover:scale-105 active:scale-95 transition"
         >
           <span>Shop Catalog</span>
           <ChevronDown className="h-4 w-4 text-[#1245b8]" />

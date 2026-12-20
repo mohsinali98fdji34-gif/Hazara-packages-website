@@ -125,7 +125,7 @@ export default function Hero4DAd({
         {/* Right Side: Step-by-Step Next-Sliding 5D Motion Carousel (All 22 Cartoon Pics) */}
         <div
           ref={heroTiltRef}
-          className="col-span-6 relative flex h-[282px] flex-col items-center justify-center transition-transform duration-200 ease-out sm:h-[385px] md:h-[clamp(270px,calc(100vh-270px),380px)]"
+          className="col-span-6 relative flex h-[282px] flex-col items-center justify-center transition-transform duration-200 ease-out sm:h-[385px] md:h-[clamp(245px,calc(100vh-305px),375px)]"
         >
           {/* Rotating Mixed-Color Neon Orbital Halo Behind Active Slide */}
           <div
@@ -185,8 +185,8 @@ export default function Hero4DAd({
                 key={sceneIdx}
                 className={`hp-step-next-motion relative w-full overflow-hidden rounded-[18px] bg-white ${
                   activeSlide.landscape
-                    ? "h-[106px] min-[390px]:h-[114px] sm:h-[212px] md:h-[clamp(170px,27vh,224px)]"
-                    : "h-[208px] min-[390px]:h-[222px] sm:h-[296px] md:h-[clamp(205px,32vh,302px)]"
+                    ? "h-[106px] min-[390px]:h-[114px] sm:h-[212px] md:h-[clamp(155px,calc(100vh-390px),218px)]"
+                    : "h-[208px] min-[390px]:h-[222px] sm:h-[296px] md:h-[clamp(190px,calc(100vh-355px),298px)]"
                 }`}
               >
                 <img
