@@ -1,5 +1,4 @@
 import React, { memo, useState } from "react";
-import { motion } from "framer-motion";
 import { ShoppingBag, Plus } from "lucide-react";
 import { formatMoney } from "../i18n/translations";
 
@@ -11,18 +10,10 @@ const SupermarketShelf3D = memo(function SupermarketShelf3D({
   onQuickAdd,
 }) {
   const [hoveredId, setHoveredId] = useState(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const shelfItems = products.filter(
     (p) => p.shelfHotspot && p.shelfHotspot.xPct !== null && p.shelfHotspot.yPct !== null
   );
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -ny * 3.2, ry: nx * 3.2 });
-  };
 
   return (
     <section
@@ -31,28 +22,19 @@ const SupermarketShelf3D = memo(function SupermarketShelf3D({
     >
       <h1 className="sr-only">HAZARA PACKAGES — 6-Row 3D Supermarket</h1>
 
-      {/* Uncropped Full-Screen Edge-to-Edge 6-Row Supermarket Shelf Display */}
-      <div
-        onMouseMove={handleMouseMove}
-        onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-        style={{ perspective: "1600px" }}
-        className="relative w-full"
-      >
-        <motion.div
-          animate={{ rotateX: tilt.rx * 0.65, rotateY: tilt.ry * 0.65 }}
-          transition={{ type: "spring", stiffness: 120, damping: 18 }}
-          className="relative w-full h-[clamp(500px,calc(100vh-148px),860px)] rounded-xl border-2 border-amber-300/90 bg-white shadow-[0_18px_40px_rgba(0,0,0,0.22)]"
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          {/* Full Uncropped 6-Row Shelf Reference Image Stretching Edge-to-Edge */}
+      {/* Ultra-HD Edge-to-Edge 6-Row Supermarket Shelf Display */}
+      <div className="relative w-full">
+        <div className="relative w-full h-[clamp(540px,calc(100vh-132px),890px)] rounded-xl border-2 border-amber-300/90 bg-white shadow-[0_18px_40px_rgba(0,0,0,0.22)]">
+          {/* Full Uncropped 1920x1280 HD 6-Row Shelf Reference Image */}
           <img
             src="/assets/hd/supermarket-shelf.webp"
             alt="Hazara Packages 6-Row Grocery Supermarket Shelf"
-            width={1536}
-            height={1024}
+            width={1920}
+            height={1280}
             loading="eager"
             fetchPriority="high"
-            decoding="async"
+            decoding="sync"
+            style={{ imageRendering: "-webkit-optimize-contrast" }}
             className="block h-full w-full rounded-[10px] object-fill select-none"
           />
 
@@ -155,7 +137,7 @@ const SupermarketShelf3D = memo(function SupermarketShelf3D({
                 );
               })}
             </div>
-          </motion.div>
+        </div>
 
           {/* Glossy Supermarket Floor Reflection Strip */}
           <div
