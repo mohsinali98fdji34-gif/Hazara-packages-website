@@ -21,7 +21,7 @@ const DesktopHomeShowcase = memo(function DesktopHomeShowcase({
   heroParallaxRef,
 }) {
   return (
-    <div className="hidden md:block mx-auto max-w-[1440px] px-3 lg:px-5 pt-3 pb-2 space-y-3">
+    <div className="hidden md:block w-full px-1.5 lg:px-2.5 pt-2 pb-2 space-y-3">
       {/* Full-Width 6-Row 3D Supermarket Shelf Display */}
       <div ref={heroParallaxRef} className="w-full">
         <SupermarketShelf3D

@@ -27,40 +27,34 @@ const SupermarketShelf3D = memo(function SupermarketShelf3D({
   return (
     <section
       aria-label="3D Supermarket Shelf Display"
-      className="relative overflow-hidden rounded-3xl border-[3px] border-red-600 bg-gradient-to-b from-[#dc2626] via-[#ffffff] to-[#fef9c3] p-2 lg:p-3 shadow-[0_24px_60px_rgba(127,29,29,0.28)]"
+      className="relative overflow-hidden rounded-2xl border-[3px] border-red-600 bg-gradient-to-b from-[#dc2626] via-[#ffffff] to-[#fef9c3] p-1 lg:p-1.5 shadow-[0_24px_60px_rgba(127,29,29,0.28)]"
     >
       <h1 className="sr-only">HAZARA PACKAGES — 6-Row 3D Supermarket</h1>
 
-      {/* Uncropped 6-Row Supermarket Shelf Display with 3D Depth & Interactive Hotspots */}
+      {/* Uncropped Full-Screen Edge-to-Edge 6-Row Supermarket Shelf Display */}
       <div
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-        style={{ perspective: "1400px" }}
-        className="relative"
+        style={{ perspective: "1600px" }}
+        className="relative w-full"
       >
-        {/* Ceiling Spotlight Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-2 inset-x-10 h-6 rounded-full bg-amber-300/35 blur-md z-10"
-        />
-
         <motion.div
-          animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
+          animate={{ rotateX: tilt.rx * 0.65, rotateY: tilt.ry * 0.65 }}
           transition={{ type: "spring", stiffness: 120, damping: 18 }}
-          className="relative mx-auto w-full max-w-[calc((100vh-170px)*1.5)] aspect-[3/2] rounded-2xl border-2 border-amber-300/90 bg-white shadow-[0_18px_40px_rgba(0,0,0,0.22)]"
+          className="relative w-full h-[clamp(500px,calc(100vh-148px),860px)] rounded-xl border-2 border-amber-300/90 bg-white shadow-[0_18px_40px_rgba(0,0,0,0.22)]"
           style={{ transformStyle: "preserve-3d" }}
         >
-            {/* Full Uncropped 6-Row Shelf Reference Image (Exact 3:2 Frame = Zero Side Gaps & Exact Hotspots) */}
-            <img
-              src="/assets/hd/supermarket-shelf.webp"
-              alt="Hazara Packages 6-Row Grocery Supermarket Shelf"
-              width={1536}
-              height={1024}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="block h-full w-full rounded-[14px] object-fill select-none"
-            />
+          {/* Full Uncropped 6-Row Shelf Reference Image Stretching Edge-to-Edge */}
+          <img
+            src="/assets/hd/supermarket-shelf.webp"
+            alt="Hazara Packages 6-Row Grocery Supermarket Shelf"
+            width={1536}
+            height={1024}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="block h-full w-full rounded-[10px] object-fill select-none"
+          />
 
             {/* Interactive Product Hotspots Across All 6 Rows */}
             <div className="absolute inset-0">
