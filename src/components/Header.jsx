@@ -342,9 +342,18 @@ const Header = memo(function Header({
       </div>
 
       {/* ==================== MOBILE APP HEADER (< 768px) ==================== */}
-      <div className="md:hidden bg-white/[0.97] border-b border-blue-100/80">
-        {/* Clean Brand Logo + Notification Bell + Drawer Trigger */}
-        <div className="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-2">
+      <div className="md:hidden bg-white/[0.97] shadow-md">
+        {/* Top Row: Menu + Prominent HP Brand + Order Alerts */}
+        <div className="px-3 pt-2 pb-1.5 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onOpenMobileMenu}
+            aria-label="Open Navigation Menu"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-slate-50 text-[#072269] active:scale-95 transition"
+          >
+            <Menu className="h-4.5 w-4.5" />
+          </button>
+
           <button
             type="button"
             onClick={() => {
@@ -352,7 +361,7 @@ const Header = memo(function Header({
               onSelectCategory("all");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-2 text-left min-w-0"
+            className="flex items-center justify-center gap-2 text-left min-w-0"
           >
             <HpLogoMark className="w-[46px] h-[34px] shrink-0" />
             <div className="min-w-0">
@@ -366,41 +375,47 @@ const Header = memo(function Header({
             </div>
           </button>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => onOpenAccount("orders")}
-              aria-label="Order Notifications"
-              className="relative flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-[#072269] active:scale-95 transition"
-            >
-              <Bell className="h-4.5 w-4.5 fill-[#072269]" />
-              {totalItems > 0 && (
-                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-amber-400 ring-2 ring-white" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={onOpenMobileMenu}
-              aria-label="Open Navigation Menu"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-[#072269] active:scale-95 transition"
-            >
-              <Menu className="h-4.5 w-4.5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => onOpenAccount("orders")}
+            aria-label="Order Notifications"
+            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-slate-50 text-[#072269] active:scale-95 transition"
+          >
+            <Bell className="h-4.5 w-4.5 fill-[#072269]" />
+            {totalItems > 0 && (
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-amber-400 ring-2 ring-white" />
+            )}
+          </button>
         </div>
 
-        {/* Clean Rounded Search Pill */}
-        <div className="px-3 pb-2.5">
-          <div className="flex items-center gap-2 rounded-full border border-slate-200/90 bg-slate-50 px-3.5 py-2 shadow-xs focus-within:border-[#1245b8] focus-within:bg-white transition">
-            <Search className="h-4 w-4 text-slate-400 shrink-0" />
+        {/* Crystal Pill Search Bar + Royal Blue Search Button */}
+        <div className="px-3 pb-2">
+          <div className="flex items-center rounded-full border-2 border-sky-200/90 bg-white pl-3.5 pr-1 py-1 shadow-[0_4px_14px_rgba(18,69,184,0.12)] focus-within:border-[#1245b8] transition">
             <input
               type="search"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search products..."
-              className="flex-1 min-w-0 bg-transparent text-xs font-bold text-[#072269] placeholder:text-slate-400 outline-none"
+              placeholder="Search for products, SKU, or ask AI..."
+              className="flex-1 min-w-0 bg-transparent pr-2 text-xs font-bold text-[#072269] placeholder:text-slate-400 outline-none"
             />
+            <button
+              type="button"
+              onClick={() =>
+                document.getElementById("featuredProducts")?.scrollIntoView({ behavior: "smooth" })
+              }
+              aria-label="Search Products"
+              className="flex h-8 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#2563eb] via-[#1245b8] to-[#072269] text-white shadow-sm active:scale-95 transition"
+            >
+              <Search className="h-4 w-4 stroke-[2.6]" />
+            </button>
           </div>
+        </div>
+
+        {/* Cobalt Blue Urdu Awning Ribbon */}
+        <div className="bg-gradient-to-r from-[#072269] via-[#1245b8] to-[#072269] text-white py-1 px-3 flex items-center justify-center gap-2.5 text-[11px] font-bold border-t border-white/40">
+          <span className="h-[1.5px] w-10 bg-gradient-to-r from-transparent to-amber-300" />
+          <span className="tracking-wide text-amber-50">ہزارہ پیکجز • Your Packing Partner</span>
+          <span className="h-[1.5px] w-10 bg-gradient-to-l from-transparent to-amber-300" />
         </div>
       </div>
     </header>

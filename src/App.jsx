@@ -319,6 +319,9 @@ export default function App() {
               onShopNow={() => {
                 document.getElementById("featuredProducts")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
+              onAddProduct={(id) => handleUpdateQty(id, 1)}
+              onOpen3D={handleOpen3D}
+              currency={currency}
             />
           )}
 
