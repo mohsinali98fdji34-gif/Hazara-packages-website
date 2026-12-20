@@ -323,15 +323,15 @@ const MobileHomeShowcase = memo(function MobileHomeShowcase({
                   />
                 </div>
                 <div className="flex flex-1 items-center justify-between gap-0.5 bg-gradient-to-r from-[#072269] via-[#1245b8] to-[#1d4ed8] px-1.5 py-1.5 text-white">
-                  <div className="min-w-0 leading-tight">
-                    <div className="line-clamp-1 text-[9px] font-black tracking-tight">
+                  <div className="min-w-0 leading-[1.08]">
+                    <div className="line-clamp-2 text-[8.5px] font-black tracking-tight">
                       {cat.name}
                     </div>
-                    <div className="text-[7.5px] font-bold text-sky-200">
+                    <div className="mt-0.5 text-[7.5px] font-bold text-sky-200">
                       {cat.itemCount} Items
                     </div>
                   </div>
-                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/15">
+                  <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/15">
                     <ChevronRight className="h-2.5 w-2.5 stroke-[3]" />
                   </span>
                 </div>
