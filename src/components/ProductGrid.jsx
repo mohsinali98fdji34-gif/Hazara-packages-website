@@ -69,8 +69,8 @@ const ProductGrid = memo(function ProductGrid({
 
   return (
     <section id="featuredProducts" className="hp-section-cv scroll-mt-40 md:scroll-mt-32 max-w-6xl mx-auto px-2.5 sm:px-5 pt-2 pb-10">
-      {/* Breadcrumbs + Results Summary + Desktop/Mobile Sort & Filter Controls */}
-      <div className="hp-mirror-panel mb-3.5 rounded-2xl border border-white/85 px-3.5 py-2.5 sm:px-4">
+      {/* Breadcrumbs + Results Summary + Desktop Sort & Filter Controls (Removed on Mobile for clean app grid) */}
+      <div className="hidden md:block hp-mirror-panel mb-3.5 rounded-2xl border border-white/85 px-3.5 py-2.5 sm:px-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           {/* Short Scrollable Breadcrumbs */}
           <div className="flex items-center gap-1 overflow-x-auto text-[11px] font-black text-[#072269] whitespace-nowrap">

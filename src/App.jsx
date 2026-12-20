@@ -314,8 +314,6 @@ export default function App() {
             <MobileHomeShowcase
               activeCategory={activeCategory}
               onSelectCategory={handleSelectCategory}
-              onOpenDeals={handleOpenDeals}
-              onOpenAccount={handleOpenAccount}
               onShopNow={() => {
                 document.getElementById("featuredProducts")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}

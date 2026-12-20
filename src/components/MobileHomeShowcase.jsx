@@ -1,10 +1,6 @@
 import React, { memo, useEffect, useState } from "react";
 import {
   ArrowRight,
-  LayoutGrid,
-  BadgePercent,
-  ShoppingCart,
-  User,
   ChevronLeft,
   ChevronRight,
   Zap,
@@ -31,8 +27,6 @@ const SPOTLIGHT_PRODUCTS = SPOTLIGHT_IDS.map((id) =>
 const MobileHomeShowcase = memo(function MobileHomeShowcase({
   activeCategory,
   onSelectCategory,
-  onOpenDeals,
-  onOpenAccount,
   onShopNow,
   onAddProduct,
   onOpen3D,
@@ -232,56 +226,6 @@ const MobileHomeShowcase = memo(function MobileHomeShowcase({
             </div>
           )}
         </div>
-      </section>
-
-      {/* 4 Quick Action Cards Row */}
-      <section aria-label="Quick Actions" className="grid grid-cols-4 gap-2">
-        {[
-          {
-            label: "Categories",
-            icon: LayoutGrid,
-            iconCls: "bg-blue-100 text-[#1245b8]",
-            onClick: () =>
-              document.getElementById("categoriesSection")?.scrollIntoView({ behavior: "smooth" }),
-          },
-          {
-            label: "Offers",
-            icon: BadgePercent,
-            iconCls: "bg-amber-100 text-amber-600",
-            onClick: onOpenDeals,
-          },
-          {
-            label: "My Orders",
-            icon: ShoppingCart,
-            iconCls: "bg-sky-100 text-[#072269]",
-            onClick: () => onOpenAccount("orders"),
-          },
-          {
-            label: "Account",
-            icon: User,
-            iconCls: "bg-indigo-100 text-[#1245b8]",
-            onClick: () => onOpenAccount("profile"),
-          },
-        ].map((item) => {
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.label}
-              type="button"
-              onClick={item.onClick}
-              className="hp-mirror-glass flex flex-col items-center justify-center rounded-2xl py-2 px-1 text-center active:scale-95 transition"
-            >
-              <span
-                className={`flex h-8 w-8 items-center justify-center rounded-xl ${item.iconCls} shadow-xs`}
-              >
-                <Icon className="h-4.5 w-4.5" />
-              </span>
-              <span className="mt-1 text-[10px] font-black text-[#072269] leading-none">
-                {item.label}
-              </span>
-            </button>
-          );
-        })}
       </section>
 
       {/* 4x2 Category Showcase Grid with Royal Blue Item Bars */}
