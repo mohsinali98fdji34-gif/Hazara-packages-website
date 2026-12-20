@@ -487,15 +487,17 @@ export default function App() {
         </button>
       )}
 
-      {/* Desktop Floating 4D AI Voice & Wholesale Assistant Pill */}
-      <button
-        type="button"
-        onClick={() => setAiOpen(true)}
-        className="hidden md:inline-flex fixed bottom-5 right-6 z-30 items-center gap-2 rounded-full border border-sky-300 bg-gradient-to-r from-[#072269] via-[#1245b8] to-[#2563eb] px-4 py-2.5 text-xs font-black text-white shadow-xl shadow-blue-600/30 transition-transform hover:scale-105"
-      >
-        <Bot className="h-4 w-4 text-amber-300" />
-        AI Voice Concierge
-      </button>
+      {/* Desktop Floating 4D AI Voice & Wholesale Assistant Pill (Appears on Scroll to Keep Above-the-Fold Clean) */}
+      {showBackTop && (
+        <button
+          type="button"
+          onClick={() => setAiOpen(true)}
+          className="hidden md:inline-flex fixed bottom-5 right-6 z-30 items-center gap-2 rounded-full border border-sky-300 bg-gradient-to-r from-[#072269] via-[#1245b8] to-[#2563eb] px-4 py-2.5 text-xs font-black text-white shadow-xl shadow-blue-600/30 transition-transform hover:scale-105"
+        >
+          <Bot className="h-4 w-4 text-amber-300" />
+          AI Voice Concierge
+        </button>
+      )}
 
       {/* Modals & Slide-Over Drawers (Lazy Loaded) */}
       <Suspense fallback={null}>

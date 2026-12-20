@@ -1,20 +1,25 @@
-import React from "react";
+import React, { useId } from "react";
 
 export function HpLogoMark({ className = "w-20 h-14" }) {
+  const uid = useId().replace(/:/g, "");
+  const blueId = `hpShopBlue-${uid}`;
+  const goldId = `hpShopGold-${uid}`;
+  const sweepId = `hpSweepLight-${uid}`;
+
   return (
     <svg viewBox="0 0 120 82" className={`${className} drop-shadow-[0_4px_12px_rgba(18,69,184,0.4)]`} aria-hidden="true">
       <defs>
-        <linearGradient id="hpShopBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={blueId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#2563eb" />
           <stop offset="50%" stopColor="#1245b8" />
           <stop offset="100%" stopColor="#072269" />
         </linearGradient>
-        <linearGradient id="hpShopGold" x1="0%" y1="0%" x2="100%" y2="0%">
+        <linearGradient id={goldId} x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#fbbf24" />
           <stop offset="50%" stopColor="#f59e0b" />
           <stop offset="100%" stopColor="#d97706" />
         </linearGradient>
-        <linearGradient id="hpSweepLight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={sweepId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="rgba(255,255,255,0)" />
           <stop offset="45%" stopColor="rgba(186,230,253,0.75)" />
           <stop offset="55%" stopColor="rgba(255,255,255,0.88)" />
@@ -26,14 +31,14 @@ export function HpLogoMark({ className = "w-20 h-14" }) {
       <path
         d="M36 22 C36 6, 62 4, 66 20 M52 17 C55 8, 76 8, 79 22"
         fill="none"
-        stroke="url(#hpShopBlue)"
+        stroke={`url(#${blueId})`}
         strokeWidth="4.5"
         strokeLinecap="round"
       />
       <path
         d="M27 28 C33 17, 74 14, 88 26"
         fill="none"
-        stroke="url(#hpShopBlue)"
+        stroke={`url(#${blueId})`}
         strokeWidth="4"
         strokeLinecap="round"
       />
@@ -42,30 +47,30 @@ export function HpLogoMark({ className = "w-20 h-14" }) {
       <g transform="translate(8, 8)">
         <path
           d="M16 14h13v20h15V14h13v48H44V44H29v18H16z"
-          fill="url(#hpShopBlue)"
+          fill={`url(#${blueId})`}
           stroke="#ffffff"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
-        <path d="M16 14h13v20h15V14h13v48H44V44H29v18H16z" fill="url(#hpSweepLight)" opacity="0.55" />
+        <path d="M16 14h13v20h15V14h13v48H44V44H29v18H16z" fill={`url(#${sweepId})`} opacity="0.55" />
 
         <path
           d="M52 14h24c12 0 20 6.5 20 17.5S88 49 76 49H64v13H52V14zm12 11v13h11c5 0 8-2.4 8-6.5s-3-6.5-8-6.5H64z"
-          fill="url(#hpShopBlue)"
+          fill={`url(#${blueId})`}
           stroke="#ffffff"
           strokeWidth="1.2"
           strokeLinejoin="round"
         />
         <path
           d="M52 14h24c12 0 20 6.5 20 17.5S88 49 76 49H64v13H52V14zm12 11v13h11c5 0 8-2.4 8-6.5s-3-6.5-8-6.5H64z"
-          fill="url(#hpSweepLight)"
+          fill={`url(#${sweepId})`}
           opacity="0.55"
         />
 
         {/* Golden Curved Swoosh Across H Matching Real Shop Logo */}
         <path
           d="M6 52 C14 34, 34 26, 62 31 C40 31, 22 39, 13 56 Z"
-          fill="url(#hpShopGold)"
+          fill={`url(#${goldId})`}
         />
       </g>
     </svg>
