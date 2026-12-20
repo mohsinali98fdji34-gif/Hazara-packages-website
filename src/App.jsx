@@ -118,9 +118,9 @@ export default function App() {
     return () => io.disconnect();
   }, [view]);
 
-  // Auto-sweep between 5D Motion Ad and 4-side Storefront Logo Box without needing manual swipe
+  // Auto-sweep between 5D Motion Ad and 4-side Storefront Logo Box (Mobile only; Desktop keeps static bordered Storefront)
   useEffect(() => {
-    if (reducedMotion || view !== "store") return;
+    if (reducedMotion || view !== "store" || isDesktop) return;
     const preload = window.setTimeout(() => {
       const img = new Image();
       img.src = "/assets/hd/storefront-shop.jpg";
@@ -135,7 +135,7 @@ export default function App() {
       window.clearTimeout(preload);
       window.clearTimeout(id);
     };
-  }, [heroShopOpen, reducedMotion, view]);
+  }, [heroShopOpen, reducedMotion, view, isDesktop]);
 
   // RTL direction toggle for Urdu
   useEffect(() => {
@@ -342,212 +342,44 @@ export default function App() {
                 document.getElementById("categoriesSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
             >
-              <div ref={heroParallaxRef}>
+              <div ref={heroParallaxRef} className="w-full">
                 <div
                   ref={heroBoxRef}
-              onTouchStart={(e) => {
-                heroSwipeX.current = e.touches[0].clientX;
-              }}
-              onTouchEnd={(e) => {
-                if (heroSwipeX.current === null) return;
-                const dx = e.changedTouches[0].clientX - heroSwipeX.current;
-                heroSwipeX.current = null;
-                if (dx <= -36) setHeroShopOpen(true);
-                else if (dx >= 36) setHeroShopOpen(false);
-              }}
-              onMouseDown={(e) => {
-                heroSwipeX.current = e.clientX;
-              }}
-              onMouseUp={(e) => {
-                if (heroSwipeX.current === null) return;
-                const dx = e.clientX - heroSwipeX.current;
-                heroSwipeX.current = null;
-                if (dx <= -45) setHeroShopOpen(true);
-                else if (dx >= 45) setHeroShopOpen(false);
-              }}
-              onMouseMove={(e) => {
-                if (reducedMotion || heroShopOpen || !heroTiltRef.current) return;
-                if (window.matchMedia && !window.matchMedia("(pointer: fine)").matches) return;
-                const r = e.currentTarget.getBoundingClientRect();
-                const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-                const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-                heroTiltRef.current.style.transform = `perspective(950px) rotateX(${(-ny * 4).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg)`;
-              }}
-              onMouseLeave={() => {
-                heroSwipeX.current = null;
-                if (heroTiltRef.current) {
-                  heroTiltRef.current.style.transform = "";
-                }
-              }}
-              className={`hp-hero-hatke relative shadow-xl select-none ${
-                heroPaused ? "hp-offscreen-paused" : ""
-              }`}
-            >
-              <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] md:h-[clamp(295px,calc(100vh-265px),420px)] overflow-hidden rounded-[26px] sm:rounded-[29px]">
-                {/* Mirror-Glass Swipe Control Pill to Open / Close Full-Fit Storefront */}
-                <button
-                  type="button"
-                  onClick={() => setHeroShopOpen((prev) => !prev)}
-                  aria-label={heroShopOpen ? "Swipe back to Motion Ad" : "Swipe open Hazara Storefront"}
-                  className="hp-mirror-btn absolute top-2 right-2 z-40 flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-black text-[#072269] transition hover:scale-105 active:scale-95 sm:top-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[11px]"
+                  className="hp-laptop-heavy-border relative select-none"
                 >
-                  {heroShopOpen ? (
-                    <>
-                      <ChevronLeft className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                      <span>5D Ad</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Swipe Shop</span>
-                      <ChevronRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                    </>
-                  )}
-                </button>
-
-                {/* Horizontal 200% Swipe Track Inside Hero Box */}
-                <div
-                  className={`flex h-full w-[200%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    heroShopOpen ? "-translate-x-1/2" : "translate-x-0"
-                  }`}
-                >
-                  {/* Panel 1: 5D Multi-Color Prism Motion Ad */}
-                  <div className="relative h-full w-1/2 shrink-0 overflow-hidden">
-                    {/* 5D Royal Blue + Ice Cyan + Gold Plasma Mixture Inside Box */}
-                    <div
-                      aria-hidden="true"
-                      className="hp-hero-prism-a pointer-events-none absolute -top-24 -left-16 h-[250px] w-[250px] rounded-full sm:h-[380px] sm:w-[380px]"
-                      style={{
-                        background:
-                          "radial-gradient(circle, rgba(0,242,234,0.28) 0%, rgba(37,99,235,0.18) 48%, transparent 74%)",
-                      }}
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="hp-hero-prism-b pointer-events-none absolute -bottom-20 right-[18%] h-[230px] w-[230px] rounded-full sm:h-[340px] sm:w-[340px]"
-                      style={{
-                        background:
-                          "radial-gradient(circle, rgba(251,191,36,0.28) 0%, rgba(56,189,248,0.22) 48%, transparent 76%)",
-                      }}
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="hp-hero-beam pointer-events-none absolute -top-[40%] left-[-30%] h-[180%] w-[45%]"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.52) 45%, rgba(56,189,248,0.28) 65%, transparent 100%)",
-                      }}
-                    />
-
-                    {/* Sweeping Royal Blue, Sky Cyan & Gold 5D Wave Backdrop */}
-                    <svg
-                      viewBox="0 0 1200 420"
-                      preserveAspectRatio="none"
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 h-full w-full"
-                    >
-                      <defs>
-                        <linearGradient id="wavePrismRim" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.95" />
-                          <stop offset="40%" stopColor="#fbbf24" stopOpacity="0.98" />
-                          <stop offset="75%" stopColor="#38bdf8" stopOpacity="0.95" />
-                          <stop offset="100%" stopColor="#00f2ea" stopOpacity="0.98" />
-                        </linearGradient>
-                        <linearGradient id="wavePrismBody" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#1d4ed8" stopOpacity="0.62" />
-                          <stop offset="48%" stopColor="#1245b8" stopOpacity="0.72" />
-                          <stop offset="82%" stopColor="#0b3ba8" stopOpacity="0.82" />
-                          <stop offset="100%" stopColor="#072269" stopOpacity="0.9" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M0,413 C315,407 535,380 785,263 C975,173 1105,83 1200,13 L1200,32 C1108,100 980,190 790,278 C540,393 320,417 0,420 Z"
-                        fill="url(#wavePrismRim)"
+                  <div className="hp-laptop-heavy-inner">
+                    <div className="relative h-[clamp(290px,calc(100vh-275px),420px)] overflow-hidden rounded-[23px] bg-[#072269]">
+                      <img
+                        src="/assets/hd/storefront-shop.jpg"
+                        alt="HAZARA PACKAGES Wholesale & Retail Store"
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                        className="h-full w-full object-cover object-[50%_38%] select-none pointer-events-none"
                       />
-                      <path
-                        d="M0,418 C320,414 540,390 790,275 C980,185 1110,95 1200,25 L1200,420 L0,420 Z"
-                        fill="url(#wavePrismBody)"
+
+                      {/* Subtle Glass Edge Specular Highlight (Static Crystal Finish) */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-[23px] shadow-[inset_0_2px_0_rgba(255,255,255,0.65),inset_0_-2px_10px_rgba(7,34,105,0.45)]"
                       />
-                    </svg>
 
-                    {/* Decorative floating crystal cyan & gold accents */}
-                    <span
-                      aria-hidden="true"
-                      className="leaf-float pointer-events-none absolute left-[45%] top-5 z-20 h-4 w-7 rounded-full bg-gradient-to-br from-cyan-300 via-sky-400 to-blue-600 opacity-95 shadow-md sm:left-[47%] sm:top-7 sm:h-6 sm:w-10"
-                      style={{ borderRadius: "80% 10% 80% 10%" }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="leaf-float-delay pointer-events-none absolute bottom-3 right-2.5 z-20 h-4 w-6 rounded-full bg-gradient-to-br from-amber-300 via-sky-400 to-blue-700 opacity-90 shadow sm:bottom-5 sm:right-7 sm:h-5 sm:w-8"
-                      style={{ borderRadius: "10% 80% 10% 80%" }}
-                    />
-
-                    {/* Redesigned Single 5D Multi-Color Animated Ad Showcase */}
-                    <Hero4DAd
-                      t={t}
-                      reducedMotion={reducedMotion}
-                      heroTiltRef={heroTiltRef}
-                      onSelectCategory={handleSelectCategory}
-                      onShopNow={() => {
-                        const el = document.getElementById("featuredProducts");
-                        if (el) el.scrollIntoView({ behavior: "smooth" });
-                      }}
-                    />
-                  </div>
-
-                  {/* Panel 2: Full-Bleed 4-Side Fitted HAZARA PACKAGES Storefront With Live Motion */}
-                  <div className="relative h-full w-1/2 shrink-0 overflow-hidden bg-[#072269]">
-                    <img
-                      src="/assets/hd/storefront-shop.jpg"
-                      alt="HAZARA PACKAGES Wholesale & Retail Store"
-                      loading="lazy"
-                      decoding="async"
-                      className="hp-shop-motion h-full w-full object-cover object-[50%_38%] select-none pointer-events-none"
-                    />
-
-                    {/* Diagonal Moving Mirror & Golden Spotlight Sweep Across Shop Signboard */}
-                    <div
-                      aria-hidden="true"
-                      className="hp-hero-beam pointer-events-none absolute -top-[40%] left-[-30%] h-[180%] w-[42%]"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.42) 45%, rgba(251,191,36,0.28) 65%, transparent 100%)",
-                      }}
-                    />
-
-                    {/* Animated Twinkling Cyan & Gold Sparks Around Storefront Logo */}
-                    <span
-                      aria-hidden="true"
-                      className="hp-live-spark pointer-events-none absolute left-[18%] top-[16%] h-4 w-4 rounded-full"
-                      style={{ background: "radial-gradient(circle, #ffffff 0%, #00f2ea 45%, transparent 75%)" }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="hp-live-spark pointer-events-none absolute right-[20%] top-[22%] h-4 w-4 rounded-full"
-                      style={{ animationDelay: "0.45s", background: "radial-gradient(circle, #ffffff 0%, #fbbf24 45%, transparent 75%)" }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="hp-live-spark pointer-events-none absolute left-[38%] bottom-[24%] h-4 w-4 rounded-full"
-                      style={{ animationDelay: "0.85s", background: "radial-gradient(circle, #ffffff 0%, #38bdf8 45%, transparent 75%)" }}
-                    />
-
-                    {/* Animated Crystal Mirror Logo Badge Overlay */}
-                    <div className="hp-mirror-bar pointer-events-none absolute bottom-2.5 left-2.5 z-20 flex items-center gap-2 rounded-2xl border border-white/85 px-2.5 py-1.5 sm:bottom-4 sm:left-4 sm:px-3.5 sm:py-2">
-                      <HpLogoMark className="hp-logo-3d h-7 w-9 shrink-0 sm:h-10 sm:w-12" />
-                      <div className="leading-tight">
-                        <div className="hp-text-motion-1 text-[10px] font-black tracking-tight sm:text-sm">
-                          HAZARA PACKAGES
-                        </div>
-                        <div className="hp-text-motion-2 text-[8.5px] font-extrabold sm:text-xs">
-                          Wholesale &amp; Retail • Live Store
+                      {/* Crystal Mirror Logo Badge Overlay */}
+                      <div className="hp-mirror-bar pointer-events-none absolute bottom-4 left-4 z-20 flex items-center gap-2.5 rounded-2xl border border-white/90 px-3.5 py-2">
+                        <HpLogoMark className="h-10 w-12 shrink-0" />
+                        <div className="leading-tight">
+                          <div className="text-sm font-black tracking-tight text-[#072269]">
+                            HAZARA PACKAGES
+                          </div>
+                          <div className="text-xs font-extrabold text-[#1245b8]">
+                            Wholesale &amp; Retail • Live Store
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-            </div>
             </DesktopCinematicStage>
           ) : (
             <section className="mx-auto max-w-6xl px-1.5 pt-2 sm:px-5 sm:pt-4">
