@@ -55,7 +55,7 @@ const Header = memo(function Header({
   return (
     <header className="sticky top-0 z-40 shadow-sm">
       {/* ==================== DESKTOP / LAPTOP HEADER (>= 768px) ==================== */}
-      <div className="hidden md:block bg-white/95 backdrop-blur-md">
+      <div className="hidden md:block bg-white/[0.97]">
         {/* Top Dark Navy Utility Strip */}
         <div className="bg-[#071f54] text-white text-[11.5px] py-1.5 px-5 border-b border-blue-900/60">
           <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-4">
@@ -342,7 +342,7 @@ const Header = memo(function Header({
       </div>
 
       {/* ==================== MOBILE APP HEADER (< 768px) ==================== */}
-      <div className="md:hidden bg-white/95 backdrop-blur-md border-b border-blue-100/80">
+      <div className="md:hidden bg-white/[0.97] border-b border-blue-100/80">
         {/* Clean Brand Logo + Notification Bell + Drawer Trigger */}
         <div className="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-2">
           <button

@@ -66,11 +66,26 @@ const SPARK_BOLTS = [
 
 export default function Background4D({ reducedMotion = false }) {
   const [hidden, setHidden] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const onVis = () => setHidden(document.hidden);
     document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
+
+    let idleId = null;
+    let timerId = null;
+    const activate = () => setReady(true);
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(activate, { timeout: 180 });
+    } else {
+      timerId = window.setTimeout(activate, 140);
+    }
+
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      if (idleId !== null && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
   }, []);
 
   if (reducedMotion) return null;
@@ -83,23 +98,25 @@ export default function Background4D({ reducedMotion = false }) {
       style={{ contain: "strict", transform: "translateZ(0)" }}
       aria-hidden="true"
     >
-      {/* Fast Spinning 5D Gemstone Dual-Prism Aurora Sweep */}
-      <div
-        className="hp-live-aura pointer-events-none absolute left-1/2 top-1/2 h-[118vmax] w-[118vmax] opacity-80"
-        style={{
-          background:
-            "conic-gradient(from 0deg, rgba(0,242,234,0.78) 0deg, rgba(255,255,255,0.68) 32deg, rgba(37,99,235,0.92) 78deg, transparent 118deg, rgba(16,185,129,0.68) 158deg, rgba(251,191,36,0.68) 198deg, rgba(255,255,255,0.65) 235deg, transparent 272deg, rgba(99,102,241,0.82) 318deg, rgba(0,242,234,0.78) 360deg)",
-        }}
-      />
+      {ready && (
+        <>
+          {/* Fast Spinning 5D Gemstone Dual-Prism Aurora Sweep */}
+          <div
+            className="hp-live-aura pointer-events-none absolute left-1/2 top-1/2 h-[118vmax] w-[118vmax] opacity-80"
+            style={{
+              background:
+                "conic-gradient(from 0deg, rgba(0,242,234,0.78) 0deg, rgba(255,255,255,0.68) 32deg, rgba(37,99,235,0.92) 78deg, transparent 118deg, rgba(16,185,129,0.68) 158deg, rgba(251,191,36,0.68) 198deg, rgba(255,255,255,0.65) 235deg, transparent 272deg, rgba(99,102,241,0.82) 318deg, rgba(0,242,234,0.78) 360deg)",
+            }}
+          />
 
-      {/* Counter-Rotating 5D Diamond Prism Cross-Beam Layer */}
-      <div
-        className="hp-live-aura-reverse pointer-events-none absolute left-1/2 top-1/2 h-[108vmax] w-[108vmax] opacity-55"
-        style={{
-          background:
-            "conic-gradient(from 90deg, transparent 0deg, rgba(56,189,248,0.72) 28deg, rgba(255,255,255,0.75) 42deg, transparent 72deg, rgba(99,102,241,0.65) 140deg, rgba(0,242,234,0.76) 175deg, transparent 215deg, rgba(251,191,36,0.62) 275deg, rgba(255,255,255,0.7) 295deg, transparent 360deg)",
-        }}
-      />
+          {/* Counter-Rotating 5D Diamond Prism Cross-Beam Layer (Desktop/Tablet only for 60fps Mobile) */}
+          <div
+            className="hidden sm:block hp-live-aura-reverse pointer-events-none absolute left-1/2 top-1/2 h-[108vmax] w-[108vmax] opacity-55"
+            style={{
+              background:
+                "conic-gradient(from 90deg, transparent 0deg, rgba(56,189,248,0.72) 28deg, rgba(255,255,255,0.75) 42deg, transparent 72deg, rgba(99,102,241,0.65) 140deg, rgba(0,242,234,0.76) 175deg, transparent 215deg, rgba(251,191,36,0.62) 275deg, rgba(255,255,255,0.7) 295deg, transparent 360deg)",
+            }}
+          />
 
       {/* Desktop 5D Spatial Perspective Depth Grid */}
       <div
@@ -153,6 +170,8 @@ export default function Background4D({ reducedMotion = false }) {
           }}
         />
       ))}
+        </>
+      )}
     </div>
   );
 }

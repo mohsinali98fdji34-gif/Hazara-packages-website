@@ -23,8 +23,10 @@ const DesktopHomeShowcase = memo(function DesktopHomeShowcase({
         <div className="hp-laptop-heavy-border rounded-3xl overflow-hidden shadow-2xl">
           <div className="relative min-h-[340px] lg:min-h-[385px] overflow-hidden rounded-[22px] bg-[#eaf4ff] flex items-center">
             <img
-              src="/assets/hd/laptop-hero-bg.jpg"
+              src="/assets/hd/laptop-hero-bg.webp"
               alt="HAZARA PACKAGES Wholesale & Retail Store Banner"
+              width={1200}
+              height={675}
               loading="eager"
               fetchPriority="high"
               decoding="async"

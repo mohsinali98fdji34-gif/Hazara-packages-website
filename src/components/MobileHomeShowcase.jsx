@@ -21,8 +21,10 @@ const MobileHomeShowcase = memo(function MobileHomeShowcase({
       {/* Mobile App Hero Banner Card */}
       <section className="relative overflow-hidden rounded-2xl border border-blue-300/60 bg-gradient-to-r from-[#072269] via-[#1245b8] to-[#2563eb] shadow-[0_12px_28px_rgba(7,34,105,0.38)]">
         <img
-          src="/assets/hd/mobile-hero-basket.jpg"
+          src="/assets/hd/mobile-hero-basket.webp"
           alt="Fresh & Best Grocery Items At Your Doorstep"
+          width={760}
+          height={428}
           loading="eager"
           fetchPriority="high"
           decoding="async"

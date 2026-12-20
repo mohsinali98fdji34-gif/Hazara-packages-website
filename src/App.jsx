@@ -14,11 +14,12 @@ import { TRANSLATIONS } from "./i18n/translations";
 import { CATEGORIES, PRODUCTS, getTierUnitPrice } from "./data/catalog";
 import { useDesktopScrollFX } from "./hooks/useDesktopScrollFX";
 import Header from "./components/Header";
-import Background4D from "./components/Background4D";
 import MobileHomeShowcase from "./components/MobileHomeShowcase";
 import DesktopHomeShowcase from "./components/DesktopHomeShowcase";
 import ProductGrid from "./components/ProductGrid";
 import Footer from "./components/Footer";
+
+const Background4D = lazy(() => import("./components/Background4D"));
 
 const Viewer3DModal = lazy(() => import("./components/Viewer3DModal"));
 const AIAgentDrawer = lazy(() => import("./components/AIAgentDrawer"));
@@ -255,8 +256,12 @@ export default function App() {
         <div ref={progressBarRef} className="hp-scroll-progress-bar" />
       </div>
 
-      {/* Full-Page Live Motion Background Video */}
-      {!reducedMotion && <Background4D reducedMotion={reducedMotion} />}
+      {/* Mobile-Only 5D Live Background Lighting (Disabled on Laptop for Clean Speed) */}
+      {!reducedMotion && !isDesktop && (
+        <Suspense fallback={null}>
+          <Background4D reducedMotion={reducedMotion} />
+        </Suspense>
+      )}
 
       {/* Persistent Header */}
       <Header

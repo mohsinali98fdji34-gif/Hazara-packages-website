@@ -78,29 +78,32 @@ export function HpLogoMark({ className = "w-20 h-14" }) {
 }
 
 const CATEGORY_HD_MAP = {
-  cleaning: "/assets/hd/cat-cleaning.jpg",
-  grocery: "/assets/hd/cat-grocery.jpg",
-  packaging: "/assets/hd/cat-packaging.jpg",
-  paper: "/assets/hd/cat-paper.jpg",
-  plastic: "/assets/hd/cat-plastic.jpg",
-  polythene: "/assets/hd/cat-polythene.jpg",
-  thermapole: "/assets/hd/cat-thermapole.jpg",
-  tissue: "/assets/hd/cat-tissue.jpg",
+  cleaning: "/assets/hd/cat-cleaning.webp",
+  grocery: "/assets/hd/cat-grocery.webp",
+  packaging: "/assets/hd/cat-packaging.webp",
+  paper: "/assets/hd/cat-paper.webp",
+  plastic: "/assets/hd/cat-plastic.webp",
+  polythene: "/assets/hd/cat-polythene.webp",
+  thermapole: "/assets/hd/cat-thermapole.webp",
+  tissue: "/assets/hd/cat-tissue.webp",
 };
 
 const PRODUCT_HD_MAP = {
-  "rice-25kg": "/assets/hd/prod-rice.jpg",
-  "sugar-50kg": "/assets/hd/prod-sugar.jpg",
-  "flour-25kg": "/assets/hd/prod-flour.jpg",
+  "rice-25kg": "/assets/hd/prod-rice.webp",
+  "sugar-50kg": "/assets/hd/prod-sugar.webp",
+  "flour-25kg": "/assets/hd/prod-flour.webp",
 };
 
 export function CategoryIcon3D({ id, className = "w-24 h-20", cover = false }) {
-  const src = CATEGORY_HD_MAP[id] || "/assets/hd/cat-packaging.jpg";
+  const src = CATEGORY_HD_MAP[id] || "/assets/hd/cat-packaging.webp";
   return (
     <img
       src={src}
       alt=""
-      loading="eager"
+      width={280}
+      height={280}
+      loading="lazy"
+      fetchPriority="low"
       decoding="async"
       className={`${className} ${
         cover ? "w-full h-full object-cover" : "object-contain mix-blend-multiply"
@@ -114,12 +117,14 @@ export function ProductPackArt({ product, className = "w-28 h-28", priority = fa
     product?.image ||
     PRODUCT_HD_MAP[product?.id] ||
     CATEGORY_HD_MAP[product?.category] ||
-    "/assets/hd/cat-grocery.jpg";
+    "/assets/hd/cat-grocery.webp";
 
   return (
     <img
       src={src}
       alt={product?.name || "Product packaging"}
+      width={280}
+      height={280}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "low"}
       decoding="async"
