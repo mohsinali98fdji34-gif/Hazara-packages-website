@@ -67,13 +67,13 @@ const SCENES = [
 
 const SCENE_TAGS = [
   { k: 1, u: 0.28, v: 0.44, inT: 1.85, outT: 3.15, label: "MAIN STOREFRONT • LAHORE & HAZARA", cat: "all" },
-  { k: 1, u: 0.72, v: 0.62, inT: 2.05, outT: 3.25, label: "35-MIN REGIONAL DISPATCH", cat: "all" },
+  { k: 1, u: 0.58, v: 0.64, inT: 2.05, outT: 3.25, label: "35-MIN REGIONAL DISPATCH", cat: "all" },
   { k: 2, u: 0.26, v: 0.62, inT: 3.85, outT: 5.35, label: "561+ GROCERY ESSENTIALS", cat: "grocery" },
-  { k: 2, u: 0.72, v: 0.36, inT: 4.05, outT: 5.4, label: "EXPORT SACKS & BULK OIL", cat: "grocery" },
+  { k: 2, u: 0.6, v: 0.36, inT: 4.05, outT: 5.4, label: "EXPORT SACKS & BULK OIL", cat: "grocery" },
   { k: 3, u: 0.34, v: 0.48, inT: 6.05, outT: 7.25, label: "106+ MASTER CARTONS", cat: "packaging" },
-  { k: 3, u: 0.7, v: 0.56, inT: 6.2, outT: 7.3, label: "FACTORY DIRECT PACKAGING", cat: "packaging" },
+  { k: 3, u: 0.6, v: 0.56, inT: 6.2, outT: 7.3, label: "FACTORY DIRECT PACKAGING", cat: "packaging" },
   { k: 4, u: 0.3, v: 0.46, inT: 7.85, outT: 8.75, label: "CLEANING & TISSUE RANGE", cat: "cleaning" },
-  { k: 4, u: 0.7, v: 0.62, inT: 7.95, outT: 8.8, label: "360° 3D TIER PRICING", cat: "tissue" },
+  { k: 4, u: 0.58, v: 0.62, inT: 7.95, outT: 8.8, label: "360° 3D TIER PRICING", cat: "tissue" },
 ];
 
 const CHAPTER_T = [0, 2.2, 4.3, 6.4, 8.1, 9.5];
@@ -222,7 +222,7 @@ export default function DesktopCinematicStage({
         const y0 = (H - ih) / 2 + cfg.v * ih;
         const sx = W / 2 + (x0 - W / 2) * s.sc + s.px * W;
         const sy = H / 2 + (y0 - H / 2) * s.sc + s.py * H;
-        const clampedX = Math.min(W - 140, Math.max(140, sx));
+        const clampedX = Math.min(W - 230, Math.max(150, sx));
         el.style.left = `${clampedX.toFixed(1)}px`;
         el.style.top = `${Math.min(H - 130, Math.max(120, sy)).toFixed(1)}px`;
         const show = t >= cfg.inT && t <= cfg.outT && s.o > 0.45;
@@ -252,10 +252,10 @@ export default function DesktopCinematicStage({
 
       // Finale blur-to-sharp reveal + rising light trace
       if (finRef.current) {
-        finRef.current.classList.toggle("hp-dc-fin-on", t >= 8.75);
+        finRef.current.classList.toggle("hp-dc-fin-on", t >= 8.3);
       }
       if (traceRef.current) {
-        const tk = Math.min(1, Math.max(0, (t - 9.0) / 0.85));
+        const tk = Math.min(1, Math.max(0, (t - 8.4) / 1.1));
         traceRef.current.style.transform = `scaleY(${ease(tk).toFixed(4)})`;
         traceRef.current.style.opacity = tk > 0 ? Math.min(1, tk * 2.4).toFixed(3) : "0";
       }
@@ -294,7 +294,7 @@ export default function DesktopCinematicStage({
 
   return (
     <div ref={scrollerRef} id="hp-desktop-tour" className="hidden md:block relative h-[350vh]">
-      <div className="sticky top-0 h-screen pt-[148px] overflow-hidden">
+      <div className="sticky top-0 h-screen pt-[140px] overflow-hidden">
         {/* Background Damped Zoom & Crossfade Visual Stage (Scenes 1..5) */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           {SCENES.map((sc) => (
@@ -321,7 +321,7 @@ export default function DesktopCinematicStage({
         {/* Scene 0: Existing Heavy Crystal Glass Hero Box */}
         <div
           ref={heroWrapRef}
-          className="relative z-20 mx-auto flex h-full max-w-6xl items-center px-5 pb-14"
+          className="relative z-20 mx-auto flex h-full max-w-6xl items-center pl-5 pr-32 pb-20"
         >
           <div className="w-full">{children}</div>
         </div>
@@ -385,8 +385,12 @@ export default function DesktopCinematicStage({
           </div>
         </div>
 
-        {/* Bottom Center Interactive Chapter Dashes & Timeline Scrubber */}
-        <div className="absolute bottom-5 left-1/2 z-30 -translate-x-1/2 flex flex-col items-center gap-2.5 w-[380px]">
+        {/* Bottom Center Interactive Chapter Dashes & Timeline Scrubber (visible during tour scroll) */}
+        <div
+          className={`absolute bottom-5 left-1/2 z-30 -translate-x-1/2 flex flex-col items-center gap-2.5 w-[380px] transition-opacity duration-300 ${
+            stageIdx === 0 ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
           <div className="relative h-7 w-full">
             <div className="absolute left-0 right-0 top-2.5 h-[1px] bg-white/55" />
             {["09:00", "13:00", "17:00", "21:00"].map((tm, i) => (
@@ -462,11 +466,11 @@ export default function DesktopCinematicStage({
           </div>
         </div>
 
-        {/* Always-Visible Skip/Explore Catalog Glass Pill at Bottom-Right */}
+        {/* Always-Visible Skip/Explore Catalog Glass Pill Left of AI Concierge */}
         <button
           type="button"
           onClick={onExploreCatalog}
-          className="hp-mirror-btn absolute bottom-5 right-8 z-35 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-black text-[#072269] shadow-xl hover:scale-105 active:scale-95 transition"
+          className="hp-mirror-btn absolute bottom-6 right-52 z-35 inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-black text-[#072269] shadow-xl hover:scale-105 active:scale-95 transition"
         >
           <span>Shop Catalog</span>
           <ChevronDown className="h-4 w-4 text-[#1245b8]" />
