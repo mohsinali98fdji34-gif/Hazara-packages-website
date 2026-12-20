@@ -62,16 +62,16 @@ export default function Hero4DAd({
   return (
     <div className="relative z-20 flex flex-col justify-between h-full">
       {/* Main Split Stage: Animated Color-Lit Copy + Step-by-Step 5D Motion Carousel */}
-      <div className="grid grid-cols-12 items-center gap-1.5 px-3 pt-7 pb-3 sm:gap-6 sm:px-10 sm:pt-5 sm:pb-5 h-full">
+      <div className="grid grid-cols-12 items-center gap-1.5 px-3 pt-7 pb-3 sm:gap-5 sm:px-8 sm:py-3.5 h-full">
         {/* Left Side Animated Color-Motion & Lit Typography inside Soft Frosted Readability Glow */}
-        <div className="col-span-6 flex flex-col items-start rounded-2xl sm:rounded-3xl bg-white/40 px-2.5 py-2 sm:px-5 sm:py-4 border border-white/75 shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_12px_28px_rgba(7,34,105,0.12)]">
+        <div className="col-span-6 flex flex-col items-start rounded-2xl sm:rounded-3xl bg-white/40 px-2.5 py-2 sm:px-5 sm:py-3.5 border border-white/75 shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_12px_28px_rgba(7,34,105,0.12)]">
           {/* Glowing Multi-Color 5D Live Ad Pill */}
-          <div className="hp-pill-lit hero-stagger mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-200/95 px-2.5 py-1 text-[9px] font-black tracking-wide text-white shadow-[0_0_18px_rgba(56,189,248,0.5)] sm:mb-3 sm:px-3.5 sm:py-1.5 sm:text-xs">
+          <div className="hp-pill-lit hero-stagger mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-200/95 px-2.5 py-1 text-[9px] font-black tracking-wide text-white shadow-[0_0_18px_rgba(56,189,248,0.5)] sm:mb-2.5 sm:px-3.5 sm:py-1 sm:text-xs">
             <Zap className="h-3 w-3 text-amber-300 animate-pulse sm:h-3.5 sm:w-3.5" />
             <span>5D MOTION AD • HAZARA</span>
           </div>
 
-          <h1 className="hero-stagger text-[21px] min-[390px]:text-[23px] font-black leading-[1.03] tracking-tight sm:text-[50px]">
+          <h1 className="hero-stagger text-[21px] min-[390px]:text-[23px] font-black leading-[1.03] tracking-tight sm:text-[42px] md:text-[clamp(28px,4.5vh,46px)]">
             <span className="hp-text-motion-1 block drop-shadow-[0_2px_10px_rgba(37,99,235,0.22)]">
               {t.heroLine1}
             </span>
@@ -125,7 +125,7 @@ export default function Hero4DAd({
         {/* Right Side: Step-by-Step Next-Sliding 5D Motion Carousel (All 22 Cartoon Pics) */}
         <div
           ref={heroTiltRef}
-          className="col-span-6 relative flex h-[282px] flex-col items-center justify-center transition-transform duration-200 ease-out sm:h-[385px]"
+          className="col-span-6 relative flex h-[282px] flex-col items-center justify-center transition-transform duration-200 ease-out sm:h-[385px] md:h-[clamp(270px,calc(100vh-270px),380px)]"
         >
           {/* Rotating Mixed-Color Neon Orbital Halo Behind Active Slide */}
           <div
@@ -172,8 +172,8 @@ export default function Hero4DAd({
           <div
             className={`hp-prism-card relative z-20 transition-all duration-300 ${
               activeSlide.landscape
-                ? "w-[152px] min-[390px]:w-[164px] sm:w-[348px]"
-                : "w-[134px] min-[390px]:w-[144px] sm:w-[208px]"
+                ? "w-[152px] min-[390px]:w-[164px] sm:w-[320px] md:w-[clamp(260px,41vh,335px)]"
+                : "w-[134px] min-[390px]:w-[144px] sm:w-[196px] md:w-[clamp(160px,23vh,202px)]"
             }`}
           >
             <button
@@ -185,8 +185,8 @@ export default function Hero4DAd({
                 key={sceneIdx}
                 className={`hp-step-next-motion relative w-full overflow-hidden rounded-[18px] bg-white ${
                   activeSlide.landscape
-                    ? "h-[106px] min-[390px]:h-[114px] sm:h-[228px]"
-                    : "h-[208px] min-[390px]:h-[222px] sm:h-[318px]"
+                    ? "h-[106px] min-[390px]:h-[114px] sm:h-[212px] md:h-[clamp(170px,27vh,224px)]"
+                    : "h-[208px] min-[390px]:h-[222px] sm:h-[296px] md:h-[clamp(205px,32vh,302px)]"
                 }`}
               >
                 <img

@@ -383,7 +383,7 @@ export default function App() {
                 heroPaused ? "hp-offscreen-paused" : ""
               }`}
             >
-              <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] overflow-hidden rounded-[26px] sm:rounded-[29px]">
+              <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] md:h-[clamp(330px,calc(100vh-235px),425px)] overflow-hidden rounded-[26px] sm:rounded-[29px]">
                 {/* Mirror-Glass Swipe Control Pill to Open / Close Full-Fit Storefront */}
                 <button
                   type="button"
@@ -567,7 +567,7 @@ export default function App() {
                   heroPaused ? "hp-offscreen-paused" : ""
                 }`}
               >
-                <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] overflow-hidden rounded-[26px] sm:rounded-[29px]">
+                <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] md:h-[clamp(330px,calc(100vh-235px),425px)] overflow-hidden rounded-[26px] sm:rounded-[29px]">
                   <button
                     type="button"
                     onClick={() => setHeroShopOpen((prev) => !prev)}
@@ -817,7 +817,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll back to top"
-          className="hidden md:inline-flex fixed bottom-20 right-6 z-30 h-10 w-10 items-center justify-center rounded-full hp-mirror-btn text-[#072269] shadow-xl transition-transform hover:scale-110 active:scale-95"
+          className="hidden md:inline-flex fixed bottom-[70px] right-6 z-30 h-10 w-10 items-center justify-center rounded-full hp-mirror-btn text-[#072269] shadow-xl transition-transform hover:scale-110 active:scale-95"
         >
           <ArrowUp className="h-4 w-4 stroke-[2.6]" />
         </button>
@@ -827,7 +827,7 @@ export default function App() {
       <button
         type="button"
         onClick={() => setAiOpen(true)}
-        className="hidden md:inline-flex fixed bottom-6 right-6 z-30 items-center gap-2 rounded-full border border-sky-300 bg-gradient-to-r from-[#072269] via-[#1245b8] to-[#2563eb] px-4 py-3 text-xs font-black text-white shadow-xl shadow-blue-600/30 transition-transform hover:scale-105"
+        className="hidden md:inline-flex fixed bottom-5 right-6 z-30 items-center gap-2 rounded-full border border-sky-300 bg-gradient-to-r from-[#072269] via-[#1245b8] to-[#2563eb] px-4 py-2.5 text-xs font-black text-white shadow-xl shadow-blue-600/30 transition-transform hover:scale-105"
       >
         <Bot className="h-4 w-4 text-amber-300" />
         AI Voice Concierge

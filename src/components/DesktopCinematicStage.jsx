@@ -294,7 +294,7 @@ export default function DesktopCinematicStage({
 
   return (
     <div ref={scrollerRef} id="hp-desktop-tour" className="hidden md:block relative h-[350vh]">
-      <div className="sticky top-0 h-screen pt-[140px] overflow-hidden">
+      <div className="sticky top-0 h-screen pt-[152px] pb-16 overflow-hidden">
         {/* Background Damped Zoom & Crossfade Visual Stage (Scenes 1..5) */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           {SCENES.map((sc) => (
@@ -321,7 +321,7 @@ export default function DesktopCinematicStage({
         {/* Scene 0: Existing Heavy Crystal Glass Hero Box */}
         <div
           ref={heroWrapRef}
-          className="relative z-20 mx-auto flex h-full max-w-6xl items-center pl-5 pr-32 pb-20"
+          className="relative z-20 mx-auto flex h-full w-full max-w-[1160px] items-center justify-center pl-6 pr-36"
         >
           <div className="w-full">{children}</div>
         </div>
@@ -345,41 +345,41 @@ export default function DesktopCinematicStage({
           ))}
         </div>
 
-        {/* Right-Side Vertical Level & Stat Rail (Halden-Style) */}
-        <aside className="pointer-events-none absolute right-12 top-1/2 z-30 -translate-y-1/2 h-[390px] w-0">
+        {/* Right-Side Vertical Level & Stat Rail (Responsive height between Header and Bottom Controls) */}
+        <aside className="pointer-events-none absolute right-7 top-[166px] bottom-[92px] z-30 w-0">
           <div className="absolute left-0 top-0 -translate-x-1/2 text-sm font-black tracking-wider text-white drop-shadow">
             {meta.idx}
           </div>
           <div className="absolute left-0 top-7 bottom-0 w-[1.5px] bg-white/75 shadow-[0_0_8px_rgba(56,189,248,0.65)]" />
-          <div className="absolute left-0 top-[140px] -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap rounded-full bg-[#072269]/80 px-2.5 py-0.5 text-[10px] font-black tracking-[0.22em] text-cyan-200 border border-white/30">
+          <div className="absolute left-0 top-[30%] -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap rounded-full bg-[#072269]/85 px-2.5 py-0.5 text-[10px] font-black tracking-[0.22em] text-cyan-200 border border-white/35">
             HAZARA HUB
           </div>
-          <div className="absolute left-0 top-[218px] h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_5px_rgba(56,189,248,0.45),0_0_18px_rgba(255,255,255,0.95)]" />
-          <div className="absolute right-6 top-[218px] -translate-y-1/2 text-right whitespace-nowrap">
-            <div className="text-sm font-black tracking-[0.18em] text-white drop-shadow">
+          <div className="absolute left-0 top-[56%] h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_5px_rgba(56,189,248,0.45),0_0_18px_rgba(255,255,255,0.95)]" />
+          <div className="absolute right-5 top-[56%] -translate-y-1/2 text-right whitespace-nowrap">
+            <div className="text-xs font-black tracking-[0.18em] text-white drop-shadow">
               {meta.rail}
             </div>
           </div>
-          <div className="absolute right-6 top-[268px] text-right whitespace-nowrap">
-            <div className="text-xl font-black text-amber-300 drop-shadow leading-none">
+          <div className="absolute right-5 top-[69%] text-right whitespace-nowrap">
+            <div className="text-lg font-black text-amber-300 drop-shadow leading-none">
               {meta.stat}
             </div>
-            <div className="mt-1 text-[9.5px] font-extrabold tracking-[0.22em] text-cyan-100">
+            <div className="mt-1 text-[9px] font-extrabold tracking-[0.2em] text-cyan-100">
               {meta.statSub}
             </div>
           </div>
         </aside>
 
         {/* Bottom-Left Rolling Stage Counter */}
-        <div className="pointer-events-none absolute bottom-5 left-8 z-30 leading-none text-white">
-          <div className="text-[11px] font-black tracking-[0.22em] text-cyan-200">
+        <div className="pointer-events-none absolute bottom-5 left-7 z-30 leading-none text-white">
+          <div className="text-[10.5px] font-black tracking-[0.22em] text-cyan-200">
             {meta.info}
           </div>
-          <div className="mt-1.5 flex items-baseline gap-2.5">
-            <span className="text-2xl font-light tracking-[0.08em] text-white drop-shadow">
+          <div className="mt-1 flex items-baseline gap-2">
+            <span className="text-xl font-light tracking-[0.08em] text-white drop-shadow">
               {meta.floor}
             </span>
-            <span className="text-3xl font-black text-amber-300 drop-shadow">
+            <span className="text-2xl font-black text-amber-300 drop-shadow">
               {pad2(stageIdx + 1)}
             </span>
           </div>
@@ -470,7 +470,7 @@ export default function DesktopCinematicStage({
         <button
           type="button"
           onClick={onExploreCatalog}
-          className="hp-mirror-btn absolute bottom-6 right-52 z-35 inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-black text-[#072269] shadow-xl hover:scale-105 active:scale-95 transition"
+          className="hp-mirror-btn absolute bottom-5 right-48 z-35 inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-black text-[#072269] shadow-xl hover:scale-105 active:scale-95 transition"
         >
           <span>Shop Catalog</span>
           <ChevronDown className="h-4 w-4 text-[#1245b8]" />
