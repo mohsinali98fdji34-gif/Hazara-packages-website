@@ -5,7 +5,6 @@ import {
   Tag,
   Truck,
   Headphones,
-  Database,
   CheckCircle2,
 } from "lucide-react";
 import SupermarketShelf3D from "./SupermarketShelf3D";
@@ -28,7 +27,6 @@ const DesktopHomeShowcase = memo(function DesktopHomeShowcase({
   allProducts = [],
   activeCategory = "all",
   currency = "PKR",
-  dbStatus = { connected: false, mode: "checking" },
   onSelectCategory,
   onSelectProduct,
   onQuickAdd,
@@ -99,22 +97,14 @@ const DesktopHomeShowcase = memo(function DesktopHomeShowcase({
             })}
           </nav>
 
-          {/* Database Connectivity Indicator */}
-          <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-[10.5px]">
-            <div className="flex items-center gap-1.5 font-black text-slate-800">
-              <Database
-                className={`h-3.5 w-3.5 ${
-                  dbStatus.connected ? "text-emerald-600" : "text-amber-600"
-                }`}
-              />
-              <span>
-                {dbStatus.connected ? "MongoDB Live Connected" : "Preview Mode (No DB URI)"}
-              </span>
+          {/* Store Quick Info */}
+          <div className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-2.5 py-2 text-[10.5px]">
+            <div className="flex items-center gap-1.5 font-black text-emerald-800">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+              <span>6-Row Supermarket Live</span>
             </div>
-            <p className="mt-0.5 text-[9.5px] font-semibold text-slate-500">
-              {dbStatus.connected
-                ? "Prices, stock & orders synced live with MongoDB."
-                : "Set MONGODB_URI in .env.local to save live orders & CRUD."}
+            <p className="mt-0.5 text-[9.5px] font-semibold text-emerald-700">
+              Click any item on the shelf to inspect &amp; add to cart.
             </p>
           </div>
         </aside>

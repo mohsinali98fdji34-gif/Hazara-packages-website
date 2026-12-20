@@ -13,10 +13,8 @@ import {
 
 import { TRANSLATIONS } from "./i18n/translations";
 import {
-  fetchHealth,
-  fetchCategories,
-  fetchProducts,
-  getPreviewFallback,
+  getStoreCategories,
+  getStoreProducts,
 } from "./services/api";
 import { useDesktopScrollFX } from "./hooks/useDesktopScrollFX";
 import Header from "./components/Header";
@@ -53,10 +51,9 @@ export default function App() {
   const [activeTab, setActiveTab] = useState("home");
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  // Live MongoDB Inventory & Category State
-  const [products, setProducts] = useState(() => getPreviewFallback().products);
-  const [categories, setCategories] = useState(() => getPreviewFallback().categories);
-  const [dbStatus, setDbStatus] = useState({ connected: false, mode: "checking" });
+  // Frontend Store Inventory & Category State
+  const [products, setProducts] = useState(() => getStoreProducts());
+  const [categories, setCategories] = useState(() => getStoreCategories());
 
   // Persistent Shopping Cart
   const [cart, setCart] = useState(() => {
@@ -105,25 +102,10 @@ export default function App() {
   );
   const t = TRANSLATIONS[lang];
 
-  // Fetch Live Products & Categories from MongoDB Backend
-  const loadCatalogFromMongo = useCallback(async () => {
-    try {
-      const health = await fetchHealth();
-      setDbStatus(health.db || { connected: true, mode: "mongodb" });
-      const [liveCats, liveProds] = await Promise.all([fetchCategories(), fetchProducts()]);
-      if (liveCats.length > 0) setCategories(liveCats);
-      if (liveProds.length > 0) setProducts(liveProds);
-    } catch {
-      setDbStatus({ connected: false, mode: "preview" });
-      const fb = getPreviewFallback();
-      setCategories(fb.categories);
-      setProducts(fb.products);
-    }
+  const refreshStoreData = useCallback(() => {
+    setCategories(getStoreCategories());
+    setProducts(getStoreProducts());
   }, []);
-
-  useEffect(() => {
-    loadCatalogFromMongo();
-  }, [loadCatalogFromMongo]);
 
   useEffect(() => {
     try {
@@ -375,9 +357,8 @@ export default function App() {
           <AdminDashboard
             products={products}
             categories={categories}
-            dbStatus={dbStatus}
             currency={currency}
-            onRefreshStore={loadCatalogFromMongo}
+            onRefreshStore={refreshStoreData}
             onOpen3D={(product) => setViewerProduct(product)}
             onBackToStore={() => setView("store")}
           />
@@ -392,7 +373,6 @@ export default function App() {
               allProducts={products}
               activeCategory={activeCategory}
               currency={currency}
-              dbStatus={dbStatus}
               onSelectCategory={handleSelectCategory}
               onSelectProduct={handleOpen3D}
               onQuickAdd={(id) => handleUpdateQty(id, 1)}
@@ -686,7 +666,7 @@ export default function App() {
             currency={currency}
             onUpdateQty={handleUpdateQty}
             onClearCart={() => setCart({})}
-            onOrderConfirmed={() => loadCatalogFromMongo()}
+            onOrderConfirmed={() => refreshStoreData()}
           />
         )}
 

@@ -6,13 +6,12 @@ import {
   Package,
   ClipboardList,
   LayoutGrid,
-  Database,
   ArrowLeft,
   Upload,
   Check,
-  AlertTriangle,
   RefreshCw,
   BarChart3,
+  CheckCircle2,
 } from "lucide-react";
 import {
   createProduct,
@@ -53,7 +52,6 @@ function resizeImageToDataUrl(file) {
 export default function AdminDashboard({
   products = [],
   categories = [],
-  dbStatus = { connected: false, mode: "disconnected" },
   currency = "PKR",
   onRefreshStore,
   onOpen3D,
@@ -61,11 +59,9 @@ export default function AdminDashboard({
 }) {
   const [tab, setTab] = useState("products"); // "products" | "orders" | "categories" | "erp"
   const [orders, setOrders] = useState([]);
-  const [ordersLoading, setOrdersLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
   const [errMsg, setErrMsg] = useState("");
 
-  // Add / Edit Product State
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState({
     name: "",
@@ -83,7 +79,6 @@ export default function AdminDashboard({
     color3d: "#dc2626",
   });
 
-  // Add Category State
   const [newCatName, setNewCatName] = useState("");
   const [newCatDesc, setNewCatDesc] = useState("");
 
@@ -93,18 +88,9 @@ export default function AdminDashboard({
     window.setTimeout(() => setStatusMsg(""), 3500);
   };
 
-  const loadOrdersList = useCallback(async () => {
-    if (!dbStatus.connected) return;
-    setOrdersLoading(true);
-    try {
-      const list = await fetchOrders();
-      setOrders(list);
-    } catch (err) {
-      setErrMsg(err.message);
-    } finally {
-      setOrdersLoading(false);
-    }
-  }, [dbStatus.connected]);
+  const loadOrdersList = useCallback(() => {
+    setOrders(fetchOrders());
+  }, []);
 
   useEffect(() => {
     if (tab === "orders") {
@@ -118,7 +104,7 @@ export default function AdminDashboard({
     try {
       const dataUrl = await resizeImageToDataUrl(file);
       setForm((f) => ({ ...f, image: dataUrl }));
-      notify("Product image prepared & compressed.");
+      notify("Product image ready.");
     } catch {
       setErrMsg("Failed to read selected image file.");
     }
@@ -143,7 +129,7 @@ export default function AdminDashboard({
     });
   };
 
-  const handleSaveProduct = async (e) => {
+  const handleSaveProduct = (e) => {
     e.preventDefault();
     setErrMsg("");
     try {
@@ -155,14 +141,14 @@ export default function AdminDashboard({
         shelfRow: form.shelfRow ? Number(form.shelfRow) : null,
       };
       if (editingId) {
-        await updateProduct(editingId, payload);
-        notify(`Updated "${form.name}" in MongoDB!`);
+        updateProduct(editingId, payload);
+        notify(`Updated "${form.name}"!`);
       } else {
-        await createProduct(payload);
-        notify(`Added "${form.name}" to MongoDB!`);
+        createProduct(payload);
+        notify(`Added "${form.name}"!`);
       }
       resetForm();
-      await onRefreshStore?.();
+      onRefreshStore?.();
     } catch (err) {
       setErrMsg(err.message);
     }
@@ -188,51 +174,39 @@ export default function AdminDashboard({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleDeleteProd = async (prod) => {
-    if (!window.confirm(`Delete "${prod.name}" from MongoDB?`)) return;
-    try {
-      await deleteProduct(prod._id || prod.id);
-      notify(`Deleted "${prod.name}" from MongoDB.`);
-      await onRefreshStore?.();
-    } catch (err) {
-      setErrMsg(err.message);
-    }
+  const handleDeleteProd = (prod) => {
+    if (!window.confirm(`Delete "${prod.name}"?`)) return;
+    deleteProduct(prod._id || prod.id);
+    notify(`Deleted "${prod.name}".`);
+    onRefreshStore?.();
   };
 
-  const handleOrderStatusChange = async (orderId, nextStatus) => {
-    try {
-      await updateOrderStatus(orderId, nextStatus);
-      setOrders((prev) =>
-        prev.map((o) => (o._id === orderId ? { ...o, status: nextStatus } : o))
-      );
-      notify(`Order status updated to "${nextStatus}".`);
-    } catch (err) {
-      setErrMsg(err.message);
-    }
+  const handleOrderStatusChange = (orderId, nextStatus) => {
+    updateOrderStatus(orderId, nextStatus);
+    setOrders((prev) =>
+      prev.map((o) => (o._id === orderId || o.id === orderId ? { ...o, status: nextStatus } : o))
+    );
+    notify(`Order status updated to "${nextStatus}".`);
   };
 
-  const handleAddCategory = async (e) => {
+  const handleAddCategory = (e) => {
     e.preventDefault();
     if (!newCatName.trim()) return;
     try {
-      await createCategory({ name: newCatName.trim(), description: newCatDesc.trim() });
+      createCategory({ name: newCatName.trim(), description: newCatDesc.trim() });
       setNewCatName("");
       setNewCatDesc("");
-      notify("Category created in MongoDB.");
-      await onRefreshStore?.();
+      notify("Category created.");
+      onRefreshStore?.();
     } catch (err) {
       setErrMsg(err.message);
     }
   };
 
-  const handleDeleteCategory = async (cat) => {
-    try {
-      await deleteCategory(cat._id || cat.id);
-      notify(`Category "${cat.name}" removed.`);
-      await onRefreshStore?.();
-    } catch (err) {
-      setErrMsg(err.message);
-    }
+  const handleDeleteCategory = (cat) => {
+    deleteCategory(cat._id || cat.id);
+    notify(`Category "${cat.name}" removed.`);
+    onRefreshStore?.();
   };
 
   return (
@@ -241,16 +215,14 @@ export default function AdminDashboard({
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#16a34a] p-5 text-white shadow-xl">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-black uppercase">
-            <Database className="h-3.5 w-3.5 text-amber-300" />
-            {dbStatus.connected
-              ? `MongoDB Live Connected (${dbStatus.mode})`
-              : "MongoDB Disconnected — Configure MONGODB_URI"}
+            <CheckCircle2 className="h-3.5 w-3.5 text-amber-300" />
+            Store Control Panel Ready
           </div>
           <h2 className="mt-1.5 text-2xl font-black tracking-tight">
             HAZARA PACKAGES — Store Admin Dashboard
           </h2>
           <p className="text-xs font-semibold text-amber-100">
-            Manage real MongoDB inventory, upload product pictures, update prices &amp; stock, and process customer orders.
+            Add/edit products, upload pictures, update prices &amp; stock, and manage customer orders.
           </p>
         </div>
 
@@ -260,7 +232,7 @@ export default function AdminDashboard({
             onClick={() => onRefreshStore?.()}
             className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 border border-white/30 px-3.5 py-2 text-xs font-black hover:bg-white/25"
           >
-            <RefreshCw className="h-4 w-4" /> Sync DB
+            <RefreshCw className="h-4 w-4" /> Refresh
           </button>
           <button
             type="button"
@@ -271,20 +243,6 @@ export default function AdminDashboard({
           </button>
         </div>
       </div>
-
-      {/* Warning if MongoDB URI isn't connected */}
-      {!dbStatus.connected && (
-        <div className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-4 text-xs font-bold text-amber-950 flex items-start gap-3">
-          <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-          <div>
-            <div className="text-sm font-black">MongoDB Atlas URI Not Configured Yet</div>
-            <p className="mt-0.5">
-              Add <code className="rounded bg-amber-200/70 px-1.5 py-0.5">MONGODB_URI=mongodb+srv://...</code> to{" "}
-              <code className="rounded bg-amber-200/70 px-1.5 py-0.5">.env.local</code> (and Vercel Project Environment Variables) so Admin product edits, picture uploads, categories, and customer checkout orders save directly in MongoDB.
-            </p>
-          </div>
-        </div>
-      )}
 
       {(statusMsg || errMsg) && (
         <div
@@ -332,14 +290,13 @@ export default function AdminDashboard({
 
       {tab === "products" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Add / Edit Product Form */}
           <form
             onSubmit={handleSaveProduct}
             className="lg:col-span-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-lg space-y-3"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-black text-slate-900">
-                {editingId ? "Edit MongoDB Product" : "Add New Product"}
+                {editingId ? "Edit Product" : "Add New Product"}
               </h3>
               {editingId && (
                 <button
@@ -475,45 +432,41 @@ export default function AdminDashboard({
 
             <button
               type="submit"
-              disabled={!dbStatus.connected}
-              className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#16a34a] to-[#15803d] py-2.5 text-xs font-black text-white shadow disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#16a34a] to-[#15803d] py-2.5 text-xs font-black text-white shadow hover:brightness-110"
             >
               <Check className="h-4 w-4" />
-              {editingId ? "Update Product in MongoDB" : "Save New Product to MongoDB"}
+              {editingId ? "Update Product" : "Save New Product"}
             </button>
           </form>
 
-          {/* Products Table & Sample Distinction */}
           <div className="lg:col-span-8 rounded-3xl border border-slate-200 bg-white p-4 shadow-lg space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-base font-black text-slate-900">Live Inventory Table</h3>
+                <h3 className="text-base font-black text-slate-900">Store Inventory Table</h3>
                 <p className="text-[11px] font-semibold text-slate-500">
-                  Sample testing items are labeled <span className="text-amber-700 font-black">Sample</span>; your own saved items show <span className="text-emerald-700 font-black">Store Inventory</span>.
+                  Manage active shelf and catalog items.
                 </p>
               </div>
               <div className="flex gap-2">
                 <button
                   type="button"
-                  disabled={!dbStatus.connected}
-                  onClick={async () => {
-                    await clearSampleProducts();
+                  onClick={() => {
+                    clearSampleProducts();
                     notify("Cleared sample items.");
-                    await onRefreshStore?.();
+                    onRefreshStore?.();
                   }}
-                  className="rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-[11px] font-black text-red-700 hover:bg-red-100 disabled:opacity-50"
+                  className="rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-[11px] font-black text-red-700 hover:bg-red-100"
                 >
                   Clear Sample Data
                 </button>
                 <button
                   type="button"
-                  disabled={!dbStatus.connected}
-                  onClick={async () => {
-                    await resetSampleProducts();
+                  onClick={() => {
+                    resetSampleProducts();
                     notify("Sample 6-row shelf products restored.");
-                    await onRefreshStore?.();
+                    onRefreshStore?.();
                   }}
-                  className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-[11px] font-black text-blue-700 hover:bg-blue-100 disabled:opacity-50"
+                  className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-1.5 text-[11px] font-black text-blue-700 hover:bg-blue-100"
                 >
                   Restore Sample Shelf
                 </button>
@@ -528,7 +481,6 @@ export default function AdminDashboard({
                     <th className="p-2.5">Category</th>
                     <th className="p-2.5">Price</th>
                     <th className="p-2.5">Stock</th>
-                    <th className="p-2.5">Source</th>
                     <th className="p-2.5 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -549,17 +501,6 @@ export default function AdminDashboard({
                       <td className="p-2.5 font-bold capitalize">{p.category}</td>
                       <td className="p-2.5 font-black text-red-700">{formatMoney(p.price, currency)}</td>
                       <td className="p-2.5 font-black">{p.stock}</td>
-                      <td className="p-2.5">
-                        {p.isSample ? (
-                          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black text-amber-800">
-                            Sample
-                          </span>
-                        ) : (
-                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-800">
-                            Store Inventory
-                          </span>
-                        )}
-                      </td>
                       <td className="p-2.5 text-right space-x-1 whitespace-nowrap">
                         <button
                           type="button"
@@ -570,9 +511,8 @@ export default function AdminDashboard({
                         </button>
                         <button
                           type="button"
-                          disabled={!dbStatus.connected}
                           onClick={() => handleDeleteProd(p)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-2 py-1 text-[11px] font-black text-red-700 hover:bg-red-100 disabled:opacity-40"
+                          className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-2 py-1 text-[11px] font-black text-red-700 hover:bg-red-100"
                         >
                           <Trash2 className="h-3 w-3" /> Delete
                         </button>
@@ -589,7 +529,7 @@ export default function AdminDashboard({
       {tab === "orders" && (
         <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-lg space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-black text-slate-900">Customer Orders in MongoDB</h3>
+            <h3 className="text-base font-black text-slate-900">Customer Orders</h3>
             <button
               type="button"
               onClick={loadOrdersList}
@@ -599,22 +539,20 @@ export default function AdminDashboard({
             </button>
           </div>
 
-          {ordersLoading ? (
-            <p className="text-xs font-bold text-slate-500">Loading orders from MongoDB...</p>
-          ) : orders.length === 0 ? (
-            <p className="text-xs font-bold text-slate-500">No confirmed customer orders in MongoDB yet.</p>
+          {orders.length === 0 ? (
+            <p className="text-xs font-bold text-slate-500">No customer orders placed yet.</p>
           ) : (
             <div className="space-y-3">
               {orders.map((ord) => (
                 <div
-                  key={ord._id}
+                  key={ord._id || ord.id}
                   className="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex flex-wrap items-center justify-between gap-3"
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-black text-sm text-red-700">{ord.orderNumber}</span>
+                      <span className="font-black text-sm text-red-700">{ord.orderNumber || ord.id}</span>
                       <span className="rounded-full bg-white border border-slate-200 px-2 py-0.5 text-[10px] font-black uppercase">
-                        {ord.paymentMethod}
+                        {ord.paymentMethod || "cod"}
                       </span>
                     </div>
                     <div className="mt-1 text-xs font-bold text-slate-900">
@@ -622,7 +560,7 @@ export default function AdminDashboard({
                     </div>
                     <div className="text-[11px] font-medium text-slate-600">{ord.address}</div>
                     <div className="mt-1 text-[11px] font-semibold text-slate-700">
-                      Items: {(ord.items || []).map((i) => `${i.name} (${i.qty}x)`).join(", ")}
+                      Items: {(ord.items || []).map((i) => `${i.name || i.id} (${i.qty}x)`).join(", ")}
                     </div>
                   </div>
 
@@ -630,12 +568,12 @@ export default function AdminDashboard({
                     <div className="text-right">
                       <div className="text-[10px] font-bold text-slate-500">Total</div>
                       <div className="text-base font-black text-emerald-700">
-                        {formatMoney(ord.totalAmount, currency)}
+                        {formatMoney(ord.totalAmount || ord.total || 0, currency)}
                       </div>
                     </div>
                     <select
-                      value={ord.status}
-                      onChange={(e) => handleOrderStatusChange(ord._id, e.target.value)}
+                      value={ord.status || "pending"}
+                      onChange={(e) => handleOrderStatusChange(ord._id || ord.id, e.target.value)}
                       className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black text-slate-900"
                     >
                       {["pending", "processing", "dispatched", "delivered", "cancelled"].map((st) => (
@@ -680,8 +618,7 @@ export default function AdminDashboard({
             </label>
             <button
               type="submit"
-              disabled={!dbStatus.connected}
-              className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#dc2626] py-2.5 text-xs font-black text-white shadow disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#dc2626] py-2.5 text-xs font-black text-white shadow hover:brightness-110"
             >
               <Plus className="h-4 w-4" /> Create Category
             </button>
@@ -699,9 +636,8 @@ export default function AdminDashboard({
                 </div>
                 <button
                   type="button"
-                  disabled={!dbStatus.connected}
                   onClick={() => handleDeleteCategory(cat)}
-                  className="rounded-lg bg-red-50 px-2.5 py-1 text-[11px] font-black text-red-700 hover:bg-red-100 disabled:opacity-40"
+                  className="rounded-lg bg-red-50 px-2.5 py-1 text-[11px] font-black text-red-700 hover:bg-red-100"
                 >
                   Delete
                 </button>

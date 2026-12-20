@@ -276,14 +276,6 @@ export default function CartDrawer({
       const res = await createOrder(payload);
       const savedOrder = res.order;
 
-      try {
-        const prev = JSON.parse(localStorage.getItem("hp_orders_v1") || "[]");
-        localStorage.setItem(
-          "hp_orders_v1",
-          JSON.stringify([savedOrder, ...(Array.isArray(prev) ? prev : [])].slice(0, 12))
-        );
-      } catch {}
-
       setOrderPlaced({
         id: savedOrder.orderNumber,
         total: savedOrder.totalAmount,
@@ -294,7 +286,7 @@ export default function CartDrawer({
         address: savedOrder.address,
         notes: savedOrder.notes,
         paymentMethod: savedOrder.paymentMethod,
-        eta: "Confirmed in MongoDB • Dispatch Ready",
+        eta: "Order Placed • Dispatch in 35 mins",
       });
       setStep("confirmed");
       onClearCart();
@@ -712,7 +704,7 @@ export default function CartDrawer({
                 >
                   <CheckCircle2 className="h-4 w-4" />
                   {submitting
-                    ? "Saving Order to MongoDB..."
+                    ? "Placing Order..."
                     : `Confirm Order (${formatMoney(grandTotal, currency)})`}
                   <ArrowRight className="h-4 w-4" />
                 </button>
