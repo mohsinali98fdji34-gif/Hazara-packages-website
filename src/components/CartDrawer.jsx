@@ -19,7 +19,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import { PRODUCTS, getTierUnitPrice } from "../data/catalog";
+import { createOrder } from "../services/api";
 import { formatMoney } from "../i18n/translations";
 import { ProductPackArt } from "./ArtworkIcons";
 
@@ -45,9 +45,19 @@ function FieldLabel({ icon: Icon, children }) {
   );
 }
 
-export default function CartDrawer({ open, onClose, cart, currency, onUpdateQty, onClearCart }) {
+export default function CartDrawer({
+  open,
+  initialStep = "cart",
+  onClose,
+  cart,
+  products = [],
+  currency,
+  onUpdateQty,
+  onClearCart,
+  onOrderConfirmed,
+}) {
   const initialCustomer = useMemo(() => loadSavedCustomer(), []);
-  const [step, setStep] = useState("cart"); // "cart" | "details" | "confirmed"
+  const [step, setStep] = useState(initialStep); // "cart" | "details" | "confirmed"
   const [customerName, setCustomerName] = useState(initialCustomer?.customerName || "");
   const [phone, setPhone] = useState(initialCustomer?.phone || "");
   const [city, setCity] = useState(initialCustomer?.city || "Abbottabad");
@@ -56,8 +66,17 @@ export default function CartDrawer({ open, onClose, cart, currency, onUpdateQty,
   const [paymentMethod, setPaymentMethod] = useState("cod");
   const [saveProfile, setSaveProfile] = useState(true);
   const [gpsStatus, setGpsStatus] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
   const [orderPlaced, setOrderPlaced] = useState(null);
   const [swipeOffsetX, setSwipeOffsetX] = useState(0);
+
+  useEffect(() => {
+    if (open) {
+      setStep(initialStep || "cart");
+      setCheckoutError("");
+    }
+  }, [open, initialStep]);
 
   const touchRef = useRef({ active: false, startX: 0, startY: 0, swiping: false, dx: 0 });
   const stepRef = useRef(step);
@@ -184,10 +203,15 @@ export default function CartDrawer({ open, onClose, cart, currency, onUpdateQty,
     return Object.entries(cart)
       .filter(([, qty]) => qty > 0)
       .map(([id, qty]) => {
-        const product = PRODUCTS.find((p) => p.id === id);
+        const product = products.find((p) => p.id === id || p._id === id || p.sku === id);
         if (!product) return null;
-        const unitPrice = getTierUnitPrice(product, qty);
-        const retailTotal = product.oldPrice * qty;
+        let unitPrice = product.price;
+        if (Array.isArray(product.tiers) && product.tiers.length > 0) {
+          const matched = [...product.tiers].sort((a, b) => b.minQty - a.minQty).find((t) => qty >= t.minQty);
+          if (matched) unitPrice = matched.price;
+        }
+        const mrp = product.oldPrice || product.price;
+        const retailTotal = mrp * qty;
         const lineTotal = unitPrice * qty;
         return {
           product,
@@ -199,7 +223,7 @@ export default function CartDrawer({ open, onClose, cart, currency, onUpdateQty,
         };
       })
       .filter(Boolean);
-  }, [cart]);
+  }, [cart, products]);
 
   const subtotal = lineItems.reduce((sum, item) => sum + item.lineTotal, 0);
   const totalSaved = lineItems.reduce((sum, item) => sum + item.savedVsMrp, 0);
@@ -228,48 +252,67 @@ export default function CartDrawer({ open, onClose, cart, currency, onUpdateQty,
     }
   };
 
-  const handleConfirmSubmit = (e) => {
+  const handleConfirmSubmit = async (e) => {
     e.preventDefault();
-    if (lineItems.length === 0) return;
+    if (lineItems.length === 0 || submitting) return;
+    setCheckoutError("");
+    setSubmitting(true);
 
-    const orderId = `HP-${Math.floor(100000 + Math.random() * 900000)}`;
-    const newOrderRecord = {
-      id: orderId,
-      date: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " • Dispatch Active",
-      status: "processing",
-      total: grandTotal,
-      city,
-      address: address.trim() || `Main Market, ${city}`,
-      items: lineItems.map((i) => ({ id: i.product.id, qty: i.qty })),
-    };
     try {
-      const prev = JSON.parse(localStorage.getItem("hp_orders_v1") || "[]");
-      localStorage.setItem("hp_orders_v1", JSON.stringify([newOrderRecord, ...(Array.isArray(prev) ? prev : [])].slice(0, 12)));
-    } catch {}
+      const payload = {
+        customerName: customerName.trim(),
+        phone: phone.trim(),
+        city,
+        address: address.trim() || `Main Market, ${city}`,
+        notes: notes.trim(),
+        paymentMethod: paymentMethod === "bank_transfer" ? "bank_transfer" : "cod",
+        items: lineItems.map((i) => ({
+          productId: i.product._id || undefined,
+          sku: i.product.sku,
+          qty: i.qty,
+        })),
+      };
 
-    setOrderPlaced({
-      id: orderId,
-      total: grandTotal,
-      items: lineItems.reduce((acc, i) => acc + i.qty, 0),
-      customerName: customerName.trim(),
-      phone: phone.trim(),
-      city,
-      address: address.trim(),
-      notes: notes.trim(),
-      paymentMethod,
-      eta: "Dispatch in 35 mins • Live Fleet #HP-TRK-04",
-    });
-    setStep("confirmed");
-    onClearCart();
-    try {
-      confetti({
-        particleCount: 70,
-        spread: 65,
-        origin: { y: 0.7 },
-        colors: ["#2563eb", "#072269", "#fbbf24", "#16a34a"],
+      const res = await createOrder(payload);
+      const savedOrder = res.order;
+
+      try {
+        const prev = JSON.parse(localStorage.getItem("hp_orders_v1") || "[]");
+        localStorage.setItem(
+          "hp_orders_v1",
+          JSON.stringify([savedOrder, ...(Array.isArray(prev) ? prev : [])].slice(0, 12))
+        );
+      } catch {}
+
+      setOrderPlaced({
+        id: savedOrder.orderNumber,
+        total: savedOrder.totalAmount,
+        items: savedOrder.items.reduce((acc, i) => acc + i.qty, 0),
+        customerName: savedOrder.customerName,
+        phone: savedOrder.phone,
+        city: savedOrder.city,
+        address: savedOrder.address,
+        notes: savedOrder.notes,
+        paymentMethod: savedOrder.paymentMethod,
+        eta: "Confirmed in MongoDB • Dispatch Ready",
       });
-    } catch {
-      // Ignore confetti errors
+      setStep("confirmed");
+      onClearCart();
+      onOrderConfirmed?.(savedOrder);
+      try {
+        confetti({
+          particleCount: 70,
+          spread: 65,
+          origin: { y: 0.7 },
+          colors: ["#dc2626", "#facc15", "#16a34a"],
+        });
+      } catch {
+        // Ignore confetti errors
+      }
+    } catch (err) {
+      setCheckoutError(err.message || "Unable to save order to MongoDB backend.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -509,11 +552,10 @@ export default function CartDrawer({ open, onClose, cart, currency, onUpdateQty,
                   {/* 4D Payment Method Cards */}
                   <div className="relative pt-0.5">
                     <span className="mb-1.5 block text-[13px] font-black text-[#072269]">Select Payment Method</span>
-                    <div className="grid grid-cols-3 gap-2 text-[11px] font-extrabold">
+                    <div className="grid grid-cols-2 gap-2 text-[11px] font-extrabold">
                       {[
-                        { id: "cod", label: "Cash on Delivery", Icon: Wallet },
-                        { id: "bank", label: "Bank Transfer", Icon: Building2 },
-                        { id: "easypaisa", label: "Easypaisa / Jazz", Icon: Smartphone },
+                        { id: "cod", label: "Cash on Delivery (Recommended)", Icon: Wallet },
+                        { id: "bank_transfer", label: "Bank Transfer on Delivery", Icon: Building2 },
                       ].map(({ id, label, Icon }) => {
                         const active = paymentMethod === id;
                         return (
@@ -656,15 +698,25 @@ export default function CartDrawer({ open, onClose, cart, currency, onUpdateQty,
                 </button>
               </>
             ) : (
-              <button
-                type="submit"
-                form="customer-details-form"
-                className="btn-sheen flex w-full items-center justify-center gap-2 rounded-full border border-amber-300/85 bg-gradient-to-b from-[#3b82f6] via-[#1245b8] to-[#072269] py-3.5 text-sm font-black text-white shadow-lg shadow-blue-600/30 hover:brightness-110 active:scale-[0.99] transition"
-              >
-                <CheckCircle2 className="h-4 w-4" />
-                Submit &amp; Place Order ({formatMoney(grandTotal, currency)})
-                <ArrowRight className="h-4 w-4" />
-              </button>
+              <div className="space-y-2">
+                {checkoutError && (
+                  <div className="rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-xs font-bold text-red-700">
+                    {checkoutError}
+                  </div>
+                )}
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  form="customer-details-form"
+                  className="btn-sheen flex w-full items-center justify-center gap-2 rounded-full border border-amber-300/85 bg-gradient-to-b from-[#16a34a] to-[#15803d] py-3.5 text-sm font-black text-white shadow-lg shadow-emerald-600/30 hover:brightness-110 disabled:opacity-60 active:scale-[0.99] transition"
+                >
+                  <CheckCircle2 className="h-4 w-4" />
+                  {submitting
+                    ? "Saving Order to MongoDB..."
+                    : `Confirm Order (${formatMoney(grandTotal, currency)})`}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
             )}
           </div>
         )}

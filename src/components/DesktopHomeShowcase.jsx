@@ -1,184 +1,191 @@
 import React, { memo } from "react";
 import {
-  ArrowRight,
+  LayoutGrid,
   ShieldCheck,
   Tag,
   Truck,
   Headphones,
+  Database,
+  CheckCircle2,
 } from "lucide-react";
-import { CATEGORIES } from "../data/catalog";
-import { CategoryIcon3D } from "./ArtworkIcons";
+import SupermarketShelf3D from "./SupermarketShelf3D";
+
+const CORE_SUPERMARKET_MENU = [
+  { slug: "all", name: "All Groceries" },
+  { slug: "snacks", name: "Snacks" },
+  { slug: "biscuits", name: "Biscuits" },
+  { slug: "beverages", name: "Beverages" },
+  { slug: "sauces", name: "Sauces" },
+  { slug: "spices", name: "Spices" },
+  { slug: "canned-foods", name: "Canned Foods" },
+  { slug: "dairy", name: "Dairy Products" },
+  { slug: "household", name: "Household" },
+];
 
 const DesktopHomeShowcase = memo(function DesktopHomeShowcase({
-  activeCategory,
+  categories = [],
+  products = [],
+  allProducts = [],
+  activeCategory = "all",
+  currency = "PKR",
+  dbStatus = { connected: false, mode: "checking" },
   onSelectCategory,
+  onSelectProduct,
+  onQuickAdd,
   onOpenAI,
   onShopNow,
   heroParallaxRef,
 }) {
+  // Merge core 9 grocery groups with any extra categories created by Admin in MongoDB
+  const extraCats = categories.filter(
+    (c) => !CORE_SUPERMARKET_MENU.some((m) => m.slug === c.slug)
+  );
+  const leftMenu = [
+    ...CORE_SUPERMARKET_MENU,
+    ...extraCats.map((c) => ({ slug: c.slug, name: c.name })),
+  ];
+
+  const countFor = (slug) => {
+    if (slug === "all" || slug === "all-groceries") return allProducts.length;
+    return allProducts.filter((p) => p.category === slug).length;
+  };
+
   return (
-    <div className="hidden md:block mx-auto max-w-[1360px] px-5 pt-4 pb-2 space-y-5">
-      {/* Laptop Hero Banner (Trolley + Modern Storefront + Clean Left Typography) */}
-      <section ref={heroParallaxRef} className="relative">
-        <div className="hp-laptop-heavy-border rounded-3xl overflow-hidden shadow-2xl">
-          <div className="relative min-h-[340px] lg:min-h-[385px] overflow-hidden rounded-[22px] bg-[#eaf4ff] flex items-center">
-            <img
-              src="/assets/hd/laptop-hero-bg.webp"
-              alt="HAZARA PACKAGES Wholesale & Retail Store Banner"
-              width={1200}
-              height={675}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-right select-none pointer-events-none"
-            />
-            {/* Clean Left Readability Frost Gradient */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#f4f9ff]/95 via-[#eaf4ff]/82 to-transparent"
-              style={{ maxWidth: "66%" }}
-            />
-
-            {/* Left Brand & CTA Copy */}
-            <div className="relative z-10 max-w-xl px-8 lg:px-12 py-8">
-              <h1 className="font-black tracking-tight leading-[0.98]">
-                <span className="block text-4xl lg:text-5xl text-[#1245b8] drop-shadow-xs">
-                  HAZARA
-                </span>
-                <span className="block text-4xl lg:text-5xl text-[#f59e0b] drop-shadow-xs mt-1">
-                  PACKAGES
-                </span>
-              </h1>
-              <div className="mt-2.5 text-lg lg:text-xl font-black text-[#072269]">
-                Wholesale &amp; Retail Store
-              </div>
-              <p className="mt-1 text-sm lg:text-base font-bold italic text-[#1245b8]">
-                Shop Smart... Live Better...
-              </p>
-
-              <button
-                type="button"
-                onClick={onShopNow}
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#fbbf24] hover:bg-amber-300 px-6 py-2.5 text-sm font-black text-[#072269] shadow-lg shadow-amber-500/25 transition-transform hover:scale-105 active:scale-95"
-              >
-                <span>Shop Now</span>
-                <ArrowRight className="h-4 w-4 stroke-[2.8]" />
-              </button>
-            </div>
+    <div className="hidden md:block mx-auto max-w-[1440px] px-3 lg:px-5 pt-3 pb-2 space-y-3">
+      {/* Main Full-Screen Desktop Layout: Left Vertical Category Panel + Giant 6-Row 3D Supermarket Shelf */}
+      <div ref={heroParallaxRef} className="flex items-start gap-3">
+        {/* Left Vertical Category Menu */}
+        <aside
+          aria-label="Grocery Categories"
+          className="w-[228px] shrink-0 rounded-3xl border-2 border-red-600/80 bg-white p-3 shadow-xl sticky top-32"
+        >
+          <div className="mb-2.5 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#b91c1c] to-[#dc2626] px-3 py-2 text-white shadow-sm">
+            <span className="inline-flex items-center gap-1.5 text-xs font-black tracking-wide uppercase">
+              <LayoutGrid className="h-4 w-4 text-amber-300" />
+              Categories
+            </span>
+            <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-black text-[#991b1b]">
+              {allProducts.length}
+            </span>
           </div>
-        </div>
-      </section>
 
-      {/* 4-Column Trust Feature Strip */}
-      <section
-        id="desktopTrustStrip"
-        className="grid grid-cols-4 gap-3.5"
-      >
+          <nav className="space-y-1 max-h-[64vh] overflow-y-auto pr-0.5">
+            {leftMenu.map((item) => {
+              const active =
+                activeCategory === item.slug ||
+                (item.slug === "all" && activeCategory === "all-groceries");
+              const cnt = countFor(item.slug);
+              return (
+                <button
+                  key={item.slug}
+                  type="button"
+                  onClick={() => onSelectCategory(item.slug)}
+                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-black transition ${
+                    active
+                      ? "bg-gradient-to-r from-[#16a34a] to-[#15803d] text-white shadow-md ring-2 ring-amber-300"
+                      : "bg-red-50/60 text-slate-800 hover:bg-amber-100 hover:text-[#991b1b]"
+                  }`}
+                >
+                  <span className="truncate">{item.name}</span>
+                  <span
+                    className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-black ${
+                      active ? "bg-white/25 text-white" : "bg-white text-red-700"
+                    }`}
+                  >
+                    {cnt}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Database Connectivity Indicator */}
+          <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-[10.5px]">
+            <div className="flex items-center gap-1.5 font-black text-slate-800">
+              <Database
+                className={`h-3.5 w-3.5 ${
+                  dbStatus.connected ? "text-emerald-600" : "text-amber-600"
+                }`}
+              />
+              <span>
+                {dbStatus.connected ? "MongoDB Live Connected" : "Preview Mode (No DB URI)"}
+              </span>
+            </div>
+            <p className="mt-0.5 text-[9.5px] font-semibold text-slate-500">
+              {dbStatus.connected
+                ? "Prices, stock & orders synced live with MongoDB."
+                : "Set MONGODB_URI in .env.local to save live orders & CRUD."}
+            </p>
+          </div>
+        </aside>
+
+        {/* Massive 3D Supermarket Display (All 6 Rows Visible) */}
+        <div className="flex-1 min-w-0">
+          <SupermarketShelf3D
+            products={products.length > 0 ? products : allProducts}
+            activeCategory={activeCategory}
+            currency={currency}
+            onSelectProduct={onSelectProduct}
+            onQuickAdd={onQuickAdd}
+          />
+        </div>
+      </div>
+
+      {/* Compact Supermarket Highlight Strip (Red / White / Yellow / Green) */}
+      <section id="desktopTrustStrip" className="grid grid-cols-4 gap-3">
         {[
           {
-            title: "Best Quality",
-            sub: "Products",
+            title: "Fresh 6-Row Stock",
+            sub: "Verified Grocery & Pantry",
             icon: ShieldCheck,
+            accent: "from-red-600 to-red-700",
             onClick: onShopNow,
           },
           {
-            title: "Affordable",
-            sub: "Prices",
+            title: "Wholesale & Retail",
+            sub: "Factory & Bundle Rates",
             icon: Tag,
+            accent: "from-amber-500 to-amber-600",
             onClick: () => onSelectCategory("all"),
           },
           {
-            title: "Fast Delivery",
-            sub: "Service",
+            title: "Cash on Delivery",
+            sub: "Fast Dispatch Service",
             icon: Truck,
+            accent: "from-emerald-600 to-emerald-700",
             onClick: onShopNow,
           },
           {
-            title: "24/7 Support",
-            sub: "Live Help",
+            title: "Live Order Tracking",
+            sub: "24/7 Support Concierge",
             icon: Headphones,
+            accent: "from-[#1245b8] to-[#072269]",
             onClick: onOpenAI,
           },
-        ].map((item, idx) => {
+        ].map((item) => {
           const Icon = item.icon;
           return (
             <button
               key={item.title}
               type="button"
-              data-hp-reveal
-              style={{ "--sr-delay": `${idx * 65}ms` }}
               onClick={item.onClick}
-              className="hp-mirror-panel flex items-center gap-3.5 rounded-2xl border border-white/95 px-4 py-3 text-left transition-transform hover:-translate-y-1"
+              className="flex items-center gap-3 rounded-2xl border border-amber-300/80 bg-white px-3.5 py-2.5 text-left shadow-md hover:-translate-y-0.5 transition-transform"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563eb] to-[#072269] text-white shadow-sm">
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.accent} text-white shadow`}
+              >
                 <Icon className="h-5 w-5" />
               </span>
-              <div className="leading-tight">
-                <div className="text-sm font-black text-[#072269]">{item.title}</div>
-                <div className="text-xs font-bold text-[#1245b8]">{item.sub}</div>
+              <div className="leading-tight min-w-0">
+                <div className="text-xs font-black text-slate-900 flex items-center gap-1">
+                  {item.title}
+                  <CheckCircle2 className="h-3 w-3 text-emerald-600 shrink-0" />
+                </div>
+                <div className="text-[11px] font-bold text-slate-600 truncate">{item.sub}</div>
               </div>
             </button>
           );
         })}
-      </section>
-
-      {/* Centered "Our Categories" Strip + View All Button */}
-      <section
-        id="categoriesSection"
-        className="scroll-mt-40 hp-mirror-panel rounded-3xl border border-white/90 p-5"
-      >
-        <div className="mb-4 flex items-center justify-between gap-4">
-          <div className="hidden lg:block flex-1 h-[1.5px] bg-gradient-to-r from-transparent to-blue-200" />
-          <h2 className="text-xl font-black text-[#072269] tracking-tight whitespace-nowrap">
-            Our Categories
-          </h2>
-          <div className="flex-1 h-[1.5px] bg-gradient-to-r from-blue-200 to-transparent" />
-          <button
-            type="button"
-            onClick={() => {
-              onSelectCategory("all");
-              onShopNow();
-            }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2563eb] to-[#072269] px-4 py-1.5 text-xs font-black text-white shadow-md hover:brightness-110 transition"
-          >
-            <span>View All</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-4 lg:grid-cols-8 gap-3">
-          {CATEGORIES.map((cat, idx) => {
-            const isActive = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                data-hp-reveal
-                style={{ "--sr-delay": `${idx * 45}ms` }}
-                onClick={() => onSelectCategory(isActive ? "all" : cat.id)}
-                className={`group flex flex-col items-center rounded-2xl bg-white p-2 text-center border transition-all duration-200 hover:-translate-y-1.5 ${
-                  isActive
-                    ? "border-[#1245b8] ring-2 ring-blue-300 shadow-lg"
-                    : "border-blue-100 shadow-sm hover:shadow-md"
-                }`}
-              >
-                <div className="flex h-24 w-full items-center justify-center overflow-hidden rounded-xl bg-[#f8fbff]">
-                  <CategoryIcon3D
-                    id={cat.id}
-                    cover
-                    className="h-full w-full object-center transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <span className="mt-2 line-clamp-1 text-xs font-black text-[#072269]">
-                  {cat.name}
-                </span>
-                <span className="text-[10px] font-bold text-[#1245b8]">
-                  {cat.itemCount} Items
-                </span>
-              </button>
-            );
-          })}
-        </div>
       </section>
     </div>
   );

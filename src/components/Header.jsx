@@ -31,6 +31,7 @@ const Header = memo(function Header({
   search,
   onSearchChange,
   activeCategory = "all",
+  categories = [],
   totalItems = 0,
   cartSubtotal = 0,
   onOpenCart,
@@ -44,6 +45,7 @@ const Header = memo(function Header({
   onSelectCategory,
 }) {
   const [deptMenuOpen, setDeptMenuOpen] = useState(false);
+  const categoryList = categories.length > 0 ? categories : CATEGORIES;
 
   const scrollToSection = (id) => {
     onSwitchView("store");
@@ -170,7 +172,7 @@ const Header = memo(function Header({
                 className="bg-transparent px-2.5 py-1 text-xs font-bold text-slate-700 outline-none cursor-pointer"
               >
                 <option value="all">All Categories</option>
-                {CATEGORIES.map((cat) => (
+                {categoryList.map((cat) => (
                   <option key={cat.id} value={cat.id}>
                     {cat.name}
                   </option>
@@ -181,7 +183,7 @@ const Header = memo(function Header({
                 onClick={() =>
                   document.getElementById("featuredProducts")?.scrollIntoView({ behavior: "smooth" })
                 }
-                className="ml-1 flex h-9 w-11 items-center justify-center rounded-full bg-gradient-to-b from-[#2563eb] to-[#072269] text-white shadow-sm hover:brightness-110 active:scale-95 transition"
+                className="ml-1 flex h-9 w-11 items-center justify-center rounded-full bg-gradient-to-b from-[#dc2626] to-[#991b1b] text-white shadow-sm hover:brightness-110 active:scale-95 transition"
                 aria-label="Search Products"
               >
                 <Search className="w-4 h-4 stroke-[2.6]" />
@@ -194,33 +196,33 @@ const Header = memo(function Header({
             <button
               type="button"
               onClick={() => onOpenAccount("profile")}
-              className="flex items-center gap-2 text-left text-[#072269] hover:text-[#1245b8] transition"
+              className="flex items-center gap-2 text-left text-[#072269] hover:text-red-700 transition"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#072269]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-700">
                 <User className="h-4 w-4" />
               </span>
               <div className="leading-tight">
-                <div className="text-xs font-black">Account</div>
-                <div className="text-[11px] font-semibold text-slate-500">Login / Register</div>
+                <div className="text-xs font-black">My Account</div>
+                <div className="text-[11px] font-semibold text-slate-500">Orders / Profile</div>
               </div>
             </button>
 
             <button
               type="button"
               onClick={onOpenCart}
-              className="flex items-center gap-2.5 text-left text-[#072269] hover:text-[#1245b8] transition"
+              className="flex items-center gap-2.5 text-left text-[#072269] hover:text-emerald-700 transition"
             >
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#072269]">
+              <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700">
                 <ShoppingCart className="h-4 w-4" />
                 {totalItems > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ef4444] px-1 text-[9px] font-black text-white shadow">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#dc2626] px-1 text-[9px] font-black text-white shadow">
                     {totalItems}
                   </span>
                 )}
               </span>
               <div className="leading-tight">
-                <div className="text-xs font-black">Cart</div>
-                <div className="text-[11px] font-bold text-[#1245b8]">
+                <div className="text-xs font-black">Shopping Cart</div>
+                <div className="text-[11px] font-bold text-emerald-700">
                   {formatMoney(cartSubtotal, currency)}
                 </div>
               </div>
@@ -228,12 +230,12 @@ const Header = memo(function Header({
           </div>
         </div>
 
-        {/* Full Royal Blue Horizontal Navigation Bar */}
+        {/* Full Red & Green Supermarket Navigation Bar */}
         <nav
           aria-label="Desktop Navigation"
-          className="bg-gradient-to-r from-[#0a2f87] via-[#1245b8] to-[#0a2f87] text-white px-5 shadow-md"
+          className="bg-gradient-to-r from-[#991b1b] via-[#dc2626] to-[#16a34a] text-white px-5 shadow-md"
         >
-          <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-4 py-2 text-xs font-bold">
+          <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4 py-2 text-xs font-bold">
             <div className="flex items-center gap-5 relative">
               <button
                 type="button"
@@ -246,6 +248,18 @@ const Header = memo(function Header({
               >
                 <Home className="h-3.5 w-3.5" />
                 <span>Home</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onSwitchView("store");
+                  onSelectCategory("all");
+                  scrollToSection("featuredProducts");
+                }}
+                className="hover:text-amber-300 transition"
+              >
+                All Products
               </button>
 
               <div className="relative">
@@ -261,7 +275,7 @@ const Header = memo(function Header({
                 {deptMenuOpen && (
                   <div
                     onMouseLeave={() => setDeptMenuOpen(false)}
-                    className="hp-mirror-bar absolute left-0 top-8 z-50 grid w-72 grid-cols-2 gap-1.5 rounded-2xl border border-white/90 p-2.5 shadow-2xl"
+                    className="hp-mirror-bar absolute left-0 top-8 z-50 grid w-72 grid-cols-2 gap-1.5 rounded-2xl border border-amber-300 p-2.5 shadow-2xl"
                   >
                     <button
                       type="button"
@@ -269,11 +283,11 @@ const Header = memo(function Header({
                         setDeptMenuOpen(false);
                         onSelectCategory("all");
                       }}
-                      className="rounded-xl bg-white/95 px-2.5 py-1.5 text-left text-xs font-black text-[#072269] hover:bg-[#1245b8] hover:text-white transition"
+                      className="rounded-xl bg-white px-2.5 py-1.5 text-left text-xs font-black text-red-700 hover:bg-red-600 hover:text-white transition"
                     >
-                      All Products
+                      All Groceries
                     </button>
-                    {CATEGORIES.map((cat) => (
+                    {categoryList.map((cat) => (
                       <button
                         key={cat.id}
                         type="button"
@@ -281,7 +295,7 @@ const Header = memo(function Header({
                           setDeptMenuOpen(false);
                           onSelectCategory(cat.id);
                         }}
-                        className="rounded-xl bg-white/95 px-2.5 py-1.5 text-left text-xs font-black text-[#072269] hover:bg-[#1245b8] hover:text-white transition truncate"
+                        className="rounded-xl bg-white px-2.5 py-1.5 text-left text-xs font-black text-slate-800 hover:bg-emerald-600 hover:text-white transition truncate"
                       >
                         {cat.name}
                       </button>
@@ -309,32 +323,21 @@ const Header = memo(function Header({
 
               <button
                 type="button"
-                onClick={() => scrollToSection("desktopTrustStrip")}
-                className="hover:text-amber-300 transition"
-              >
-                Our Services
-              </button>
-
-              <button
-                type="button"
                 onClick={() => scrollToSection("footerSection")}
                 className="hover:text-amber-300 transition"
               >
-                Contact Us
+                Contact
               </button>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="hidden xl:inline text-[11px] font-semibold text-amber-200/95">
-                ہزارہ پیکجز • Your Packing Partner
-              </span>
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
-                onClick={() => onSwitchView("erp")}
-                className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-black text-white hover:bg-amber-400 hover:text-[#072269] transition"
+                onClick={() => onSwitchView("admin")}
+                className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-1 text-[11px] font-black text-[#991b1b] shadow hover:bg-amber-300 transition"
               >
                 <Building2 className="h-3.5 w-3.5" />
-                Admin ERP
+                Admin Dashboard
               </button>
             </div>
           </div>

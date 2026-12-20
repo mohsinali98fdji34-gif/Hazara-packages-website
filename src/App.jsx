@@ -8,10 +8,16 @@ import {
   ShieldCheck,
   Bot,
   ArrowUp,
+  CheckCircle2,
 } from "lucide-react";
 
 import { TRANSLATIONS } from "./i18n/translations";
-import { CATEGORIES, PRODUCTS, getTierUnitPrice } from "./data/catalog";
+import {
+  fetchHealth,
+  fetchCategories,
+  fetchProducts,
+  getPreviewFallback,
+} from "./services/api";
 import { useDesktopScrollFX } from "./hooks/useDesktopScrollFX";
 import Header from "./components/Header";
 import MobileHomeShowcase from "./components/MobileHomeShowcase";
@@ -20,43 +26,62 @@ import ProductGrid from "./components/ProductGrid";
 import Footer from "./components/Footer";
 
 const Background4D = lazy(() => import("./components/Background4D"));
-
 const Viewer3DModal = lazy(() => import("./components/Viewer3DModal"));
 const AIAgentDrawer = lazy(() => import("./components/AIAgentDrawer"));
 const CartDrawer = lazy(() => import("./components/CartDrawer"));
-const EnterpriseERP = lazy(() => import("./components/EnterpriseERP"));
+const AdminDashboard = lazy(() => import("./components/AdminDashboard"));
 const QuoteModal = lazy(() => import("./components/QuoteModal"));
 const AccountOrderModal = lazy(() => import("./components/AccountOrderModal"));
 const MobileMenuDrawer = lazy(() => import("./components/MobileMenuDrawer"));
 const MobileFilterDrawer = lazy(() => import("./components/MobileFilterDrawer"));
+
+function getUnitPrice(product, qty) {
+  if (!product) return 0;
+  if (Array.isArray(product.tiers) && product.tiers.length > 0) {
+    const hit = [...product.tiers].sort((a, b) => b.minQty - a.minQty).find((t) => qty >= t.minQty);
+    if (hit) return hit.price;
+  }
+  return Number(product.price || 0);
+}
 
 export default function App() {
   const [lang, setLang] = useState("en");
   const [currency, setCurrency] = useState("PKR");
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
-  const [view, setView] = useState("store"); // "store" | "erp"
+  const [view, setView] = useState("store"); // "store" | "admin" | "erp"
   const [activeTab, setActiveTab] = useState("home");
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  // Initial demo cart badge "2" matching mockup
-  const [cart, setCart] = useState({
-    "rice-25kg": 1,
-    "sugar-50kg": 1,
+  // Live MongoDB Inventory & Category State
+  const [products, setProducts] = useState(() => getPreviewFallback().products);
+  const [categories, setCategories] = useState(() => getPreviewFallback().categories);
+  const [dbStatus, setDbStatus] = useState({ connected: false, mode: "checking" });
+
+  // Persistent Shopping Cart
+  const [cart, setCart] = useState(() => {
+    try {
+      const saved = localStorage.getItem("hp_cart_v1");
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
   });
 
   const [viewerProduct, setViewerProduct] = useState(null);
   const [aiOpen, setAiOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [cartInitialStep, setCartInitialStep] = useState("cart");
+  const [cartToast, setCartToast] = useState("");
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [deliveryCity, setDeliveryCity] = useState("Haripur");
   const [wishlist, setWishlist] = useState(() => {
     try {
       const saved = localStorage.getItem("hp_wishlist_v1");
-      const parsed = saved ? JSON.parse(saved) : ["rice-25kg", "hp-corrugated-box"];
-      return Array.isArray(parsed) ? parsed : ["rice-25kg", "hp-corrugated-box"];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
-      return ["rice-25kg", "hp-corrugated-box"];
+      return [];
     }
   });
   const [sortBy, setSortBy] = useState("featured");
@@ -79,6 +104,34 @@ export default function App() {
     typeof window !== "undefined" ? window.matchMedia("(min-width: 768px)").matches : false
   );
   const t = TRANSLATIONS[lang];
+
+  // Fetch Live Products & Categories from MongoDB Backend
+  const loadCatalogFromMongo = useCallback(async () => {
+    try {
+      const health = await fetchHealth();
+      setDbStatus(health.db || { connected: true, mode: "mongodb" });
+      const [liveCats, liveProds] = await Promise.all([fetchCategories(), fetchProducts()]);
+      if (liveCats.length > 0) setCategories(liveCats);
+      if (liveProds.length > 0) setProducts(liveProds);
+    } catch {
+      setDbStatus({ connected: false, mode: "preview" });
+      const fb = getPreviewFallback();
+      setCategories(fb.categories);
+      setProducts(fb.products);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadCatalogFromMongo();
+  }, [loadCatalogFromMongo]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("hp_cart_v1", JSON.stringify(cart));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [cart]);
 
   // Respect prefers-reduced-motion & track Desktop (>= 768px) cleanly
   useEffect(() => {
@@ -112,78 +165,93 @@ export default function App() {
   const cartSubtotal = useMemo(() => {
     return Object.entries(cart).reduce((sum, [id, qty]) => {
       if (!qty || qty <= 0) return sum;
-      const item = PRODUCTS.find((p) => p.id === id);
+      const item = products.find((p) => p.id === id || p._id === id || p.sku === id);
       if (!item) return sum;
-      return sum + getTierUnitPrice(item, qty) * qty;
+      return sum + getUnitPrice(item, qty) * qty;
     }, 0);
-  }, [cart]);
+  }, [cart, products]);
 
   const filteredProducts = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const base = PRODUCTS.filter((item) => {
+    const base = products.filter((item) => {
       if (q) {
-        const catMatch = activeCategory === "all" || item.category === activeCategory;
+        const catMatch =
+          activeCategory === "all" ||
+          activeCategory === "all-groceries" ||
+          item.category === activeCategory;
         const searchMatch =
-          item.name.toLowerCase().includes(q) ||
-          item.sku.toLowerCase().includes(q) ||
-          item.tags.some((tag) => tag.toLowerCase().includes(q));
+          item.name?.toLowerCase().includes(q) ||
+          item.brand?.toLowerCase().includes(q) ||
+          item.sku?.toLowerCase().includes(q) ||
+          (item.tags || []).some((tag) => tag.toLowerCase().includes(q));
         if (!(catMatch && searchMatch)) return false;
-      } else if (activeCategory === "cleaning") {
-        if (!(item.category === "cleaning" && item.isSubCatalog)) return false;
-      } else if (activeCategory === "all") {
-        if (item.isSubCatalog) return false;
-      } else if (item.category !== activeCategory) {
-        return false;
+      } else if (activeCategory !== "all" && activeCategory !== "all-groceries") {
+        if (item.category !== activeCategory) return false;
       }
 
       if (priceRange === "under1000" && item.price >= 1000) return false;
       if (priceRange === "1000to2500" && (item.price < 1000 || item.price > 2500)) return false;
       if (priceRange === "above2500" && item.price <= 2500) return false;
       if (inStockOnly && item.stock <= 0) return false;
-      if (dealsOnly && !(item.oldPrice && item.oldPrice > item.price && item.discount > 0)) return false;
+      if (dealsOnly && !(item.oldPrice && item.oldPrice > item.price)) return false;
       return true;
     });
 
-    if (sortBy === "price-asc") {
-      return [...base].sort((a, b) => a.price - b.price);
-    }
-    if (sortBy === "price-desc") {
-      return [...base].sort((a, b) => b.price - a.price);
-    }
-    if (sortBy === "discount") {
-      return [...base].sort((a, b) => (b.discount || 0) - (a.discount || 0));
-    }
+    if (sortBy === "price-asc") return [...base].sort((a, b) => a.price - b.price);
+    if (sortBy === "price-desc") return [...base].sort((a, b) => b.price - a.price);
+    if (sortBy === "discount") return [...base].sort((a, b) => (b.discount || 0) - (a.discount || 0));
     return base;
-  }, [activeCategory, search, priceRange, inStockOnly, dealsOnly, sortBy]);
+  }, [products, activeCategory, search, priceRange, inStockOnly, dealsOnly, sortBy]);
 
   const activeCategoryName = useMemo(() => {
-    if (activeCategory === "all") return t.featuredTitle;
-    return CATEGORIES.find((c) => c.id === activeCategory)?.name || t.featuredTitle;
-  }, [activeCategory, t.featuredTitle]);
+    if (activeCategory === "all" || activeCategory === "all-groceries") return t.featuredTitle;
+    return categories.find((c) => c.slug === activeCategory || c.id === activeCategory)?.name || activeCategory;
+  }, [activeCategory, categories, t.featuredTitle]);
 
-  const handleUpdateQty = useCallback((productId, delta) => {
-    setCart((prev) => {
-      const nextQty = Math.max(0, (prev[productId] || 0) + delta);
-      if (nextQty === 0) {
-        const clone = { ...prev };
-        delete clone[productId];
-        return clone;
-      }
-      return { ...prev, [productId]: nextQty };
-    });
+  const showToast = useCallback((msg) => {
+    setCartToast(msg);
+    window.setTimeout(() => setCartToast(""), 2600);
   }, []);
 
-  const handleAddFromModal = useCallback((productId, qty) => {
-    handleUpdateQty(productId, qty);
-    setViewerProduct(null);
-    setCartOpen(true);
-  }, [handleUpdateQty]);
+  const handleUpdateQty = useCallback(
+    (productId, delta) => {
+      setCart((prev) => {
+        const nextQty = Math.max(0, (prev[productId] || 0) + delta);
+        if (nextQty === 0) {
+          const clone = { ...prev };
+          delete clone[productId];
+          return clone;
+        }
+        return { ...prev, [productId]: nextQty };
+      });
+      if (delta > 0) {
+        const prod = products.find((p) => p.id === productId || p._id === productId);
+        if (prod) showToast(`Added ${prod.name} to cart`);
+      }
+    },
+    [products, showToast]
+  );
+
+  const handleAddFromModal = useCallback(
+    (productId, qty) => {
+      handleUpdateQty(productId, qty);
+    },
+    [handleUpdateQty]
+  );
+
+  const handleBuyNowFromModal = useCallback(
+    (productId, qty) => {
+      handleUpdateQty(productId, qty);
+      setViewerProduct(null);
+      setCartInitialStep("details");
+      setCartOpen(true);
+    },
+    [handleUpdateQty]
+  );
 
   const handleSelectCategory = useCallback((categoryId) => {
     setActiveCategory(categoryId);
     setView("store");
-    const el = document.getElementById("featuredProducts");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
   const handleResetFilters = useCallback(() => {
@@ -232,6 +300,7 @@ export default function App() {
       return next;
     });
     setAccountOpen(false);
+    setCartInitialStep("cart");
     setCartOpen(true);
   }, []);
 
@@ -250,17 +319,25 @@ export default function App() {
   });
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-[#051748] via-[#0d38a6] to-[#051748] pb-24 text-[#072469] md:pb-8">
-      {/* Desktop-Only Top 5D Glowing Scroll Progress Bar */}
+    <div className="relative min-h-screen bg-gradient-to-b from-[#051748] via-[#0d38a6] to-[#051748] md:from-[#f8fafc] md:via-[#fef2f2] md:to-[#fef9c3] pb-24 text-[#072469] md:pb-8">
+      {/* Desktop-Only Top Scroll Progress Bar */}
       <div aria-hidden="true" className="hidden md:block hp-scroll-progress-track">
         <div ref={progressBarRef} className="hp-scroll-progress-bar" />
       </div>
 
-      {/* Mobile-Only 5D Live Background Lighting (Disabled on Laptop for Clean Speed) */}
+      {/* Mobile-Only 5D Live Background Lighting */}
       {!reducedMotion && !isDesktop && (
         <Suspense fallback={null}>
           <Background4D reducedMotion={reducedMotion} />
         </Suspense>
+      )}
+
+      {/* Instant Cart Confirmation Toast */}
+      {cartToast && (
+        <div className="fixed top-20 right-4 z-50 flex items-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-xs font-black text-white shadow-2xl border border-amber-300">
+          <CheckCircle2 className="h-4 w-4 text-amber-300" />
+          <span>{cartToast}</span>
+        </div>
       )}
 
       {/* Persistent Header */}
@@ -276,9 +353,13 @@ export default function App() {
           if (view !== "store") setView("store");
         }}
         activeCategory={activeCategory}
+        categories={categories}
         totalItems={totalItems}
         cartSubtotal={cartSubtotal}
-        onOpenCart={() => setCartOpen(true)}
+        onOpenCart={() => {
+          setCartInitialStep("cart");
+          setCartOpen(true);
+        }}
         onOpenAccount={handleOpenAccount}
         onOpenDeals={handleOpenDeals}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
@@ -289,21 +370,32 @@ export default function App() {
         onSelectCategory={handleSelectCategory}
       />
 
-      {view === "erp" ? (
+      {view === "admin" || view === "erp" ? (
         <Suspense fallback={null}>
-          <EnterpriseERP
+          <AdminDashboard
+            products={products}
+            categories={categories}
+            dbStatus={dbStatus}
             currency={currency}
+            onRefreshStore={loadCatalogFromMongo}
             onOpen3D={(product) => setViewerProduct(product)}
             onBackToStore={() => setView("store")}
           />
         </Suspense>
       ) : (
         <main className="relative z-10">
-          {/* Two Dedicated Layout Experiences: Laptop Storefront vs Mobile App */}
+          {/* Desktop Full-Screen 3D Supermarket Shelf + Left Category Panel | Mobile Existing App Showcase */}
           {isDesktop ? (
             <DesktopHomeShowcase
+              categories={categories}
+              products={filteredProducts}
+              allProducts={products}
               activeCategory={activeCategory}
+              currency={currency}
+              dbStatus={dbStatus}
               onSelectCategory={handleSelectCategory}
+              onSelectProduct={handleOpen3D}
+              onQuickAdd={(id) => handleUpdateQty(id, 1)}
               onOpenAI={() => setAiOpen(true)}
               onShopNow={() => {
                 document.getElementById("featuredProducts")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -327,6 +419,7 @@ export default function App() {
           <ProductGrid
             t={t}
             products={filteredProducts}
+            categories={categories}
             activeCategory={activeCategory}
             activeCategoryName={activeCategoryName}
             search={search}
@@ -350,21 +443,21 @@ export default function App() {
             onResetFilters={handleResetFilters}
           />
 
-          {/* Enterprise Ecosystem Quick Trust Strip (Mobile Only — Desktop has 4-col strip above) */}
+          {/* Mobile Trust Strip */}
           <section className="md:hidden hp-section-cv mx-auto max-w-6xl px-2.5 pb-8 sm:px-5">
             <div className="hp-mirror-panel grid gap-3 rounded-3xl border-[1.5px] border-white/85 p-4 sm:p-5 sm:grid-cols-3">
               {[
                 {
                   title: "3D Packaging & Tier Pricing",
-                  desc: "Inspect dimensions in 360° WebGL & unlock up to 12% bulk carton discounts.",
+                  desc: "Inspect dimensions in 360° WebGL & unlock bulk discounts.",
                 },
                 {
                   title: "AI Shopping & Voice Agent",
-                  desc: "Ask in English or Urdu to add staples, find cartons, or calculate wholesale pallets.",
+                  desc: "Ask in English or Urdu to add staples or calculate bulk pallets.",
                 },
                 {
-                  title: "Multi-Warehouse ERP & Fleet",
-                  desc: "Tracked regional dispatch across Hazara Division with instant invoice CSV export.",
+                  title: "Cash on Delivery & Express Fleet",
+                  desc: "Tracked regional dispatch across Hazara Division.",
                 },
               ].map((feat, idx) => (
                 <div
@@ -384,7 +477,7 @@ export default function App() {
               ))}
             </div>
           </section>
-          {/* Responsive Desktop Columns & Mobile Accordion Footer */}
+
           <Footer
             onSelectCategory={handleSelectCategory}
             onOpenDeals={handleOpenDeals}
@@ -395,7 +488,7 @@ export default function App() {
         </main>
       )}
 
-      {/* Persistent Crystal Mirror-Glass Mobile Navigation Dock */}
+      {/* Mobile Navigation Dock */}
       <nav
         aria-label="Mobile Navigation"
         className="hp-mirror-dock fixed bottom-0 left-0 right-0 z-40 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
@@ -425,7 +518,10 @@ export default function App() {
               label: t.navCart,
               icon: ShoppingCart,
               badge: totalItems,
-              onPress: () => setCartOpen(true),
+              onPress: () => {
+                setCartInitialStep("cart");
+                setCartOpen(true);
+              },
             },
             {
               id: "orders",
@@ -481,7 +577,7 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Desktop-Only Scroll Back-To-Top Crystal Orb */}
+      {/* Desktop Back-To-Top */}
       {showBackTop && (
         <button
           type="button"
@@ -493,26 +589,28 @@ export default function App() {
         </button>
       )}
 
-      {/* Desktop Floating 4D AI Voice & Wholesale Assistant Pill (Appears on Scroll to Keep Above-the-Fold Clean) */}
+      {/* Desktop AI Voice Concierge */}
       {showBackTop && (
         <button
           type="button"
           onClick={() => setAiOpen(true)}
-          className="hidden md:inline-flex fixed bottom-5 right-6 z-30 items-center gap-2 rounded-full border border-sky-300 bg-gradient-to-r from-[#072269] via-[#1245b8] to-[#2563eb] px-4 py-2.5 text-xs font-black text-white shadow-xl shadow-blue-600/30 transition-transform hover:scale-105"
+          className="hidden md:inline-flex fixed bottom-5 right-6 z-30 items-center gap-2 rounded-full border border-amber-300 bg-gradient-to-r from-[#b91c1c] via-[#dc2626] to-[#16a34a] px-4 py-2.5 text-xs font-black text-white shadow-xl transition-transform hover:scale-105"
         >
           <Bot className="h-4 w-4 text-amber-300" />
-          AI Voice Concierge
+          AI Grocery Assistant
         </button>
       )}
 
-      {/* Modals & Slide-Over Drawers (Lazy Loaded) */}
+      {/* Modals & Drawers */}
       <Suspense fallback={null}>
         {viewerProduct && (
           <Viewer3DModal
             product={viewerProduct}
+            products={products}
             currency={currency}
             onClose={() => setViewerProduct(null)}
             onAddToCart={handleAddFromModal}
+            onBuyNow={handleBuyNowFromModal}
             onSelectProduct={(nextProduct) => setViewerProduct(nextProduct)}
           />
         )}
@@ -581,13 +679,17 @@ export default function App() {
         {cartOpen && (
           <CartDrawer
             open={cartOpen}
+            initialStep={cartInitialStep}
             onClose={() => setCartOpen(false)}
             cart={cart}
+            products={products}
             currency={currency}
             onUpdateQty={handleUpdateQty}
             onClearCart={() => setCart({})}
+            onOrderConfirmed={() => loadCatalogFromMongo()}
           />
         )}
+
         {quoteModalOpen && (
           <QuoteModal
             onClose={() => setQuoteModalOpen(false)}

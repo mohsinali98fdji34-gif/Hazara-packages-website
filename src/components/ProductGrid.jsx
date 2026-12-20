@@ -7,13 +7,23 @@ import {
   RotateCcw,
   ArrowUpDown,
 } from "lucide-react";
-import { CATEGORIES, getTierUnitPrice } from "../data/catalog";
+import { CATEGORIES as DEFAULT_CATEGORIES } from "../data/catalog";
 import { formatMoney } from "../i18n/translations";
 import { ProductPackArt } from "./ArtworkIcons";
+
+function resolveUnitPrice(product, qty) {
+  if (!product) return 0;
+  if (Array.isArray(product.tiers) && product.tiers.length > 0) {
+    const matched = [...product.tiers].sort((a, b) => b.minQty - a.minQty).find((t) => qty >= t.minQty);
+    if (matched) return matched.price;
+  }
+  return Number(product.price || 0);
+}
 
 const ProductGrid = memo(function ProductGrid({
   t,
   products,
+  categories = [],
   activeCategory,
   activeCategoryName,
   search,
@@ -66,9 +76,10 @@ const ProductGrid = memo(function ProductGrid({
 
   const visibleProducts = products.slice(0, visibleLimit);
   const hasMore = products.length > visibleLimit;
+  const catList = categories.length > 0 ? categories : DEFAULT_CATEGORIES;
 
   return (
-    <section id="featuredProducts" className="hp-section-cv scroll-mt-40 md:scroll-mt-32 max-w-6xl mx-auto px-2.5 sm:px-5 pt-2 pb-10">
+    <section id="featuredProducts" className="hp-section-cv scroll-mt-40 md:scroll-mt-32 max-w-[1440px] mx-auto px-2.5 sm:px-5 pt-2 pb-10">
       {/* Breadcrumbs + Results Summary + Desktop Sort & Filter Controls (Removed on Mobile for clean app grid) */}
       <div className="hidden md:block hp-mirror-panel mb-3.5 rounded-2xl border border-white/85 px-3.5 py-2.5 sm:px-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -197,22 +208,22 @@ const ProductGrid = memo(function ProductGrid({
                     : "bg-white/75 text-[#072269] hover:bg-white"
                 }`}
               >
-                <span>All Departments</span>
-                <span className="text-[10px] opacity-80">850+</span>
+                <span>All Groceries</span>
+                <span className="text-[10px] opacity-80">{products.length}</span>
               </button>
-              {CATEGORIES.map((cat) => (
+              {catList.map((cat) => (
                 <button
-                  key={cat.id}
+                  key={cat.id || cat.slug}
                   type="button"
-                  onClick={() => onSelectCategory(cat.id)}
+                  onClick={() => onSelectCategory(cat.id || cat.slug)}
                   className={`flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-black transition ${
-                    activeCategory === cat.id
+                    activeCategory === (cat.id || cat.slug)
                       ? "bg-[#1245b8] text-white"
                       : "bg-white/75 text-[#072269] hover:bg-white"
                   }`}
                 >
                   <span className="truncate">{cat.name}</span>
-                  <span className="text-[10px] opacity-80">{cat.itemCount}</span>
+                  <span className="text-[10px] opacity-80">{cat.itemCount || ""}</span>
                 </button>
               ))}
             </div>
@@ -302,7 +313,7 @@ const ProductGrid = memo(function ProductGrid({
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3.5">
                 {visibleProducts.map((product, idx) => {
                   const qty = cart[product.id] || 0;
-                  const livePrice = getTierUnitPrice(product, Math.max(1, qty));
+                  const livePrice = resolveUnitPrice(product, Math.max(1, qty));
                   const isSaved = wishlist.includes(product.id);
                   const hasDiscount = product.oldPrice && product.oldPrice > livePrice;
 
@@ -353,7 +364,10 @@ const ProductGrid = memo(function ProductGrid({
                         />
                       </div>
 
-                      <h3 className="mt-1.5 text-[12.5px] sm:text-sm font-black text-[#072269] leading-tight line-clamp-1">
+                      <h3
+                        onClick={() => onOpen3D(product)}
+                        className="mt-1.5 cursor-pointer text-[12.5px] sm:text-sm font-black text-[#072269] leading-tight line-clamp-1 hover:text-red-700"
+                      >
                         {product.name}
                       </h3>
                       <p className="text-[10px] font-bold text-slate-700 line-clamp-1">

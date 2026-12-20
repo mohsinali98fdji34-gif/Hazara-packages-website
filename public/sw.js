@@ -1,4 +1,4 @@
-const CACHE_NAME = "hazara-packages-v35";
+const CACHE_NAME = "hazara-packages-v36";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -20,8 +20,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Never intercept byte-range or MP4 video streams
-  if (event.request.headers.get("range") || url.pathname.endsWith(".mp4")) return;
+  // Never intercept API calls, byte-range, or MP4 video streams
+  if (url.pathname.startsWith("/api/") || event.request.headers.get("range") || url.pathname.endsWith(".mp4")) return;
 
   // Fast Network-First (900ms fallback to cached shell) for HTML navigations so repeat loads stay instant
   if (event.request.mode === "navigate" || url.pathname === "/") {
