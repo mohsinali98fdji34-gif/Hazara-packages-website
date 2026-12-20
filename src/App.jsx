@@ -1,14 +1,12 @@
-import { useState, useEffect, useMemo, useRef, useCallback, lazy, Suspense } from "react";
+import { useState, useEffect, useMemo, useCallback, lazy, Suspense } from "react";
 import {
   Home,
   LayoutGrid,
   ShoppingCart,
   User,
-  Headphones,
+  ClipboardList,
   ShieldCheck,
   Bot,
-  ChevronLeft,
-  ChevronRight,
   ArrowUp,
 } from "lucide-react";
 
@@ -16,13 +14,11 @@ import { TRANSLATIONS } from "./i18n/translations";
 import { CATEGORIES, PRODUCTS, getTierUnitPrice } from "./data/catalog";
 import { useDesktopScrollFX } from "./hooks/useDesktopScrollFX";
 import Header from "./components/Header";
-import Hero4DAd from "./components/Hero4DAd";
 import Background4D from "./components/Background4D";
-import CategoryGrid from "./components/CategoryGrid";
+import MobileHomeShowcase from "./components/MobileHomeShowcase";
+import DesktopHomeShowcase from "./components/DesktopHomeShowcase";
 import ProductGrid from "./components/ProductGrid";
 import Footer from "./components/Footer";
-import DesktopCinematicStage from "./components/DesktopCinematicStage";
-import { HpLogoMark } from "./components/ArtworkIcons";
 
 const Viewer3DModal = lazy(() => import("./components/Viewer3DModal"));
 const AIAgentDrawer = lazy(() => import("./components/AIAgentDrawer"));
@@ -78,11 +74,6 @@ export default function App() {
     notes: "Need monthly pallet pricing on Rice 25kg, Sugar 50kg & Kraft Cartons.",
   });
 
-  const heroTiltRef = useRef(null);
-  const heroBoxRef = useRef(null);
-  const heroSwipeX = useRef(null);
-  const [heroShopOpen, setHeroShopOpen] = useState(false);
-  const [heroPaused, setHeroPaused] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== "undefined" ? window.matchMedia("(min-width: 768px)").matches : false
   );
@@ -105,37 +96,6 @@ export default function App() {
       dmq.removeEventListener("change", dHandler);
     };
   }, []);
-
-  // Pause offscreen Hero GPU animations while user scrolls down products
-  useEffect(() => {
-    const box = heroBoxRef.current;
-    if (!box || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      ([entry]) => setHeroPaused(!entry.isIntersecting),
-      { rootMargin: "100px 0px" }
-    );
-    io.observe(box);
-    return () => io.disconnect();
-  }, [view]);
-
-  // Auto-sweep between 5D Motion Ad and 4-side Storefront Logo Box (Mobile only; Desktop keeps static bordered Storefront)
-  useEffect(() => {
-    if (reducedMotion || view !== "store" || isDesktop) return;
-    const preload = window.setTimeout(() => {
-      const img = new Image();
-      img.src = "/assets/hd/storefront-shop.jpg";
-    }, 1500);
-    const delay = heroShopOpen ? 4200 : 5000;
-    const id = window.setTimeout(() => {
-      if ((window.scrollY || 0) < 340) {
-        setHeroShopOpen((prev) => !prev);
-      }
-    }, delay);
-    return () => {
-      window.clearTimeout(preload);
-      window.clearTimeout(id);
-    };
-  }, [heroShopOpen, reducedMotion, view, isDesktop]);
 
   // RTL direction toggle for Urdu
   useEffect(() => {
@@ -310,12 +270,14 @@ export default function App() {
           setSearch(val);
           if (view !== "store") setView("store");
         }}
+        activeCategory={activeCategory}
         totalItems={totalItems}
         cartSubtotal={cartSubtotal}
         onOpenCart={() => setCartOpen(true)}
         onOpenAccount={handleOpenAccount}
         onOpenDeals={handleOpenDeals}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        onOpenAI={() => setAiOpen(true)}
         deliveryCity={deliveryCity}
         onChangeCity={setDeliveryCity}
         onSwitchView={(nextView) => setView(nextView)}
@@ -332,158 +294,28 @@ export default function App() {
         </Suspense>
       ) : (
         <main className="relative z-10">
-          {/* Desktop-Only Halden-Style Cinematic Scroll Stage | Mobile Keeps Exact Original Hero */}
+          {/* Two Dedicated Layout Experiences: Laptop Storefront vs Mobile App */}
           {isDesktop ? (
-            <DesktopCinematicStage
-              reducedMotion={reducedMotion}
+            <DesktopHomeShowcase
+              activeCategory={activeCategory}
               onSelectCategory={handleSelectCategory}
-              onOpenQuote={handleOpenBulkQuote}
-              onExploreCatalog={() => {
-                document.getElementById("categoriesSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              onOpenAI={() => setAiOpen(true)}
+              onShopNow={() => {
+                document.getElementById("featuredProducts")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-            >
-              <div ref={heroParallaxRef} className="w-full">
-                <div
-                  ref={heroBoxRef}
-                  className="hp-laptop-heavy-border relative select-none"
-                >
-                  <div className="hp-laptop-heavy-inner">
-                    <div className="relative h-[clamp(290px,calc(100vh-275px),420px)] overflow-hidden rounded-[23px] bg-[#072269]">
-                      <img
-                        src="/assets/hd/storefront-shop.jpg"
-                        alt="HAZARA PACKAGES Wholesale & Retail Store"
-                        loading="eager"
-                        fetchPriority="high"
-                        decoding="async"
-                        className="h-full w-full object-cover object-[50%_38%] select-none pointer-events-none"
-                      />
-
-                      {/* Subtle Glass Edge Specular Highlight (Static Crystal Finish) */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 rounded-[23px] shadow-[inset_0_2px_0_rgba(255,255,255,0.65),inset_0_-2px_10px_rgba(7,34,105,0.45)]"
-                      />
-
-                      {/* Crystal Mirror Logo Badge Overlay */}
-                      <div className="hp-mirror-bar pointer-events-none absolute bottom-4 left-4 z-20 flex items-center gap-2.5 rounded-2xl border border-white/90 px-3.5 py-2">
-                        <HpLogoMark className="h-10 w-12 shrink-0" />
-                        <div className="leading-tight">
-                          <div className="text-sm font-black tracking-tight text-[#072269]">
-                            HAZARA PACKAGES
-                          </div>
-                          <div className="text-xs font-extrabold text-[#1245b8]">
-                            Wholesale &amp; Retail • Live Store
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </DesktopCinematicStage>
+              heroParallaxRef={heroParallaxRef}
+            />
           ) : (
-            <section className="mx-auto max-w-6xl px-1.5 pt-2 sm:px-5 sm:pt-4">
-              <div
-                ref={heroBoxRef}
-                onTouchStart={(e) => {
-                  heroSwipeX.current = e.touches[0].clientX;
-                }}
-                onTouchEnd={(e) => {
-                  if (heroSwipeX.current === null) return;
-                  const dx = e.changedTouches[0].clientX - heroSwipeX.current;
-                  heroSwipeX.current = null;
-                  if (dx <= -36) setHeroShopOpen(true);
-                  else if (dx >= 36) setHeroShopOpen(false);
-                }}
-                className={`hp-hero-hatke relative shadow-xl select-none ${
-                  heroPaused ? "hp-offscreen-paused" : ""
-                }`}
-              >
-                <div className="hp-hero-prism-bg relative h-[336px] sm:h-[430px] md:h-[clamp(295px,calc(100vh-265px),420px)] overflow-hidden rounded-[26px] sm:rounded-[29px]">
-                  <button
-                    type="button"
-                    onClick={() => setHeroShopOpen((prev) => !prev)}
-                    aria-label={heroShopOpen ? "Swipe back to Motion Ad" : "Swipe open Hazara Storefront"}
-                    className="hp-mirror-btn absolute top-2 right-2 z-40 flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-black text-[#072269] transition hover:scale-105 active:scale-95"
-                  >
-                    {heroShopOpen ? (
-                      <>
-                        <ChevronLeft className="h-3 w-3" />
-                        <span>5D Ad</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Swipe Shop</span>
-                        <ChevronRight className="h-3 w-3" />
-                      </>
-                    )}
-                  </button>
-                  <div
-                    className={`flex h-full w-[200%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      heroShopOpen ? "-translate-x-1/2" : "translate-x-0"
-                    }`}
-                  >
-                    <div className="relative h-full w-1/2 shrink-0 overflow-hidden">
-                      <div
-                        aria-hidden="true"
-                        className="hp-hero-prism-a pointer-events-none absolute -top-24 -left-16 h-[250px] w-[250px] rounded-full"
-                        style={{
-                          background:
-                            "radial-gradient(circle, rgba(0,242,234,0.28) 0%, rgba(37,99,235,0.18) 48%, transparent 74%)",
-                        }}
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="hp-hero-prism-b pointer-events-none absolute -bottom-20 right-[18%] h-[230px] w-[230px] rounded-full"
-                        style={{
-                          background:
-                            "radial-gradient(circle, rgba(251,191,36,0.28) 0%, rgba(56,189,248,0.22) 48%, transparent 76%)",
-                        }}
-                      />
-                      <Hero4DAd
-                        t={t}
-                        reducedMotion={reducedMotion}
-                        heroTiltRef={heroTiltRef}
-                        onSelectCategory={handleSelectCategory}
-                        onShopNow={() => {
-                          const el = document.getElementById("featuredProducts");
-                          if (el) el.scrollIntoView({ behavior: "smooth" });
-                        }}
-                      />
-                    </div>
-                    <div className="relative h-full w-1/2 shrink-0 overflow-hidden bg-[#072269]">
-                      <img
-                        src="/assets/hd/storefront-shop.jpg"
-                        alt="HAZARA PACKAGES Wholesale & Retail Store"
-                        loading="lazy"
-                        decoding="async"
-                        className="hp-shop-motion h-full w-full object-cover object-[50%_38%] select-none pointer-events-none"
-                      />
-                      <div className="hp-mirror-bar pointer-events-none absolute bottom-2.5 left-2.5 z-20 flex items-center gap-2 rounded-2xl border border-white/85 px-2.5 py-1.5">
-                        <HpLogoMark className="hp-logo-3d h-7 w-9 shrink-0" />
-                        <div className="leading-tight">
-                          <div className="hp-text-motion-1 text-[10px] font-black tracking-tight">
-                            HAZARA PACKAGES
-                          </div>
-                          <div className="hp-text-motion-2 text-[8.5px] font-extrabold">
-                            Wholesale &amp; Retail • Live Store
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
+            <MobileHomeShowcase
+              activeCategory={activeCategory}
+              onSelectCategory={handleSelectCategory}
+              onOpenDeals={handleOpenDeals}
+              onOpenAccount={handleOpenAccount}
+              onShopNow={() => {
+                document.getElementById("featuredProducts")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+            />
           )}
-
-          {/* 8 Categories + 50% OFF Bulk Banner */}
-          <CategoryGrid
-            t={t}
-            activeCategory={activeCategory}
-            onSelectCategory={handleSelectCategory}
-            onOpenBulkQuote={handleOpenBulkQuote}
-          />
 
           {/* Featured & Filtered Products Grid */}
           <ProductGrid
@@ -512,8 +344,8 @@ export default function App() {
             onResetFilters={handleResetFilters}
           />
 
-          {/* Enterprise Ecosystem Quick Trust Strip (Mirror Glass Panel) */}
-          <section className="hp-section-cv mx-auto max-w-6xl px-2.5 pb-8 sm:px-5">
+          {/* Enterprise Ecosystem Quick Trust Strip (Mobile Only — Desktop has 4-col strip above) */}
+          <section className="md:hidden hp-section-cv mx-auto max-w-6xl px-2.5 pb-8 sm:px-5">
             <div className="hp-mirror-panel grid gap-3 rounded-3xl border-[1.5px] border-white/85 p-4 sm:p-5 sm:grid-cols-3">
               {[
                 {
@@ -590,16 +422,16 @@ export default function App() {
               onPress: () => setCartOpen(true),
             },
             {
-              id: "account",
-              label: t.navAccount,
-              icon: User,
+              id: "orders",
+              label: "Orders",
+              icon: ClipboardList,
               onPress: () => handleOpenAccount("orders"),
             },
             {
-              id: "support",
-              label: t.navSupport,
-              icon: Headphones,
-              onPress: () => setAiOpen(true),
+              id: "account",
+              label: t.navAccount,
+              icon: User,
+              onPress: () => handleOpenAccount("profile"),
             },
           ].map((item) => {
             const Icon = item.icon;
