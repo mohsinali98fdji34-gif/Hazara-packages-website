@@ -925,6 +925,43 @@
   animation-play-state: paused !important;
 }
 
+/* Desktop-Only (>= 768px) Scroll Progress Bar & 3D Scroll-Reveal Animations */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hp-scroll-progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    z-index: 60;
+    pointer-events: none;
+    background: rgba(7, 34, 105, 0.14);
+  }
+
+  .hp-scroll-progress-bar {
+    height: 100%;
+    width: 100%;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+    background: linear-gradient(90deg, #00f2ea 0%, #38bdf8 30%, #2563eb 62%, #fbbf24 100%);
+    box-shadow: 0 0 12px rgba(0, 242, 234, 0.78), 0 0 18px rgba(251, 191, 36, 0.45);
+  }
+
+  [data-hp-reveal] {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 30px, -16px) rotateX(4.5deg) scale(0.965);
+    transition:
+      opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
+      transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms);
+  }
+
+  [data-hp-reveal].hp-in-view {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .leaf-float,
   .leaf-float-delay,

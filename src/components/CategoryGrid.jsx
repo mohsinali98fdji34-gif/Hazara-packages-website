@@ -50,6 +50,7 @@ const CategoryGrid = memo(function CategoryGrid({
             <button
               key={cat.id}
               type="button"
+              data-hp-reveal
               onClick={() => onSelectCategory(isActive ? "all" : cat.id)}
               style={{
                 "--c1": pal.c1,
@@ -58,6 +59,7 @@ const CategoryGrid = memo(function CategoryGrid({
                 "--c4": pal.c4,
                 "--glow": pal.glow,
                 "--delay": `${(idx * 0.25).toFixed(2)}s`,
+                "--sr-delay": `${(idx % 4) * 55}ms`,
               }}
               className={`hp-multi-border group text-left active:scale-[0.98] ${
                 isActive ? "ring-2 ring-amber-400" : ""

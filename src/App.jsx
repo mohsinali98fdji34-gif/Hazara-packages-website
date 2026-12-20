@@ -9,10 +9,12 @@ import {
   Bot,
   ChevronLeft,
   ChevronRight,
+  ArrowUp,
 } from "lucide-react";
 
 import { TRANSLATIONS } from "./i18n/translations";
 import { CATEGORIES, PRODUCTS, getTierUnitPrice } from "./data/catalog";
+import { useDesktopScrollFX } from "./hooks/useDesktopScrollFX";
 import Header from "./components/Header";
 import Hero4DAd from "./components/Hero4DAd";
 import Background4D from "./components/Background4D";
@@ -268,8 +270,18 @@ export default function App() {
     setQuoteModalOpen(true);
   }, []);
 
+  const { progressBarRef, heroParallaxRef, showBackTop } = useDesktopScrollFX({
+    view,
+    revealKey: `${activeCategory}-${filteredProducts.length}-${sortBy}`,
+  });
+
   return (
     <div className="relative min-h-screen bg-gradient-to-b from-[#051748] via-[#0d38a6] to-[#051748] pb-24 text-[#072469] md:pb-8">
+      {/* Desktop-Only Top 5D Glowing Scroll Progress Bar */}
+      <div aria-hidden="true" className="hidden md:block hp-scroll-progress-track">
+        <div ref={progressBarRef} className="hp-scroll-progress-bar" />
+      </div>
+
       {/* Full-Page Live Motion Background Video */}
       {!reducedMotion && <Background4D reducedMotion={reducedMotion} />}
 
@@ -309,8 +321,9 @@ export default function App() {
         <main className="relative z-10">
           {/* Single Hatke Multi-Color 5D Live Lighting & Motion Ad Box */}
           <section className="mx-auto max-w-6xl px-1.5 pt-2 sm:px-5 sm:pt-4">
-            <div
-              ref={heroBoxRef}
+            <div ref={heroParallaxRef}>
+              <div
+                ref={heroBoxRef}
               onTouchStart={(e) => {
                 heroSwipeX.current = e.touches[0].clientX;
               }}
@@ -513,6 +526,7 @@ export default function App() {
                 </div>
               </div>
             </div>
+            </div>
           </section>
 
           {/* 8 Categories + 50% OFF Bulk Banner */}
@@ -566,8 +580,13 @@ export default function App() {
                   title: "Multi-Warehouse ERP & Fleet",
                   desc: "Tracked regional dispatch across Hazara Division with instant invoice CSV export.",
                 },
-              ].map((feat) => (
-                <div key={feat.title} className="hp-mirror-btn flex items-start gap-3 rounded-2xl p-3">
+              ].map((feat, idx) => (
+                <div
+                  key={feat.title}
+                  data-hp-reveal
+                  style={{ "--sr-delay": `${idx * 80}ms` }}
+                  className="hp-mirror-btn flex items-start gap-3 rounded-2xl p-3"
+                >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-[#072269] text-white shadow-sm">
                     <ShieldCheck className="h-5 w-5" />
                   </div>
@@ -675,6 +694,18 @@ export default function App() {
           })}
         </div>
       </nav>
+
+      {/* Desktop-Only Scroll Back-To-Top Crystal Orb */}
+      {showBackTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Scroll back to top"
+          className="hidden md:inline-flex fixed bottom-20 right-6 z-30 h-10 w-10 items-center justify-center rounded-full hp-mirror-btn text-[#072269] shadow-xl transition-transform hover:scale-110 active:scale-95"
+        >
+          <ArrowUp className="h-4 w-4 stroke-[2.6]" />
+        </button>
+      )}
 
       {/* Desktop Floating 4D AI Voice & Wholesale Assistant Pill */}
       <button

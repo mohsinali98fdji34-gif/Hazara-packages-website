@@ -167,7 +167,7 @@ const ProductGrid = memo(function ProductGrid({
       {/* Desktop Left FilterSidebar + Main Product Grid */}
       <div className="lg:grid lg:grid-cols-12 lg:gap-4 items-start">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3 hp-mirror-panel rounded-3xl border border-white/85 p-4 space-y-4 sticky top-36">
+        <aside data-hp-reveal className="hidden lg:block lg:col-span-3 hp-mirror-panel rounded-3xl border border-white/85 p-4 space-y-4 sticky top-36">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-black text-[#072269] flex items-center gap-1.5">
               <SlidersHorizontal className="h-4 w-4 text-[#1245b8]" />
@@ -300,7 +300,7 @@ const ProductGrid = memo(function ProductGrid({
           ) : (
             <>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3.5">
-                {visibleProducts.map((product) => {
+                {visibleProducts.map((product, idx) => {
                   const qty = cart[product.id] || 0;
                   const livePrice = getTierUnitPrice(product, Math.max(1, qty));
                   const isSaved = wishlist.includes(product.id);
@@ -309,6 +309,8 @@ const ProductGrid = memo(function ProductGrid({
                   return (
                     <article
                       key={product.id}
+                      data-hp-reveal
+                      style={{ "--sr-delay": `${(idx % 4) * 55}ms` }}
                       className="hp-product-card hp-mirror-glass group relative overflow-hidden rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 flex flex-col items-center text-center hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-xl transition-transform duration-200"
                     >
                       <span
